@@ -1,0 +1,130 @@
+{
+  "today": "2026-12-19",
+  "cases": [
+    {
+      "name": "no recall on record",
+      "data_sources": {
+        "recalls": {
+          "is_stale": false,
+          "Ford_F_150_2021": {
+            "all": 0,
+            "do_not_drive": 0,
+            "park_outside": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "a do-not-drive recall",
+      "data_sources": {
+        "recalls": {
+          "is_stale": false,
+          "Ford_F_150_2021": {
+            "all": 29,
+            "do_not_drive": 1,
+            "park_outside": 0
+          }
+        }
+      },
+      "expect": {
+        "success": false,
+        "conclusion_by": 1,
+        "passed": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "a park-outside recall",
+      "data_sources": {
+        "recalls": {
+          "is_stale": false,
+          "Ford_F_150_2021": {
+            "all": 5,
+            "do_not_drive": 0,
+            "park_outside": 1
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "recalls that say neither",
+      "data_sources": {
+        "recalls": {
+          "is_stale": false,
+          "Ford_F_150_2021": {
+            "all": 3,
+            "do_not_drive": 0,
+            "park_outside": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "an old copy",
+      "data_sources": {
+        "recalls": {
+          "is_stale": true,
+          "Ford_F_150_2021": {
+            "all": 0,
+            "do_not_drive": 0,
+            "park_outside": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    }
+  ]
+}

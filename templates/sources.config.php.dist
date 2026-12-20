@@ -1,0 +1,34 @@
+<?php
+
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 James F. Hogan, Jr.
+
+declare(strict_types=1);
+
+/*
+ * Your shared data sources, read by your app (which registers each source) and by the refresh command (which
+ * downloads for them). Copy it, fill in what is yours, and leave out a source you don't use.
+ */
+
+use App\DataSources\OurRecalls;
+use App\DataSources\OurShortages;
+use App\DataSources\OurWeather;
+use LogicTapcraft\DataSources\Common\Shelf;
+use LogicTapcraft\DataSources\FileCache;
+use LogicTapcraft\Sources\DrugShortages\DrugShortagesFeed;
+use LogicTapcraft\Sources\CarRecalls\CarRecallsFeed;
+use LogicTapcraft\Sources\WeatherAlerts\WeatherAlertsFeed;
+
+// Where the copies are kept: a folder you make, that the app and the command both write to, and that your web server
+// never serves. Several servers need a disk they share, or any PSR-16 cache of yours in its place (Redis, say).
+$cache = new FileCache('/var/lib/your-app/cache');
+
+return [
+    'cache' => $cache,
+    'logger' => new Psr\Log\NullLogger(),       // your PSR-3 logger: a failed refresh is logged there
+    'sources' => [
+        ['source' => new OurWeather(new Shelf($cache)), 'feed' => new WeatherAlertsFeed('YourApp (you@example.com)')],
+        ['source' => new OurShortages(new Shelf($cache)), 'feed' => new DrugShortagesFeed()],
+        ['source' => new OurRecalls(new Shelf($cache)), 'feed' => new CarRecallsFeed()],
+    ],
+];

@@ -1,0 +1,135 @@
+{
+  "today": "2026-12-19",
+  "cases": [
+    {
+      "name": "nothing listed",
+      "data_sources": {
+        "shortages": {
+          "is_stale": false,
+          "Lorazepam_Injection": {
+            "current": 0,
+            "in_supply": 0,
+            "resolved": 0,
+            "discontinued": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "in shortage, and some makers still have it",
+      "data_sources": {
+        "shortages": {
+          "is_stale": false,
+          "Lorazepam_Injection": {
+            "current": 11,
+            "in_supply": 6,
+            "resolved": 0,
+            "discontinued": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "in shortage, and no maker has it",
+      "data_sources": {
+        "shortages": {
+          "is_stale": false,
+          "Lorazepam_Injection": {
+            "current": 5,
+            "in_supply": 0,
+            "resolved": 0,
+            "discontinued": 0
+          }
+        }
+      },
+      "expect": {
+        "success": false,
+        "conclusion_by": 1.1,
+        "passed": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "a maker is giving it up",
+      "data_sources": {
+        "shortages": {
+          "is_stale": false,
+          "Lorazepam_Injection": {
+            "current": 0,
+            "in_supply": 0,
+            "resolved": 0,
+            "discontinued": 2
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "an old copy",
+      "data_sources": {
+        "shortages": {
+          "is_stale": true,
+          "Lorazepam_Injection": {
+            "current": 0,
+            "in_supply": 0,
+            "resolved": 0,
+            "discontinued": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    }
+  ]
+}

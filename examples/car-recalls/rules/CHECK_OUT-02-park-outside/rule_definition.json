@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "CAR",
+    "area": "CHECK_OUT",
+    "sequence": 2,
+    "target": [
+        "recalls.Ford_F_150_2021.park_outside"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "fail": "The 2021 Ford F-150 has a park-outside recall.",
+    "pass": "The 2021 Ford F-150 has no park-outside recall.",
+    "warn": "The 2021 Ford F-150 has a recall that says to park it outside, away from buildings.",
+    "sub_rule": null,
+    "reaction": null,
+    "description": "A risk of fire while it is parked: the driver must know where not to leave it."
+}

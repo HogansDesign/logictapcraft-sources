@@ -1,0 +1,19 @@
+{
+    "active": 0,
+    "type": "CAR",
+    "area": "CHECK_OUT",
+    "sequence": 4,
+    "target": [
+        "recalls.is_stale"
+    ],
+    "operator_name": "is_false",
+    "criteria": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "fail": "The recalls are out of date.",
+    "pass": "The recalls are up to date.",
+    "warn": "The recalls have not been refreshed lately. Check them yourself.",
+    "sub_rule": null,
+    "reaction": null,
+    "description": "How old the copy is, as the target."
+}

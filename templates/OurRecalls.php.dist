@@ -1,0 +1,17 @@
+<?php
+
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 James F. Hogan, Jr.
+
+declare(strict_types=1);
+
+namespace App\DataSources;
+
+use LogicTapcraft\Sources\CarRecalls\CarRecallsSource;
+
+/** Your car recalls: copy it into your app, under your own namespace, and name your cars. */
+final class OurRecalls extends CarRecallsSource
+{
+    /** The cars you ask about, each by its make, model and year, in NHTSA's own words, at least one. */
+    public const array CARS = ['Ford | F-150 | 2021'];
+}

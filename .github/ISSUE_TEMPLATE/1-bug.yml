@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 James F. Hogan, Jr.
+
+name: A bug, or a number that looks wrong
+description: A source isn't working as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting it. Share whatever you have, and leave out anything private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what you expected. For a wrong number, what you asked for (the state, the medicine or the car), and what the provider's own page says.
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Which source?
+      options:
+        - Weather alerts
+        - Drug shortages
+        - Car recalls
+        - Not sure
+  - type: input
+    id: version
+    attributes:
+      label: The versions of Tapcraft and of the sources
+      description: "`composer show 'hogansdesign/*'` says both."

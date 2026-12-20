@@ -1,0 +1,32 @@
+{
+  "name": "hogansdesign/logictapcraft-sources",
+  "description": "Tapcraft Sources, for Logic Tapcraft: what other organizations publish, as values your rules read. US weather alerts by county, US drug shortages by medicine, and US car recalls by model.",
+  "type": "library",
+  "license": "Apache-2.0",
+  "homepage": "https://hogansdesign.net",
+  "support": {
+    "email": "support@hogansdesign.net",
+    "issues": "https://github.com/HogansDesign/logictapcraft-sources/issues",
+    "source": "https://github.com/HogansDesign/logictapcraft-sources",
+    "security": "https://github.com/HogansDesign/logictapcraft-sources/blob/main/SECURITY.md"
+  },
+  "require": {
+    "php": "^8.4",
+    "ext-curl": "*",
+    "hogansdesign/logictapcraft": "^0.1.0-beta.5",
+    "psr/log": "^3.0"
+  },
+  "bin": [
+    "bin/logictapcraft-sources"
+  ],
+  "autoload": {
+    "psr-4": {
+      "LogicTapcraft\\Sources\\": "src/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

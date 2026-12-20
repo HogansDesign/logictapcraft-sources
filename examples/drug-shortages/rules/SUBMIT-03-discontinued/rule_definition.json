@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "ORDER",
+    "area": "SUBMIT",
+    "sequence": 3,
+    "target": [
+        "shortages.Lorazepam_Injection.discontinued"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "fail": "A maker is giving up lorazepam injection.",
+    "pass": "No maker is giving up lorazepam injection.",
+    "warn": "A maker is giving up lorazepam injection. Check that yours is not the one.",
+    "sub_rule": null,
+    "reaction": null,
+    "description": "One package given up is worth a word before it is ordered again."
+}
