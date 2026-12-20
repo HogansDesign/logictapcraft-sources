@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "TRIP",
+    "area": "FINALIZE",
+    "sequence": 1,
+    "target": [
+        "weather.TX.Travis.severe"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "on_fail": "RESTRICT",
+    "on_pass": "CONTINUE",
+    "fail": "Severe weather in Travis County, where this trip starts.",
+    "pass": "No severe weather in Travis County.",
+    "warn": "",
+    "sub_rule": null,
+    "reaction": null,
+    "description": "A county as the target: a severe alert there stops the trip."
+}

@@ -1,0 +1,17 @@
+<?php
+
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 James F. Hogan, Jr.
+
+declare(strict_types=1);
+
+namespace App\DataSources;
+
+use LogicTapcraft\Sources\DrugShortages\DrugShortagesSource;
+
+/** Your drug shortages: copy it into your app, under your own namespace, and name your medicines. */
+final class OurShortages extends DrugShortagesSource
+{
+    /** The medicines you ask about, each with its form, in the FDA's own words, at least one. */
+    public const array MEDICINES = ['Lorazepam | Injection'];
+}

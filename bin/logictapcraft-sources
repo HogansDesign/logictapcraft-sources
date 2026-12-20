@@ -1,0 +1,52 @@
+#!/usr/bin/env php
+<?php
+
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 James F. Hogan, Jr.
+
+declare(strict_types=1);
+
+/*
+ * Keeps your shared data sources fresh. Run it from a timer:
+ *
+ *   vendor/bin/logictapcraft-sources refresh sources.config.php [source]
+ *
+ * Exits 0 when every key was refreshed, 1 when one failed or is resting, 2 when it is asked wrongly.
+ */
+
+use LogicTapcraft\DataSources\Common\Breaker;
+use LogicTapcraft\DataSources\Common\Refresher;
+use LogicTapcraft\DataSources\Common\Shelf;
+
+// Composer's own path first: this package may be linked into vendor/, where nothing beside it is the app's.
+foreach ([$GLOBALS['_composer_autoload_path'] ?? '', __DIR__ . '/../../../autoload.php', __DIR__ . '/../vendor/autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require_once $autoload;
+        break;
+    }
+}
+
+[, $command, $file, $only] = $argv + [null, null, null, null];
+if ($command !== 'refresh' || $file === null || !is_file($file)) {
+    fwrite(STDERR, "usage: logictapcraft-sources refresh <sources.config.php> [source]\n");
+    exit(2);
+}
+$config = require $file;
+$refresher = new Refresher(new Shelf($config['cache']), new Breaker($config['cache']), $config['logger']);
+$asked = 0;
+$bad = 0;
+foreach ($config['sources'] as ['source' => $source, 'feed' => $feed]) {
+    if ($only !== null && $only !== $source->getName()) {
+        continue;
+    }
+    $asked++;
+    foreach ($refresher->refresh($source, $feed) as $key => $outcome) {
+        echo "{$source->getName()} $key: $outcome\n";
+        $bad += $outcome === Refresher::REFRESHED ? 0 : 1;
+    }
+}
+if ($asked === 0) {
+    fwrite(STDERR, 'no source' . ($only === null ? 's are set up' : " is named $only") . " in $file\n");
+    exit(2);
+}
+exit($bad === 0 ? 0 : 1);

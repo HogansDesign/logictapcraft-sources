@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "TRIP",
+    "area": "FINALIZE",
+    "sequence": 3,
+    "target": [
+        "weather.TX.Harris.alerts"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "fail": "A weather alert is out in Harris County.",
+    "pass": "No weather alerts in Harris County.",
+    "warn": "A weather alert is out in Harris County. Tell the driver.",
+    "sub_rule": null,
+    "reaction": null,
+    "description": "Any alert at all, however mild: a warning, and the trip goes."
+}

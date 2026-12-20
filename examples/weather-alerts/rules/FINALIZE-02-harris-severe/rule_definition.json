@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "TRIP",
+    "area": "FINALIZE",
+    "sequence": 2,
+    "target": [
+        "weather.TX.Harris.severe"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "on_fail": "RESTRICT",
+    "on_pass": "CONTINUE",
+    "fail": "Severe weather in Harris County, where this trip ends.",
+    "pass": "No severe weather in Harris County.",
+    "warn": "",
+    "sub_rule": null,
+    "reaction": null,
+    "description": "The same for another county. Either one stops the trip."
+}
