@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 James F. Hogan, Jr.
+
+name: A source you'd like
+description: Facts from outside that your rules need.
+labels: [source]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: What should a rule be able to ask?
+      description: An example helps most, the form or the step it is for, and the answer you'd act on.
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Who publishes it?
+      description: Their address, and the page that says who may use it, if you know them.

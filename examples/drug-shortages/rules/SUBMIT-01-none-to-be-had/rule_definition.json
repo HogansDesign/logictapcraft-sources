@@ -1,0 +1,39 @@
+{
+    "active": 0,
+    "type": "ORDER",
+    "area": "SUBMIT",
+    "sequence": 1,
+    "target": [
+        "shortages.Lorazepam_Injection.current"
+    ],
+    "operator_name": "num_>",
+    "criteria": [
+        0
+    ],
+    "on_fail": "LOG",
+    "on_pass": "CONTINUE",
+    "fail": "Lorazepam injection is not in shortage: its supply is not checked.",
+    "pass": "Lorazepam injection is in shortage: its supply is checked.",
+    "warn": "",
+    "sub_rule": [
+        {
+            "active": 1,
+            "sequence": 1.1,
+            "depends": [
+                "shortages.Lorazepam_Injection.in_supply"
+            ],
+            "operator_name": "num_>",
+            "criteria": [
+                0
+            ],
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "fail": "No maker has lorazepam injection now. Choose an alternative.",
+            "pass": "At least one maker still has lorazepam injection.",
+            "warn": "",
+            "reaction": null
+        }
+    ],
+    "reaction": null,
+    "description": "A gate: only in a shortage does it matter whether any maker still has it. When none has, the order stops."
+}

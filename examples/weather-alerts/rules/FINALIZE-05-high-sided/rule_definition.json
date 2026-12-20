@@ -1,0 +1,37 @@
+{
+    "active": 0,
+    "type": "TRIP",
+    "area": "FINALIZE",
+    "sequence": 5,
+    "target": [
+        "trip.high_sided"
+    ],
+    "operator_name": "is_true",
+    "criteria": null,
+    "on_fail": "LOG",
+    "on_pass": "CONTINUE",
+    "fail": "Not a high-sided truck: the wind is not checked.",
+    "pass": "A high-sided truck: the wind is checked.",
+    "warn": "",
+    "sub_rule": [
+        {
+            "active": 1,
+            "sequence": 5.1,
+            "depends": [
+                "weather.TX.Harris.wind"
+            ],
+            "operator_name": "num_=",
+            "criteria": [
+                0
+            ],
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "fail": "Too much wind in Harris County for a high-sided truck.",
+            "pass": "No wind alert in Harris County.",
+            "warn": "",
+            "reaction": null
+        }
+    ],
+    "reaction": null,
+    "description": "The weather in a sub-rule: any wind alert in Harris stops a high-sided truck."
+}

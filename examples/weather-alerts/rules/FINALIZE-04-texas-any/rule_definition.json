@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "TRIP",
+    "area": "FINALIZE",
+    "sequence": 4,
+    "target": [
+        "weather.TX.alerts"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "fail": "Weather alerts are out in Texas.",
+    "pass": "No weather alerts in Texas.",
+    "warn": "Weather alerts are out somewhere in Texas. Check the road between.",
+    "sub_rule": null,
+    "reaction": null,
+    "description": "The whole state as the target: leave the county out of the path."
+}
