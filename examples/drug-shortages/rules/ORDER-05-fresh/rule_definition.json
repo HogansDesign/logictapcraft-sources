@@ -1,0 +1,19 @@
+{
+    "active": 0,
+    "type": "LTC_FDA_SHORTAGES",
+    "area": "ORDER",
+    "sequence": 5,
+    "target": [
+        "shortages.is_stale"
+    ],
+    "operator_name": "is_false",
+    "criteria": null,
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The list is up to date.",
+    "fail": "The list is out of date.",
+    "warn": "The FDA's list has not been refreshed in the last day. Refresh it, or check it yourself.",
+    "description": "How old the copy is. The rules read a copy, never the FDA itself."
+}

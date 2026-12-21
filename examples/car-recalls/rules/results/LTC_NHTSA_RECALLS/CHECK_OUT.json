@@ -1,0 +1,737 @@
+{
+  "set": "LTC_NHTSA_RECALLS · CHECK_OUT",
+  "cases": [
+    {
+      "name": "no recalls on record",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The recalls are here, as their rules read them.",
+            "fail": "The recalls came without recalls.updated_at, so their rules cannot be trusted. Check the NHTSA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.do_not_drive"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no do-not-drive recall.",
+            "fail": "The 2024 Subaru Outback has a do-not-drive recall. Pick another car.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.park_outside"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no park-outside recall.",
+            "fail": "The 2024 Subaru Outback has a park-outside recall.",
+            "warn": "The 2024 Subaru Outback has a recall for risk of fire. Park it outside, away from buildings.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.all"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no recall on record.",
+            "fail": "The 2024 Subaru Outback has recalls on record.",
+            "warn": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The recalls are up to date.",
+            "fail": "The recalls are out of date.",
+            "warn": "The recalls have not been refreshed in the last day. Refresh them, or check them yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "a do-not-drive recall",
+      "result": {
+        "success": false,
+        "conclusion_by": 2,
+        "conclusion_notice": "The 2024 Subaru Outback has a do-not-drive recall. Pick another car.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The recalls are here, as their rules read them.",
+            "fail": "The recalls came without recalls.updated_at, so their rules cannot be trusted. Check the NHTSA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 2,
+            "passed": false,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.do_not_drive"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no do-not-drive recall.",
+            "fail": "The 2024 Subaru Outback has a do-not-drive recall. Pick another car.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.park_outside"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no park-outside recall.",
+            "fail": "The 2024 Subaru Outback has a park-outside recall.",
+            "warn": "The 2024 Subaru Outback has a recall for risk of fire. Park it outside, away from buildings.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 4,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.all"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no recall on record.",
+            "fail": "The 2024 Subaru Outback has recalls on record.",
+            "warn": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The recalls are up to date.",
+            "fail": "The recalls are out of date.",
+            "warn": "The recalls have not been refreshed in the last day. Refresh them, or check them yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 4,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "message": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "a park-outside recall",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The recalls are here, as their rules read them.",
+            "fail": "The recalls came without recalls.updated_at, so their rules cannot be trusted. Check the NHTSA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.do_not_drive"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no do-not-drive recall.",
+            "fail": "The 2024 Subaru Outback has a do-not-drive recall. Pick another car.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 3,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.park_outside"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no park-outside recall.",
+            "fail": "The 2024 Subaru Outback has a park-outside recall.",
+            "warn": "The 2024 Subaru Outback has a recall for risk of fire. Park it outside, away from buildings.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 4,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.all"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no recall on record.",
+            "fail": "The 2024 Subaru Outback has recalls on record.",
+            "warn": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The recalls are up to date.",
+            "fail": "The recalls are out of date.",
+            "warn": "The recalls have not been refreshed in the last day. Refresh them, or check them yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 3,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "message": "The 2024 Subaru Outback has a recall for risk of fire. Park it outside, away from buildings."
+          },
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 4,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "message": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 2,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "recalls on record",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The recalls are here, as their rules read them.",
+            "fail": "The recalls came without recalls.updated_at, so their rules cannot be trusted. Check the NHTSA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.do_not_drive"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no do-not-drive recall.",
+            "fail": "The 2024 Subaru Outback has a do-not-drive recall. Pick another car.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.park_outside"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no park-outside recall.",
+            "fail": "The 2024 Subaru Outback has a park-outside recall.",
+            "warn": "The 2024 Subaru Outback has a recall for risk of fire. Park it outside, away from buildings.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 4,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.all"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no recall on record.",
+            "fail": "The 2024 Subaru Outback has recalls on record.",
+            "warn": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The recalls are up to date.",
+            "fail": "The recalls are out of date.",
+            "warn": "The recalls have not been refreshed in the last day. Refresh them, or check them yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 4,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "message": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "the recalls came without their known key",
+      "result": {
+        "success": false,
+        "conclusion_by": 1,
+        "conclusion_notice": "The recalls came without recalls.updated_at, so their rules cannot be trusted. Check the NHTSA source.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 1,
+            "passed": false,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The recalls are here, as their rules read them.",
+            "fail": "The recalls came without recalls.updated_at, so their rules cannot be trusted. Check the NHTSA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The recalls are up to date.",
+            "fail": "The recalls are out of date.",
+            "warn": "The recalls have not been refreshed in the last day. Refresh them, or check them yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": [],
+        "engine_error": {
+          "message": "3 rules dropped out of the evaluation",
+          "dropped": [
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 2
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"recalls.Subaru_Outback_2024.do_not_drive\" is not in the data.",
+              "context": {
+                "fields": [
+                  "recalls.Subaru_Outback_2024.do_not_drive"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 3
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"recalls.Subaru_Outback_2024.park_outside\" is not in the data.",
+              "context": {
+                "fields": [
+                  "recalls.Subaru_Outback_2024.park_outside"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 4
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"recalls.Subaru_Outback_2024.all\" is not in the data.",
+              "context": {
+                "fields": [
+                  "recalls.Subaru_Outback_2024.all"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "an old copy",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The recalls are here, as their rules read them.",
+            "fail": "The recalls came without recalls.updated_at, so their rules cannot be trusted. Check the NHTSA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.do_not_drive"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no do-not-drive recall.",
+            "fail": "The 2024 Subaru Outback has a do-not-drive recall. Pick another car.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.park_outside"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no park-outside recall.",
+            "fail": "The 2024 Subaru Outback has a park-outside recall.",
+            "warn": "The 2024 Subaru Outback has a recall for risk of fire. Park it outside, away from buildings.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.Subaru_Outback_2024.all"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              0
+            ],
+            "pass": "The 2024 Subaru Outback has no recall on record.",
+            "fail": "The 2024 Subaru Outback has recalls on record.",
+            "warn": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "sequence": 5,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "recalls.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The recalls are up to date.",
+            "fail": "The recalls are out of date.",
+            "warn": "The recalls have not been refreshed in the last day. Refresh them, or check them yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 5,
+            "type": "LTC_NHTSA_RECALLS",
+            "area": "CHECK_OUT",
+            "message": "The recalls have not been refreshed in the last day. Refresh them, or check them yourself."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    }
+  ]
+}

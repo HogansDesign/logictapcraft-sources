@@ -10,7 +10,7 @@ namespace LogicTapcraft\Sources;
 use RuntimeException;
 
 /** The one file that reaches the network: an HTTPS GET, its time and size limited, no redirect followed. */
-class Http
+class Http implements HttpGet
 {
     /** @param int $maxBytes the largest answer taken */
     public function __construct(private readonly int $maxBytes = 20_000_000)

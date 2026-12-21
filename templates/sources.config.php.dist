@@ -10,6 +10,7 @@ declare(strict_types=1);
  * downloads for them). Copy it, fill in what is yours, and leave out a source you don't use.
  */
 
+use App\DataSources\OurExploited;
 use App\DataSources\OurRecalls;
 use App\DataSources\OurShortages;
 use App\DataSources\OurWeather;
@@ -17,6 +18,7 @@ use LogicTapcraft\DataSources\Common\Shelf;
 use LogicTapcraft\DataSources\FileCache;
 use LogicTapcraft\Sources\DrugShortages\DrugShortagesFeed;
 use LogicTapcraft\Sources\CarRecalls\CarRecallsFeed;
+use LogicTapcraft\Sources\KnownExploited\KnownExploitedFeed;
 use LogicTapcraft\Sources\WeatherAlerts\WeatherAlertsFeed;
 
 // Where the copies are kept: a folder you make, that the app and the command both write to, and that your web server
@@ -30,5 +32,6 @@ return [
         ['source' => new OurWeather(new Shelf($cache)), 'feed' => new WeatherAlertsFeed('YourApp (you@example.com)')],
         ['source' => new OurShortages(new Shelf($cache)), 'feed' => new DrugShortagesFeed()],
         ['source' => new OurRecalls(new Shelf($cache)), 'feed' => new CarRecallsFeed()],
+        ['source' => new OurExploited(new Shelf($cache)), 'feed' => new KnownExploitedFeed()],
     ],
 ];

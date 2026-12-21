@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_FDA_SHORTAGES",
+    "area": "ORDER",
+    "sequence": 4,
+    "target": [
+        "shortages.Ketorolac_Tromethamine_Injection.discontinued"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "No maker is giving Ketorolac injection up.",
+    "fail": "A maker is giving Ketorolac injection up.",
+    "warn": "A maker is giving Ketorolac injection up. Check that yours is not the one.",
+    "description": "One package given up is worth a word before it is ordered again."
+}
