@@ -10,6 +10,7 @@ namespace LogicTapcraft\Sources\DrugShortages;
 use InvalidArgumentException;
 use LogicTapcraft\DataSources\Common\Feed;
 use LogicTapcraft\Sources\Http;
+use LogicTapcraft\Sources\HttpGet;
 use LogicTapcraft\Sources\HttpStatusException;
 use RuntimeException;
 
@@ -32,7 +33,7 @@ final class DrugShortagesFeed implements Feed
     /** What each status the list uses is counted as. */
     private const array STATUSES = ['Current' => 'current', 'Resolved' => 'resolved', 'To Be Discontinued' => 'discontinued'];
 
-    public function __construct(private readonly Http $http = new Http())
+    public function __construct(private readonly HttpGet $http = new Http())
     {
     }
 

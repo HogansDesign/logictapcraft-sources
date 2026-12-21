@@ -10,6 +10,7 @@ namespace LogicTapcraft\Sources\CarRecalls;
 use InvalidArgumentException;
 use LogicTapcraft\DataSources\Common\Feed;
 use LogicTapcraft\Sources\Http;
+use LogicTapcraft\Sources\HttpGet;
 use LogicTapcraft\Sources\HttpStatusException;
 use RuntimeException;
 
@@ -34,7 +35,7 @@ final class CarRecallsFeed implements Feed
     /** The most names asked for at once: more than any make has in a year. */
     private const int LIMIT = 1000;
 
-    public function __construct(private readonly Http $http = new Http())
+    public function __construct(private readonly HttpGet $http = new Http())
     {
     }
 

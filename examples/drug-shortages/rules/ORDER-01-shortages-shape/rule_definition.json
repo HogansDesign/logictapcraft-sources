@@ -1,0 +1,19 @@
+{
+    "active": 0,
+    "type": "LTC_FDA_SHORTAGES",
+    "area": "ORDER",
+    "sequence": 1,
+    "target": [
+        "shortages.updated_at"
+    ],
+    "operator_name": "exists",
+    "criteria": null,
+    "sub_rule": null,
+    "on_fail": "RESTRICT",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The shortage list is here, as its rules read it.",
+    "fail": "The shortage list came without shortages.updated_at, so its rules cannot be trusted. Check the FDA source.",
+    "warn": "",
+    "description": "One key every answer holds, checked first: missing, the set stops. When the FDA list cannot be had at all, every rule drops out instead, named in engine_error."
+}

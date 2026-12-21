@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_NHTSA_RECALLS",
+    "area": "CHECK_OUT",
+    "sequence": 3,
+    "target": [
+        "recalls.Subaru_Outback_2024.park_outside"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The 2024 Subaru Outback has no park-outside recall.",
+    "fail": "The 2024 Subaru Outback has a park-outside recall.",
+    "warn": "The 2024 Subaru Outback has a recall for risk of fire. Park it outside, away from buildings.",
+    "description": "It may be driven; the driver must know where not to leave it."
+}

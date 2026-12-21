@@ -1,0 +1,19 @@
+{
+    "active": 0,
+    "type": "LTC_NWS_ALERTS",
+    "area": "APPROVAL",
+    "sequence": 1,
+    "target": [
+        "weather.updated_at"
+    ],
+    "operator_name": "exists",
+    "criteria": null,
+    "sub_rule": null,
+    "on_fail": "RESTRICT",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The weather data is here, as its rules read it.",
+    "fail": "The weather data came without weather.updated_at, so its rules cannot be trusted. Check the weather source.",
+    "warn": "",
+    "description": "One key every weather answer holds, checked first: missing, the set stops. When the weather source cannot be had at all, every rule drops out instead, named in engine_error."
+}

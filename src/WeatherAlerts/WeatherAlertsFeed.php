@@ -7,9 +7,11 @@ declare(strict_types=1);
 
 namespace LogicTapcraft\Sources\WeatherAlerts;
 
+use LogicTapcraft\Sources\PathKey;
 use InvalidArgumentException;
 use LogicTapcraft\DataSources\Common\Feed;
 use LogicTapcraft\Sources\Http;
+use LogicTapcraft\Sources\HttpGet;
 use RuntimeException;
 
 /**
@@ -36,7 +38,7 @@ final class WeatherAlertsFeed implements Feed
     ];
 
     /** @param string $userAgent your application's name, and a way to reach you if you choose: "AcmeDispatch (ops@example.com)" */
-    public function __construct(private readonly string $userAgent, private readonly Http $http = new Http())
+    public function __construct(private readonly string $userAgent, private readonly HttpGet $http = new Http())
     {
         if (preg_match('/^[\x21-\x7E](?:[\x20-\x7E]*[\x21-\x7E])?$/D', $userAgent) !== 1) {
             throw new InvalidArgumentException('The National Weather Service needs a User-Agent that names your application, in plain characters on one line.');
@@ -88,7 +90,7 @@ final class WeatherAlertsFeed implements Feed
         $counties = [];
         foreach ($zones as $zone) {
             $id = $zone['id'] ?? null;
-            $name = trim((string) preg_replace('/[^A-Za-z0-9]+/', '_', is_string($zone['name'] ?? null) ? $zone['name'] : ''), '_');
+            $name = PathKey::of(is_string($zone['name'] ?? null) ? $zone['name'] : '');
             if (!is_string($id) || preg_match("/^{$state}C\\d{3}$/D", $id) !== 1 || $name === '' || in_array($name, $counties, true)) {
                 throw new RuntimeException('The National Weather Service answered a county with no code, or no name of its own.');
             }
@@ -119,6 +121,13 @@ final class WeatherAlertsFeed implements Feed
             $codes = $alert['geocode']['SAME'] ?? null;
             if (!is_string($alert['status'] ?? null) || !is_string($alert['severity'] ?? null) || !is_string($alert['event'] ?? null) || !is_string($alert['id'] ?? null) || !is_array($codes)) {
                 throw new RuntimeException('The National Weather Service answered an alert with no id, event, status, severity or counties.');
+            }
+            // A time it can't read would count the alert as over, or as never begun, and a county reads 0: never a quiet day.
+            foreach (['onset', 'effective', 'ends', 'expires'] as $when) {
+                $at = $alert[$when] ?? null;
+                if ($at !== null && (!is_string($at) || strtotime($at) === false)) {
+                    throw new RuntimeException("The National Weather Service answered an alert whose $when is not a time.");
+                }
             }
             if ($alert['status'] !== 'Actual' || ($alert['messageType'] ?? null) === 'Cancel' || isset($replaced[$alert['id']])) {
                 continue;

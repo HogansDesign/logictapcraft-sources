@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_NWS_ALERTS",
+    "area": "APPROVAL",
+    "sequence": 2,
+    "target": [
+        "weather.TX.Travis.severe"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "RESTRICT",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "No severe weather in Travis County.",
+    "fail": "Severe weather is in effect in Travis County. Keep the crew back.",
+    "warn": "",
+    "description": "A severe or extreme alert in Travis County stops the request. The rules read the counties they name, and know nothing of what lies between them."
+}

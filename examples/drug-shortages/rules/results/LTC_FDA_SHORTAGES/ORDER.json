@@ -1,0 +1,766 @@
+{
+  "set": "LTC_FDA_SHORTAGES · ORDER",
+  "cases": [
+    {
+      "name": "not in shortage",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The shortage list is here, as its rules read it.",
+            "fail": "The shortage list came without shortages.updated_at, so its rules cannot be trusted. Check the FDA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 2,
+            "passed": false,
+            "on_fail": "LOG",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is in shortage: whether any maker still has it is checked.",
+            "fail": "Ketorolac injection is not in shortage: its makers' supply is not checked.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is not in shortage.",
+            "fail": "Ketorolac injection is in shortage.",
+            "warn": "Ketorolac injection is in shortage right now. Ask about an alternative.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.discontinued"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No maker is giving Ketorolac injection up.",
+            "fail": "A maker is giving Ketorolac injection up.",
+            "warn": "A maker is giving Ketorolac injection up. Check that yours is not the one.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The list is up to date.",
+            "fail": "The list is out of date.",
+            "warn": "The FDA's list has not been refreshed in the last day. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 1
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "in shortage, and some makers still have it",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The shortage list is here, as its rules read it.",
+            "fail": "The shortage list came without shortages.updated_at, so its rules cannot be trusted. Check the FDA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "LOG",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is in shortage: whether any maker still has it is checked.",
+            "fail": "Ketorolac injection is not in shortage: its makers' supply is not checked.",
+            "warn": null,
+            "sub_rule": [
+              {
+                "active": true,
+                "sequence": 2.1,
+                "depends": [
+                  "shortages.Ketorolac_Tromethamine_Injection.in_supply"
+                ],
+                "operator_name": "num_>",
+                "criteria": [
+                  0
+                ],
+                "on_fail": "RESTRICT",
+                "on_pass": "CONTINUE",
+                "pass": "At least one maker still has Ketorolac injection.",
+                "fail": "Ketorolac injection is in shortage, and no maker has it now. Choose an alternative.",
+                "warn": null,
+                "passed": true,
+                "inactive": false
+              }
+            ],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 3,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is not in shortage.",
+            "fail": "Ketorolac injection is in shortage.",
+            "warn": "Ketorolac injection is in shortage right now. Ask about an alternative.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.discontinued"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No maker is giving Ketorolac injection up.",
+            "fail": "A maker is giving Ketorolac injection up.",
+            "warn": "A maker is giving Ketorolac injection up. Check that yours is not the one.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The list is up to date.",
+            "fail": "The list is out of date.",
+            "warn": "The FDA's list has not been refreshed in the last day. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 3,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "message": "Ketorolac injection is in shortage right now. Ask about an alternative."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "in shortage, and no maker has it",
+      "result": {
+        "success": false,
+        "conclusion_by": 2.1,
+        "conclusion_notice": "Ketorolac injection is in shortage, and no maker has it now. Choose an alternative.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The shortage list is here, as its rules read it.",
+            "fail": "The shortage list came without shortages.updated_at, so its rules cannot be trusted. Check the FDA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "LOG",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is in shortage: whether any maker still has it is checked.",
+            "fail": "Ketorolac injection is not in shortage: its makers' supply is not checked.",
+            "warn": null,
+            "sub_rule": [
+              {
+                "active": true,
+                "sequence": 2.1,
+                "depends": [
+                  "shortages.Ketorolac_Tromethamine_Injection.in_supply"
+                ],
+                "operator_name": "num_>",
+                "criteria": [
+                  0
+                ],
+                "on_fail": "RESTRICT",
+                "on_pass": "CONTINUE",
+                "pass": "At least one maker still has Ketorolac injection.",
+                "fail": "Ketorolac injection is in shortage, and no maker has it now. Choose an alternative.",
+                "warn": null,
+                "passed": false,
+                "inactive": false
+              }
+            ],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 3,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is not in shortage.",
+            "fail": "Ketorolac injection is in shortage.",
+            "warn": "Ketorolac injection is in shortage right now. Ask about an alternative.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.discontinued"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No maker is giving Ketorolac injection up.",
+            "fail": "A maker is giving Ketorolac injection up.",
+            "warn": "A maker is giving Ketorolac injection up. Check that yours is not the one.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The list is up to date.",
+            "fail": "The list is out of date.",
+            "warn": "The FDA's list has not been refreshed in the last day. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 3,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "message": "Ketorolac injection is in shortage right now. Ask about an alternative."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "a maker is giving it up",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The shortage list is here, as its rules read it.",
+            "fail": "The shortage list came without shortages.updated_at, so its rules cannot be trusted. Check the FDA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 2,
+            "passed": false,
+            "on_fail": "LOG",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is in shortage: whether any maker still has it is checked.",
+            "fail": "Ketorolac injection is not in shortage: its makers' supply is not checked.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is not in shortage.",
+            "fail": "Ketorolac injection is in shortage.",
+            "warn": "Ketorolac injection is in shortage right now. Ask about an alternative.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 4,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.discontinued"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No maker is giving Ketorolac injection up.",
+            "fail": "A maker is giving Ketorolac injection up.",
+            "warn": "A maker is giving Ketorolac injection up. Check that yours is not the one.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The list is up to date.",
+            "fail": "The list is out of date.",
+            "warn": "The FDA's list has not been refreshed in the last day. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 4,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "message": "A maker is giving Ketorolac injection up. Check that yours is not the one."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 1
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "the list came without its known key",
+      "result": {
+        "success": false,
+        "conclusion_by": 1,
+        "conclusion_notice": "The shortage list came without shortages.updated_at, so its rules cannot be trusted. Check the FDA source.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 1,
+            "passed": false,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The shortage list is here, as its rules read it.",
+            "fail": "The shortage list came without shortages.updated_at, so its rules cannot be trusted. Check the FDA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The list is up to date.",
+            "fail": "The list is out of date.",
+            "warn": "The FDA's list has not been refreshed in the last day. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": [],
+        "engine_error": {
+          "message": "3 rules dropped out of the evaluation",
+          "dropped": [
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 2
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"shortages.Ketorolac_Tromethamine_Injection.current\" is not in the data.",
+              "context": {
+                "fields": [
+                  "shortages.Ketorolac_Tromethamine_Injection.current"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 3
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"shortages.Ketorolac_Tromethamine_Injection.current\" is not in the data.",
+              "context": {
+                "fields": [
+                  "shortages.Ketorolac_Tromethamine_Injection.current"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 4
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"shortages.Ketorolac_Tromethamine_Injection.discontinued\" is not in the data.",
+              "context": {
+                "fields": [
+                  "shortages.Ketorolac_Tromethamine_Injection.discontinued"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "an old copy",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The shortage list is here, as its rules read it.",
+            "fail": "The shortage list came without shortages.updated_at, so its rules cannot be trusted. Check the FDA source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 2,
+            "passed": false,
+            "on_fail": "LOG",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is in shortage: whether any maker still has it is checked.",
+            "fail": "Ketorolac injection is not in shortage: its makers' supply is not checked.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.current"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "Ketorolac injection is not in shortage.",
+            "fail": "Ketorolac injection is in shortage.",
+            "warn": "Ketorolac injection is in shortage right now. Ask about an alternative.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.Ketorolac_Tromethamine_Injection.discontinued"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No maker is giving Ketorolac injection up.",
+            "fail": "A maker is giving Ketorolac injection up.",
+            "warn": "A maker is giving Ketorolac injection up. Check that yours is not the one.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "sequence": 5,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "shortages.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The list is up to date.",
+            "fail": "The list is out of date.",
+            "warn": "The FDA's list has not been refreshed in the last day. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 5,
+            "type": "LTC_FDA_SHORTAGES",
+            "area": "ORDER",
+            "message": "The FDA's list has not been refreshed in the last day. Refresh it, or check it yourself."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 1
+        },
+        "reactions": []
+      }
+    }
+  ]
+}

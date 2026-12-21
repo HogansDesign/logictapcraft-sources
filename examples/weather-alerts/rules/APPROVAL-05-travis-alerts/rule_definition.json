@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_NWS_ALERTS",
+    "area": "APPROVAL",
+    "sequence": 5,
+    "target": [
+        "weather.TX.Travis.alerts"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "No weather alerts in Travis County.",
+    "fail": "A weather alert is in effect in Travis County.",
+    "warn": "A weather alert is in effect in Travis County. Tell the crew before they leave.",
+    "description": "Every alert in Travis County counts here, however mild."
+}

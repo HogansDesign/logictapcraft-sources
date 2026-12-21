@@ -7,13 +7,12 @@ declare(strict_types=1);
 
 namespace LogicTapcraft\Sources\DrugShortages;
 
+use LogicTapcraft\Sources\PathKey;
 use InvalidArgumentException;
 use LogicTapcraft\DataSources\Common\Shelf;
-use LogicTapcraft\DataSources\Common\ShelvedSource;
-use LogicTapcraft\DataSources\Common\Tuning;
+use LogicTapcraft\DataSources\Common\ShelvedSourceBase;
+use LogicTapcraft\DataSources\TapcraftSourceInterface;
 use LogicTapcraft\Exceptions\DataSourceException;
-use RuntimeException;
-use Throwable;
 
 /**
  * US drug shortages, for the medicines you name, for your rules to read:
@@ -42,7 +41,7 @@ use Throwable;
  * It starts with nothing and keeps no list of its own: the Refresher asks the FDA, through DrugShortagesFeed, and the
  * answer lives in your cache. The source only reads it there, and never calls anyone.
  */
-abstract class DrugShortagesSource implements ShelvedSource
+abstract class DrugShortagesSource extends ShelvedSourceBase implements TapcraftSourceInterface
 {
     public const string NAME = 'shortages';
 
@@ -79,7 +78,12 @@ abstract class DrugShortagesSource implements ShelvedSource
     /** A medicine as a rule's path names it: "Lorazepam | Injection" is Lorazepam_Injection. */
     public static function keyOf(string $medicine): string
     {
-        return trim((string) preg_replace('/[^A-Za-z0-9]+/', '_', $medicine), '_');
+        return PathKey::of($medicine);
+    }
+
+    public function shelf(): Shelf
+    {
+        return $this->shelf;
     }
 
     public function getName(): string
@@ -92,10 +96,6 @@ abstract class DrugShortagesSource implements ShelvedSource
         return array_values($this->medicines);
     }
 
-    public function tuning(): Tuning
-    {
-        return new Tuning(static::FRESH_FOR, static::KEEP_FOR, static::TIMEOUT, static::BREAK_AFTER, static::BREAK_FOR);
-    }
 
     /** One medicine, "Lorazepam_Injection", or several for one tap, with commas between, as foreign_key. */
     public function validate(array $criteria): array
@@ -107,36 +107,39 @@ abstract class DrugShortagesSource implements ShelvedSource
 
     public function fetch(array $criteria = []): array
     {
-        $oldest = null;
-        $stale = false;
-        $shortages = [];
+        $parts = [];
         foreach (explode(',', (string) ($criteria['foreign_key'] ?? '')) as $key) {
             if (!isset($this->medicines[$key])) {
                 throw DataSourceException::noRecord(self::NAME, 'this medicine is not one it is set up for.');
             }
-            try {
-                $copy = $this->shelf->get(self::NAME, $this->medicines[$key], $this->tuning());
-            } catch (Throwable $e) {
-                throw DataSourceException::fetchFailed(self::NAME, $e);
-            }
-            if ($copy === null) {
-                throw DataSourceException::fetchFailed(self::NAME, new RuntimeException("Nothing is kept for $key yet: has the refresh run?"));
-            }
-            $oldest = min($oldest ?? $copy['at'], $copy['at']);
-            $stale = $stale || $copy['is_stale'];
-            $shortages[$key] = $copy['data'];
+            $parts[$key] = [$this->medicines[$key]];
         }
-        return ['updated_at' => gmdate('Y-m-d H:i:s', $oldest), 'is_stale' => $stale] + $shortages;
+        return $this->fromShelf($this->shelf, $parts, static fn(array $copies): array => $copies[0]);
     }
 
-    public function getCacheKey(array $criteria): string
+
+
+    /** Who publishes it, as an author picks one. */
+    public function provider(): string
     {
-        return (string) json_encode($criteria['foreign_key'] ?? null);
+        return 'FDA';
     }
 
-    /** 0: the medicine's copy on the Shelf is the cache. */
-    public function getCacheTTL(): int
+    /** Its worked rules and their cases: examples/drug-shortages/rules/. */
+    public function workedRules(): string
     {
-        return 0;
+        return __DIR__ . '/../../examples/drug-shortages/rules';
+    }
+
+    /** Every medicine it is set up for. */
+    public function sampleKey(): string
+    {
+        return implode(',', array_keys($this->medicines));
+    }
+
+    /** Nothing beside the answer: its worked rules read the medicine they name, in the answer itself. */
+    public function sample(array $answer): array
+    {
+        return [];
     }
 }

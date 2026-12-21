@@ -23,6 +23,7 @@ body:
         - Weather alerts
         - Drug shortages
         - Car recalls
+        - Known exploited
         - Not sure
   - type: input
     id: version
