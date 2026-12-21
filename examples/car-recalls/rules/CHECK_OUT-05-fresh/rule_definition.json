@@ -1,0 +1,19 @@
+{
+    "active": 0,
+    "type": "LTC_NHTSA_RECALLS",
+    "area": "CHECK_OUT",
+    "sequence": 5,
+    "target": [
+        "recalls.is_stale"
+    ],
+    "operator_name": "is_false",
+    "criteria": null,
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The recalls are up to date.",
+    "fail": "The recalls are out of date.",
+    "warn": "The recalls have not been refreshed in the last day. Refresh them, or check them yourself.",
+    "description": "How old the copy is. The rules read a copy, never NHTSA itself."
+}

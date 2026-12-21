@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_FDA_SHORTAGES",
+    "area": "ORDER",
+    "sequence": 3,
+    "target": [
+        "shortages.Ketorolac_Tromethamine_Injection.current"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "Ketorolac injection is not in shortage.",
+    "fail": "Ketorolac injection is in shortage.",
+    "warn": "Ketorolac injection is in shortage right now. Ask about an alternative.",
+    "description": "Some makers may still have it: a warning, not a stop."
+}

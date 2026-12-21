@@ -1,0 +1,299 @@
+{
+  "today": "2026-12-20",
+  "cases": [
+    {
+      "name": "clear to go in all three counties",
+      "data_sources": {
+        "weather": {
+          "updated_at": "2026-12-20 15:00:00",
+          "is_stale": false,
+          "TX": {
+            "alerts": 0,
+            "severe": 0,
+            "mild": 0,
+            "upcoming": 0,
+            "Travis": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Hays": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Williamson": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            }
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "severe weather in Hays County",
+      "data_sources": {
+        "weather": {
+          "updated_at": "2026-12-20 15:00:00",
+          "is_stale": false,
+          "TX": {
+            "alerts": 1,
+            "severe": 1,
+            "mild": 0,
+            "upcoming": 0,
+            "Travis": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Hays": {
+              "alerts": 1,
+              "severe": 1,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Williamson": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            }
+          }
+        }
+      },
+      "expect": {
+        "success": false,
+        "conclusion_by": 3,
+        "passed": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "an alert in effect in Williamson County",
+      "data_sources": {
+        "weather": {
+          "updated_at": "2026-12-20 15:00:00",
+          "is_stale": false,
+          "TX": {
+            "alerts": 1,
+            "severe": 0,
+            "mild": 1,
+            "upcoming": 0,
+            "Travis": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Hays": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Williamson": {
+              "alerts": 1,
+              "severe": 0,
+              "mild": 1,
+              "upcoming": 0
+            }
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "an alert on its way to Travis County",
+      "data_sources": {
+        "weather": {
+          "updated_at": "2026-12-20 15:00:00",
+          "is_stale": false,
+          "TX": {
+            "alerts": 0,
+            "severe": 0,
+            "mild": 0,
+            "upcoming": 1,
+            "Travis": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 1
+            },
+            "Hays": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Williamson": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            }
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "the weather data came without its known key",
+      "data_sources": {
+        "weather": {
+          "is_stale": false,
+          "TX": {
+            "alerts": 0,
+            "severe": 0,
+            "mild": 0,
+            "upcoming": 0
+          }
+        }
+      },
+      "expect": {
+        "success": false,
+        "conclusion_by": 1,
+        "passed": [
+          false,
+          true
+        ],
+        "dropped": [
+          "field_missing",
+          "field_missing",
+          "field_missing",
+          "field_missing",
+          "field_missing",
+          "field_missing",
+          "field_missing",
+          "field_missing",
+          "field_missing"
+        ],
+        "reactions": []
+      }
+    },
+    {
+      "name": "an old copy",
+      "data_sources": {
+        "weather": {
+          "updated_at": "2026-12-20 15:00:00",
+          "is_stale": true,
+          "TX": {
+            "alerts": 0,
+            "severe": 0,
+            "mild": 0,
+            "upcoming": 0,
+            "Travis": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Hays": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            },
+            "Williamson": {
+              "alerts": 0,
+              "severe": 0,
+              "mild": 0,
+              "upcoming": 0
+            }
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_NWS_ALERTS",
+    "area": "APPROVAL",
+    "sequence": 9,
+    "target": [
+        "weather.TX.Hays.upcoming"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "No alerts are on their way to Hays County.",
+    "fail": "An alert is on its way to Hays County.",
+    "warn": "A weather alert has been issued for Hays County and has not started yet. Check when it does.",
+    "description": "Issued, and not begun: the weather the crew may meet later in the day in Hays County."
+}

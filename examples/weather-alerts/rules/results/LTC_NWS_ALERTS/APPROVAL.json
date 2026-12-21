@@ -1,0 +1,1436 @@
+{
+  "set": "LTC_NWS_ALERTS · APPROVAL",
+  "cases": [
+    {
+      "name": "clear to go in all three counties",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The weather data is here, as its rules read it.",
+            "fail": "The weather data came without weather.updated_at, so its rules cannot be trusted. Check the weather source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Travis County.",
+            "fail": "Severe weather is in effect in Travis County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Hays County.",
+            "fail": "Severe weather is in effect in Hays County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Williamson County.",
+            "fail": "Severe weather is in effect in Williamson County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Travis County.",
+            "fail": "A weather alert is in effect in Travis County.",
+            "warn": "A weather alert is in effect in Travis County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 6,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Hays County.",
+            "fail": "A weather alert is in effect in Hays County.",
+            "warn": "A weather alert is in effect in Hays County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 7,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Williamson County.",
+            "fail": "A weather alert is in effect in Williamson County.",
+            "warn": "A weather alert is in effect in Williamson County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 8,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Travis County.",
+            "fail": "An alert is on its way to Travis County.",
+            "warn": "A weather alert has been issued for Travis County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 9,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Hays County.",
+            "fail": "An alert is on its way to Hays County.",
+            "warn": "A weather alert has been issued for Hays County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 10,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Williamson County.",
+            "fail": "An alert is on its way to Williamson County.",
+            "warn": "A weather alert has been issued for Williamson County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 11,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The weather is up to date.",
+            "fail": "The weather is out of date.",
+            "warn": "The weather has not been refreshed in the last ten minutes. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "severe weather in Hays County",
+      "result": {
+        "success": false,
+        "conclusion_by": 3,
+        "conclusion_notice": "Severe weather is in effect in Hays County. Keep the crew back.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The weather data is here, as its rules read it.",
+            "fail": "The weather data came without weather.updated_at, so its rules cannot be trusted. Check the weather source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Travis County.",
+            "fail": "Severe weather is in effect in Travis County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 3,
+            "passed": false,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Hays County.",
+            "fail": "Severe weather is in effect in Hays County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Williamson County.",
+            "fail": "Severe weather is in effect in Williamson County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Travis County.",
+            "fail": "A weather alert is in effect in Travis County.",
+            "warn": "A weather alert is in effect in Travis County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 6,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Hays County.",
+            "fail": "A weather alert is in effect in Hays County.",
+            "warn": "A weather alert is in effect in Hays County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 7,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Williamson County.",
+            "fail": "A weather alert is in effect in Williamson County.",
+            "warn": "A weather alert is in effect in Williamson County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 8,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Travis County.",
+            "fail": "An alert is on its way to Travis County.",
+            "warn": "A weather alert has been issued for Travis County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 9,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Hays County.",
+            "fail": "An alert is on its way to Hays County.",
+            "warn": "A weather alert has been issued for Hays County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 10,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Williamson County.",
+            "fail": "An alert is on its way to Williamson County.",
+            "warn": "A weather alert has been issued for Williamson County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 11,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The weather is up to date.",
+            "fail": "The weather is out of date.",
+            "warn": "The weather has not been refreshed in the last ten minutes. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 6,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "message": "A weather alert is in effect in Hays County. Tell the crew before they leave."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "an alert in effect in Williamson County",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The weather data is here, as its rules read it.",
+            "fail": "The weather data came without weather.updated_at, so its rules cannot be trusted. Check the weather source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Travis County.",
+            "fail": "Severe weather is in effect in Travis County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Hays County.",
+            "fail": "Severe weather is in effect in Hays County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Williamson County.",
+            "fail": "Severe weather is in effect in Williamson County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Travis County.",
+            "fail": "A weather alert is in effect in Travis County.",
+            "warn": "A weather alert is in effect in Travis County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 6,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Hays County.",
+            "fail": "A weather alert is in effect in Hays County.",
+            "warn": "A weather alert is in effect in Hays County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 7,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Williamson County.",
+            "fail": "A weather alert is in effect in Williamson County.",
+            "warn": "A weather alert is in effect in Williamson County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 8,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Travis County.",
+            "fail": "An alert is on its way to Travis County.",
+            "warn": "A weather alert has been issued for Travis County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 9,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Hays County.",
+            "fail": "An alert is on its way to Hays County.",
+            "warn": "A weather alert has been issued for Hays County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 10,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Williamson County.",
+            "fail": "An alert is on its way to Williamson County.",
+            "warn": "A weather alert has been issued for Williamson County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 11,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The weather is up to date.",
+            "fail": "The weather is out of date.",
+            "warn": "The weather has not been refreshed in the last ten minutes. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 7,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "message": "A weather alert is in effect in Williamson County. Tell the crew before they leave."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "an alert on its way to Travis County",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The weather data is here, as its rules read it.",
+            "fail": "The weather data came without weather.updated_at, so its rules cannot be trusted. Check the weather source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Travis County.",
+            "fail": "Severe weather is in effect in Travis County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Hays County.",
+            "fail": "Severe weather is in effect in Hays County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Williamson County.",
+            "fail": "Severe weather is in effect in Williamson County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Travis County.",
+            "fail": "A weather alert is in effect in Travis County.",
+            "warn": "A weather alert is in effect in Travis County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 6,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Hays County.",
+            "fail": "A weather alert is in effect in Hays County.",
+            "warn": "A weather alert is in effect in Hays County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 7,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Williamson County.",
+            "fail": "A weather alert is in effect in Williamson County.",
+            "warn": "A weather alert is in effect in Williamson County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 8,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Travis County.",
+            "fail": "An alert is on its way to Travis County.",
+            "warn": "A weather alert has been issued for Travis County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 9,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Hays County.",
+            "fail": "An alert is on its way to Hays County.",
+            "warn": "A weather alert has been issued for Hays County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 10,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Williamson County.",
+            "fail": "An alert is on its way to Williamson County.",
+            "warn": "A weather alert has been issued for Williamson County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 11,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The weather is up to date.",
+            "fail": "The weather is out of date.",
+            "warn": "The weather has not been refreshed in the last ten minutes. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 8,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "message": "A weather alert has been issued for Travis County and has not started yet. Check when it does."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "the weather data came without its known key",
+      "result": {
+        "success": false,
+        "conclusion_by": 1,
+        "conclusion_notice": "The weather data came without weather.updated_at, so its rules cannot be trusted. Check the weather source.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 1,
+            "passed": false,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The weather data is here, as its rules read it.",
+            "fail": "The weather data came without weather.updated_at, so its rules cannot be trusted. Check the weather source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 11,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The weather is up to date.",
+            "fail": "The weather is out of date.",
+            "warn": "The weather has not been refreshed in the last ten minutes. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": [],
+        "engine_error": {
+          "message": "9 rules dropped out of the evaluation",
+          "dropped": [
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 2
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Travis.severe\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Travis.severe"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 3
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Hays.severe\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Hays.severe"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 4
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Williamson.severe\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Williamson.severe"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 5
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Travis.alerts\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Travis.alerts"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 6
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Hays.alerts\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Hays.alerts"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 7
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Williamson.alerts\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Williamson.alerts"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 8
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Travis.upcoming\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Travis.upcoming"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 9
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Hays.upcoming\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Hays.upcoming"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 10
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"weather.TX.Williamson.upcoming\" is not in the data.",
+              "context": {
+                "fields": [
+                  "weather.TX.Williamson.upcoming"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "an old copy",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.updated_at"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The weather data is here, as its rules read it.",
+            "fail": "The weather data came without weather.updated_at, so its rules cannot be trusted. Check the weather source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Travis County.",
+            "fail": "Severe weather is in effect in Travis County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Hays County.",
+            "fail": "Severe weather is in effect in Hays County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.severe"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No severe weather in Williamson County.",
+            "fail": "Severe weather is in effect in Williamson County. Keep the crew back.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Travis County.",
+            "fail": "A weather alert is in effect in Travis County.",
+            "warn": "A weather alert is in effect in Travis County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 6,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Hays County.",
+            "fail": "A weather alert is in effect in Hays County.",
+            "warn": "A weather alert is in effect in Hays County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 7,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.alerts"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No weather alerts in Williamson County.",
+            "fail": "A weather alert is in effect in Williamson County.",
+            "warn": "A weather alert is in effect in Williamson County. Tell the crew before they leave.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 8,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Travis.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Travis County.",
+            "fail": "An alert is on its way to Travis County.",
+            "warn": "A weather alert has been issued for Travis County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 9,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Hays.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Hays County.",
+            "fail": "An alert is on its way to Hays County.",
+            "warn": "A weather alert has been issued for Hays County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 10,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.TX.Williamson.upcoming"
+            ],
+            "operator": "num_=",
+            "criteria": [
+              0
+            ],
+            "pass": "No alerts are on their way to Williamson County.",
+            "fail": "An alert is on its way to Williamson County.",
+            "warn": "A weather alert has been issued for Williamson County and has not started yet. Check when it does.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "sequence": 11,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "weather.is_stale"
+            ],
+            "operator": "is_false",
+            "criteria": null,
+            "pass": "The weather is up to date.",
+            "fail": "The weather is out of date.",
+            "warn": "The weather has not been refreshed in the last ten minutes. Refresh it, or check it yourself.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 11,
+            "type": "LTC_NWS_ALERTS",
+            "area": "APPROVAL",
+            "message": "The weather has not been refreshed in the last ten minutes. Refresh it, or check it yourself."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    }
+  ]
+}

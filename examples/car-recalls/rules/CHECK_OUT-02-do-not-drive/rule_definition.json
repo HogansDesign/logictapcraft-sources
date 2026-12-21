@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_NHTSA_RECALLS",
+    "area": "CHECK_OUT",
+    "sequence": 2,
+    "target": [
+        "recalls.Subaru_Outback_2024.do_not_drive"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "RESTRICT",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The 2024 Subaru Outback has no do-not-drive recall.",
+    "fail": "The 2024 Subaru Outback has a do-not-drive recall. Pick another car.",
+    "warn": "",
+    "description": "A recall is of a model and year. Whether this very car was repaired is for the shop to say."
+}

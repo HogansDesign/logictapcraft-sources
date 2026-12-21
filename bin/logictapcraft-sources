@@ -17,6 +17,7 @@ declare(strict_types=1);
 use LogicTapcraft\DataSources\Common\Breaker;
 use LogicTapcraft\DataSources\Common\Refresher;
 use LogicTapcraft\DataSources\Common\Shelf;
+use LogicTapcraft\DataSources\Common\ShelvedSourceBase;
 
 // Composer's own path first: this package may be linked into vendor/, where nothing beside it is the app's.
 foreach ([$GLOBALS['_composer_autoload_path'] ?? '', __DIR__ . '/../../../autoload.php', __DIR__ . '/../vendor/autoload.php'] as $autoload) {
@@ -32,7 +33,6 @@ if ($command !== 'refresh' || $file === null || !is_file($file)) {
     exit(2);
 }
 $config = require $file;
-$refresher = new Refresher(new Shelf($config['cache']), new Breaker($config['cache']), $config['logger']);
 $asked = 0;
 $bad = 0;
 foreach ($config['sources'] as ['source' => $source, 'feed' => $feed]) {
@@ -40,6 +40,9 @@ foreach ($config['sources'] as ['source' => $source, 'feed' => $feed]) {
         continue;
     }
     $asked++;
+    // Into the very Shelf the source reads: a source on ShelvedSourceBase names it, so the two can never be wired apart.
+    $shelf = $source instanceof ShelvedSourceBase ? $source->shelf() : new Shelf($config['cache']);
+    $refresher = new Refresher($shelf, new Breaker($config['cache']), $config['logger']);
     foreach ($refresher->refresh($source, $feed) as $key => $outcome) {
         echo "{$source->getName()} $key: $outcome\n";
         $bad += $outcome === Refresher::REFRESHED ? 0 : 1;

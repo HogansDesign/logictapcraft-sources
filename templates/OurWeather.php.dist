@@ -9,9 +9,9 @@ namespace App\DataSources;
 
 use LogicTapcraft\Sources\WeatherAlerts\WeatherAlertsSource;
 
-/** Your weather alerts: copy it into your app, under your own namespace, and name your states. */
+/** Your weather alerts: copy it into your app, under your own namespace, and name your counties. */
 final class OurWeather extends WeatherAlertsSource
 {
-    /** The states you ask about, by postal code, at least one. */
-    public const array STATES = ['TX'];
+    /** The counties you ask about, by their state's postal code: at least one county in at least one state. */
+    public const array COUNTIES = ['TX' => ['Travis', 'Hays', 'Williamson']];
 }

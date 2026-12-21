@@ -7,6 +7,59 @@ rely on, and says so here.
 
 ## [Unreleased]
 
+## [0.2.0-beta.1] - 2026-12-21
+
+### Added
+
+- **`HttpGet`, the one request every feed asks for:** give a feed your own (your HTTP client behind it, a proxy, a recorded
+  answer in a test) by implementing it. `Http`, the one that reaches the network, implements it, and stays every feed's default.
+- **The software flaws attackers are using, held to the versions you run** (`KnownExploited\KnownExploitedSource`): CISA's catalog of known
+  exploited vulnerabilities, with the affected versions read from each flaw's CVE record, for your rules to read as
+  `exploited.php.affecting`; each flaw's name, the day CISA listed it and whether ransomware uses it are there for a person
+  (`flaws`). Extend it, name your software in one constant, and run the refresh from a timer. It needs no key.
+- **Your own software, held to the flaws attackers are using** (`KnownExploited\StackReviewSource`): a JSON file of what you run,
+  read beside the catalog for your rules as `review.affecting`; asked for several, it reports on each. It only reads. Four worked
+  rules come with it, and `examples/known-exploited/live.php` runs them on your own list in one command.
+- **Every source is ready to tap now from the Practice Lane** (`TapcraftSourceInterface`, from Logic Tapcraft; the known exploited flaws through `StackReviewSource`, the list beside them): register one, and the
+  Practice Lane offers it by its provider (NWS, FDA, NHTSA, CISA). A pick opens its worked rules in a sandbox, read only, on what
+  it answers now and a sample made from it (or, with no cache given to the lane, imports them as copies). Opt-in: a source you don't register changes nothing. The README's *Ready to tap* says
+  where each part is yours to change: what it asks for, how fresh it stays, its cache, its rules, and the sample.
+
+### Changed
+
+- **Install 0.2 with `^0.2@beta`, beside Logic Tapcraft 0.2:** the two go together by their first two numbers, so a project on
+  `^0.1@beta` stays on 0.1 of both until you raise both lines.
+- **A name with an accent keys its rules by its plain letters:** Doña Ana is `Dona_Ana`, never `Do_a_Ana`; medicines and cars
+  the same (`PathKey`).
+- **The refresh command fills the Shelf each source reads** (`shelf()`), never one built beside it from the config's cache.
+- **Every source extends Logic Tapcraft's `ShelvedSourceBase`:** what they did alike is written once there. Your class still sets
+  its constants (`COUNTIES`, `FRESH_FOR`, …) as before; a copy not kept still fails the whole answer, its message naming the copy.
+- **Weather names its counties, not just its states:** `WeatherAlertsSource::COUNTIES`, such as `['TX' => ['Travis', 'Hays']]`,
+  at least one county in at least one state, replaces `STATES`. It answers the counties you name, so its answer stays small; a
+  county you don't name is not in it, and a rule on it drops out, as does one on a county the weather service doesn't list
+  (misspelled, say), so it never reads as quiet. A state's own counts are still the whole state's. Rename the constant in your
+  class, and name your counties.
+- **Every worked set reads its source's answer itself, by its own paths, and starts with a key every answer holds** (`exists`,
+  `RESTRICT`: an answer without it stops the set). Weather's `LTC_NWS_ALERTS · APPROVAL` is eleven rules on Travis, Hays and
+  Williamson counties (`weather.TX.Travis.severe`); drug shortages' `LTC_FDA_SHORTAGES · ORDER` five on ketorolac injection;
+  car recalls' `LTC_NHTSA_RECALLS · CHECK_OUT` five on the 2024 Subaru Outback; the known exploited flaws' first rule checks
+  `review.is_read` is there, then holds its old check as sub-rule 1.1. No `site`, `job`, `order`, `shortage`, `trip` or
+  `recall` is made beside an answer, and `sample()` adds nothing. A source that cannot be had drops every rule that reads it, named in `engine_error`:
+  say so on your screen. The weather's set opens in the Practice Lane now: a whole state's answer could be too big for its
+  sandbox.
+- **Requires Logic Tapcraft 0.2:** `TapcraftSourceInterface` is Tapcraft's, new in 0.2, so the two move to 0.2 together.
+  Upgrade both with one command, as always.
+- **Each worked set is under a type of its own.** Weather is `LTC_NWS_ALERTS · APPROVAL` (a crew sent out to three counties),
+  drug shortages `LTC_FDA_SHORTAGES · ORDER` (a clinic's order), car recalls `LTC_NHTSA_RECALLS · CHECK_OUT` (a company car going
+  out), and the known exploited flaws `LTC_CISA_EXPLOITED · REVIEW`. They replace the `TRIP · FINALIZE`,
+  `ORDER · SUBMIT`, `CAR · CHECK_OUT` and `STACK` sets: a copy of those you have kept goes on working as it is.
+
+### Fixed
+
+- **Weather: an alert whose start or end the National Weather Service sends as anything but a time fails the refresh**, and the
+  last good copy stands. It was read as already over (or never begun), so its county read `0` and a rule that stops on a severe
+  alert let the job through.
+
 ## [0.1.0-beta.2] - 2026-12-20
 
 ### Added
@@ -28,6 +81,7 @@ rely on, and says so here.
   record, how many say not to drive it, and how many to park it outside, for your rules to read as `recalls.Ford_F_150_2021.do_not_drive`.
   Extend it, name your cars in one constant, and run the refresh from a timer. It needs no key.
 
-[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.1.0-beta.2...HEAD
+[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.1...HEAD
+[0.2.0-beta.1]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.1
 [0.1.0-beta.2]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.1.0-beta.2
 [0.1.0-beta.1]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.1.0-beta.1

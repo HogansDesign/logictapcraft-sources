@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_NWS_ALERTS",
+    "area": "APPROVAL",
+    "sequence": 7,
+    "target": [
+        "weather.TX.Williamson.alerts"
+    ],
+    "operator_name": "num_=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "No weather alerts in Williamson County.",
+    "fail": "A weather alert is in effect in Williamson County.",
+    "warn": "A weather alert is in effect in Williamson County. Tell the crew before they leave.",
+    "description": "Every alert in Williamson County counts here, however mild."
+}

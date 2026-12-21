@@ -7,13 +7,12 @@ declare(strict_types=1);
 
 namespace LogicTapcraft\Sources\CarRecalls;
 
+use LogicTapcraft\Sources\PathKey;
 use InvalidArgumentException;
 use LogicTapcraft\DataSources\Common\Shelf;
-use LogicTapcraft\DataSources\Common\ShelvedSource;
-use LogicTapcraft\DataSources\Common\Tuning;
+use LogicTapcraft\DataSources\Common\ShelvedSourceBase;
+use LogicTapcraft\DataSources\TapcraftSourceInterface;
 use LogicTapcraft\Exceptions\DataSourceException;
-use RuntimeException;
-use Throwable;
 
 /**
  * US car recalls, for the cars you name, for your rules to read:
@@ -43,7 +42,7 @@ use Throwable;
  * It starts with nothing and keeps no list of its own: the Refresher asks NHTSA, through CarRecallsFeed, and the
  * answer lives in your cache. The source only reads it there, and never calls anyone.
  */
-abstract class CarRecallsSource implements ShelvedSource
+abstract class CarRecallsSource extends ShelvedSourceBase implements TapcraftSourceInterface
 {
     public const string NAME = 'recalls';
 
@@ -80,7 +79,12 @@ abstract class CarRecallsSource implements ShelvedSource
     /** A car as a rule's path names it: "Ford | F-150 | 2021" is Ford_F_150_2021. */
     public static function keyOf(string $car): string
     {
-        return trim((string) preg_replace('/[^A-Za-z0-9]+/', '_', $car), '_');
+        return PathKey::of($car);
+    }
+
+    public function shelf(): Shelf
+    {
+        return $this->shelf;
     }
 
     public function getName(): string
@@ -93,10 +97,6 @@ abstract class CarRecallsSource implements ShelvedSource
         return array_values($this->cars);
     }
 
-    public function tuning(): Tuning
-    {
-        return new Tuning(static::FRESH_FOR, static::KEEP_FOR, static::TIMEOUT, static::BREAK_AFTER, static::BREAK_FOR);
-    }
 
     /** One car, "Ford_F_150_2021", or several for one tap, with commas between, as foreign_key. */
     public function validate(array $criteria): array
@@ -108,36 +108,39 @@ abstract class CarRecallsSource implements ShelvedSource
 
     public function fetch(array $criteria = []): array
     {
-        $oldest = null;
-        $stale = false;
-        $recalls = [];
+        $parts = [];
         foreach (explode(',', (string) ($criteria['foreign_key'] ?? '')) as $key) {
             if (!isset($this->cars[$key])) {
                 throw DataSourceException::noRecord(self::NAME, 'this car is not one it is set up for.');
             }
-            try {
-                $copy = $this->shelf->get(self::NAME, $this->cars[$key], $this->tuning());
-            } catch (Throwable $e) {
-                throw DataSourceException::fetchFailed(self::NAME, $e);
-            }
-            if ($copy === null) {
-                throw DataSourceException::fetchFailed(self::NAME, new RuntimeException("Nothing is kept for $key yet: has the refresh run?"));
-            }
-            $oldest = min($oldest ?? $copy['at'], $copy['at']);
-            $stale = $stale || $copy['is_stale'];
-            $recalls[$key] = $copy['data'];
+            $parts[$key] = [$this->cars[$key]];
         }
-        return ['updated_at' => gmdate('Y-m-d H:i:s', $oldest), 'is_stale' => $stale] + $recalls;
+        return $this->fromShelf($this->shelf, $parts, static fn(array $copies): array => $copies[0]);
     }
 
-    public function getCacheKey(array $criteria): string
+
+
+    /** Who publishes it, as an author picks one. */
+    public function provider(): string
     {
-        return (string) json_encode($criteria['foreign_key'] ?? null);
+        return 'NHTSA';
     }
 
-    /** 0: the car's copy on the Shelf is the cache. */
-    public function getCacheTTL(): int
+    /** Its worked rules and their cases: examples/car-recalls/rules/. */
+    public function workedRules(): string
     {
-        return 0;
+        return __DIR__ . '/../../examples/car-recalls/rules';
+    }
+
+    /** Every car it is set up for. */
+    public function sampleKey(): string
+    {
+        return implode(',', array_keys($this->cars));
+    }
+
+    /** Nothing beside the answer: its worked rules read the car they name, in the answer itself. */
+    public function sample(array $answer): array
+    {
+        return [];
     }
 }

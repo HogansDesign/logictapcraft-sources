@@ -10,23 +10,21 @@ namespace LogicTapcraft\Sources\WeatherAlerts;
 use Closure;
 use InvalidArgumentException;
 use LogicTapcraft\DataSources\Common\Shelf;
-use LogicTapcraft\DataSources\Common\ShelvedSource;
-use LogicTapcraft\DataSources\Common\Tuning;
+use LogicTapcraft\DataSources\Common\ShelvedSourceBase;
+use LogicTapcraft\DataSources\TapcraftSourceInterface;
 use LogicTapcraft\Exceptions\DataSourceException;
-use RuntimeException;
-use Throwable;
 
 /**
- * US weather alerts, a whole state at a time, keyed by county, for your rules to read:
+ * US weather alerts, for the states and counties you name, for your rules to read:
  *
  *     weather.<state>.<what>              weather.TX.alerts           every alert in Texas
  *     weather.<state>.<county>.<what>     weather.TX.Travis.severe    the severe ones in Travis County
  *
- * Extend it, and name your states:
+ * Extend it, and name your counties, at least one in at least one state:
  *
  *     final class OurWeather extends WeatherAlertsSource
  *     {
- *         public const array STATES = ['TX'];
+ *         public const array COUNTIES = ['TX' => ['Travis', 'Hays', 'Williamson']];
  *     }
  *
  * Each <what> is a count, 0 for none, of the alerts in effect as the tap reads it: from the moment each starts until it
@@ -37,20 +35,28 @@ use Throwable;
  *     upcoming       issued, and not begun yet: in none of the others
  *     winter, wind, thunderstorm, tornado, flood, tropical, fog, heat, fire     by type, whatever the severity
  *
- * So "no severe weather in Travis" is the target weather.TX.Travis.severe, num_=, [0]. Every county of the state is
- * there, at 0 on a quiet day, so its rules always decide. A county is keyed by the name the weather service gives it,
- * with _ for a space or a mark: La_Salle. Beside the states are updated_at (UTC) and is_stale, true when the copy has
- * not been refreshed in time.
+ * So "no severe weather in Travis" is the target weather.TX.Travis.severe, num_=, [0]. Every county you name is there,
+ * at 0 on a quiet day, so its rules always decide; a county you don't name is not, and a rule on it drops out. A state's
+ * own counts are the whole state's. A county is named as the weather service names it, an accented letter as its plain one
+ * (Doña Ana is Dona_Ana) and _ for a space or a mark:
+ * La_Salle; one the service does not list is left out, so a rule on it drops out, named, and never reads as quiet. It
+ * knows nothing of which counties border which, or lie between two places: a rule reads the counties it names. Beside
+ * the states are updated_at (UTC) and is_stale, true when the copy has not been refreshed in time.
  *
  * It starts with nothing and keeps no list of its own: the Refresher asks the weather service, through
  * WeatherAlertsFeed, and the answer lives in your cache. The source only reads it there, and never calls anyone.
  */
-abstract class WeatherAlertsSource implements ShelvedSource
+abstract class WeatherAlertsSource extends ShelvedSourceBase implements TapcraftSourceInterface
 {
     public const string NAME = 'weather';
 
-    /** Yours to set: the states you ask about, by postal code, at least one. */
-    public const array STATES = [];
+    /**
+     * Yours to set: the counties you ask about, by their state's postal code, at least one county in at least one state:
+     * ['TX' => ['Travis', 'Hays']].
+     *
+     * @var array<string, list<string>>
+     */
+    public const array COUNTIES = [];
 
     /** Yours to change, in seconds (BREAK_AFTER is a count): see Tuning. An answer is kept in your cache for KEEP_FOR. */
     public const int FRESH_FOR = 600;
@@ -75,10 +81,27 @@ abstract class WeatherAlertsSource implements ShelvedSource
     /** @param (Closure(): int)|null $now seconds since the epoch (for tests) */
     final public function __construct(private readonly Shelf $shelf, private readonly ?Closure $now = null)
     {
-        if (static::STATES === []) {
-            throw new InvalidArgumentException('Name at least one state in ' . static::class . '::STATES.');
+        $named = 'Name at least one county in at least one state in ' . static::class . "::COUNTIES, such as ['TX' => ['Travis']].";
+        if (static::COUNTIES === []) {
+            throw new InvalidArgumentException($named);
         }
-        array_map(WeatherAlertsFeed::checkState(...), static::STATES);
+        foreach (static::COUNTIES as $state => $counties) {
+            WeatherAlertsFeed::checkState($state);
+            if (!is_array($counties) || $counties === [] || !array_is_list($counties)) {
+                throw new InvalidArgumentException("$named $state names none.");
+            }
+            foreach ($counties as $county) {
+                if (!is_string($county) || preg_match('/^[A-Za-z0-9]+(_[A-Za-z0-9]+)*$/D', $county) !== 1) {
+                    throw new InvalidArgumentException('Name a county as the weather service names it, _ for a space or a mark, such as "La_Salle": '
+                        . json_encode($county, JSON_INVALID_UTF8_SUBSTITUTE) . " in $state is not one.");
+                }
+            }
+        }
+    }
+
+    public function shelf(): Shelf
+    {
+        return $this->shelf;
     }
 
     public function getName(): string
@@ -88,13 +111,9 @@ abstract class WeatherAlertsSource implements ShelvedSource
 
     public function keys(): array
     {
-        return static::STATES;
+        return array_keys(static::COUNTIES);
     }
 
-    public function tuning(): Tuning
-    {
-        return new Tuning(static::FRESH_FOR, static::KEEP_FOR, static::TIMEOUT, static::BREAK_AFTER, static::BREAK_FOR);
-    }
 
     /** One state, "TX", or several for one tap, "TX,OK", as foreign_key. */
     public function validate(array $criteria): array
@@ -105,50 +124,31 @@ abstract class WeatherAlertsSource implements ShelvedSource
 
     public function fetch(array $criteria = []): array
     {
-        $oldest = null;
-        $stale = false;
-        $weather = [];
+        $parts = [];
         foreach (explode(',', (string) ($criteria['foreign_key'] ?? '')) as $state) {
-            if (!in_array($state, static::STATES, true)) {
+            if (!isset(static::COUNTIES[$state])) {
                 throw DataSourceException::noRecord(self::NAME, 'this state is not one it is set up for.');
             }
-            try {
-                $copy = $this->shelf->get(self::NAME, $state, $this->tuning());
-            } catch (Throwable $e) {
-                throw DataSourceException::fetchFailed(self::NAME, $e);
-            }
-            if ($copy === null) {
-                throw DataSourceException::fetchFailed(self::NAME, new RuntimeException("Nothing is kept for $state yet: has the refresh run?"));
-            }
-            $oldest = min($oldest ?? $copy['at'], $copy['at']);
-            $stale = $stale || $copy['is_stale'];
-            $weather[$state] = $this->counted($copy['data']);
+            $parts[$state] = [$state];
         }
-        return ['updated_at' => gmdate('Y-m-d H:i:s', $oldest), 'is_stale' => $stale] + $weather;
+        return $this->fromShelf($this->shelf, $parts, fn(array $copies, string $state): array => $this->counted($copies[0], static::COUNTIES[$state]));
     }
 
-    public function getCacheKey(array $criteria): string
-    {
-        return (string) json_encode($criteria['foreign_key'] ?? null);
-    }
 
-    /** 0: the state's copy on the Shelf is the cache. */
-    public function getCacheTTL(): int
-    {
-        return 0;
-    }
 
     /**
-     * The alerts in effect now, and those to come, counted for the state and for each of its counties.
+     * The alerts in effect now, and those to come, counted for the whole state and for each county named that the service
+     * lists.
      *
      * @param array{counties: array<array-key, string>, alerts: list<array<string, mixed>>} $copy what the feed answered
+     * @param list<string> $named the state's counties in COUNTIES
      * @return array<string, mixed>
      */
-    private function counted(array $copy): array
+    private function counted(array $copy, array $named): array
     {
         $none = array_fill_keys(['alerts', 'severe', 'mild', 'upcoming', ...array_keys(self::KINDS)], 0);
         $state = $none;
-        $counties = array_fill_keys($copy['counties'], $none);
+        $counties = array_fill_keys(array_values(array_intersect($copy['counties'], $named)), $none);
         $now = $this->now !== null ? ($this->now)() : time();
         foreach ($copy['alerts'] as $alert) {
             if ($alert['ends'] !== null && strtotime($alert['ends']) <= $now) {
@@ -161,10 +161,36 @@ abstract class WeatherAlertsSource implements ShelvedSource
             foreach ($counts as $what) {
                 $state[$what]++;
                 foreach ($alert['counties'] as $code) {
-                    $counties[$copy['counties'][$code]][$what]++;
+                    if (isset($counties[$copy['counties'][$code]])) {
+                        $counties[$copy['counties'][$code]][$what]++;
+                    }
                 }
             }
         }
         return $state + $counties;
+    }
+
+    /** Who publishes it, as an author picks one. */
+    public function provider(): string
+    {
+        return 'NWS';
+    }
+
+    /** Its worked rules and their cases: examples/weather-alerts/rules/. */
+    public function workedRules(): string
+    {
+        return __DIR__ . '/../../examples/weather-alerts/rules';
+    }
+
+    /** Every state it is set up for. */
+    public function sampleKey(): string
+    {
+        return implode(',', array_keys(static::COUNTIES));
+    }
+
+    /** Nothing beside the answer: its worked rules read the counties they name, in the answer itself. */
+    public function sample(array $answer): array
+    {
+        return [];
     }
 }

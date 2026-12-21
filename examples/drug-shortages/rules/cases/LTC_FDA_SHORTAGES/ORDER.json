@@ -1,0 +1,167 @@
+{
+  "today": "2026-12-20",
+  "cases": [
+    {
+      "name": "not in shortage",
+      "data_sources": {
+        "shortages": {
+          "updated_at": "2026-12-20 06:00:00",
+          "is_stale": false,
+          "Ketorolac_Tromethamine_Injection": {
+            "current": 0,
+            "in_supply": 0,
+            "resolved": 0,
+            "discontinued": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "in shortage, and some makers still have it",
+      "data_sources": {
+        "shortages": {
+          "updated_at": "2026-12-20 06:00:00",
+          "is_stale": false,
+          "Ketorolac_Tromethamine_Injection": {
+            "current": 11,
+            "in_supply": 6,
+            "resolved": 0,
+            "discontinued": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "in shortage, and no maker has it",
+      "data_sources": {
+        "shortages": {
+          "updated_at": "2026-12-20 06:00:00",
+          "is_stale": false,
+          "Ketorolac_Tromethamine_Injection": {
+            "current": 5,
+            "in_supply": 0,
+            "resolved": 0,
+            "discontinued": 0
+          }
+        }
+      },
+      "expect": {
+        "success": false,
+        "conclusion_by": 2.1,
+        "passed": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "a maker is giving it up",
+      "data_sources": {
+        "shortages": {
+          "updated_at": "2026-12-20 06:00:00",
+          "is_stale": false,
+          "Ketorolac_Tromethamine_Injection": {
+            "current": 0,
+            "in_supply": 0,
+            "resolved": 0,
+            "discontinued": 1
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "the list came without its known key",
+      "data_sources": {
+        "shortages": {
+          "is_stale": false
+        }
+      },
+      "expect": {
+        "success": false,
+        "conclusion_by": 1,
+        "passed": [
+          false,
+          true
+        ],
+        "dropped": [
+          "field_missing",
+          "field_missing",
+          "field_missing"
+        ],
+        "reactions": []
+      }
+    },
+    {
+      "name": "an old copy",
+      "data_sources": {
+        "shortages": {
+          "updated_at": "2026-12-20 06:00:00",
+          "is_stale": true,
+          "Ketorolac_Tromethamine_Injection": {
+            "current": 0,
+            "in_supply": 0,
+            "resolved": 0,
+            "discontinued": 0
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    }
+  ]
+}

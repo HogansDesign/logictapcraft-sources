@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_NHTSA_RECALLS",
+    "area": "CHECK_OUT",
+    "sequence": 4,
+    "target": [
+        "recalls.Subaru_Outback_2024.all"
+    ],
+    "operator_name": "num_<=",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The 2024 Subaru Outback has no recall on record.",
+    "fail": "The 2024 Subaru Outback has recalls on record.",
+    "warn": "The 2024 Subaru Outback has recalls on record. Ask whether this car was repaired.",
+    "description": "Most models have some. A recall stays on record after a car is repaired."
+}
