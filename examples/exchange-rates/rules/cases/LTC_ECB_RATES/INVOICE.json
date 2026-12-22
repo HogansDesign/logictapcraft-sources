@@ -1,0 +1,137 @@
+{
+  "today": "2026-12-21",
+  "cases": [
+    {
+      "name": "today's rates",
+      "data_sources": {
+        "rates": {
+          "date": "2026-12-21",
+          "base": "USD",
+          "EUR": 0.93396843,
+          "MXN": 19.977491
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "a Monday morning, on Friday's rates",
+      "data_sources": {
+        "rates": {
+          "date": "2026-12-18",
+          "base": "USD",
+          "EUR": 0.93396843,
+          "MXN": 19.977491
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "five days old, the ECB's longest closing",
+      "data_sources": {
+        "rates": {
+          "date": "2026-12-16",
+          "base": "USD",
+          "EUR": 0.93396843,
+          "MXN": 19.977491
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "six days old",
+      "data_sources": {
+        "rates": {
+          "date": "2026-12-15",
+          "base": "USD",
+          "EUR": 0.93396843,
+          "MXN": 19.977491
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          false
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "the rates came without their known key",
+      "data_sources": {
+        "rates": {
+          "base": "USD",
+          "EUR": 0.93396843,
+          "MXN": 19.977491
+        }
+      },
+      "expect": {
+        "success": false,
+        "conclusion_by": 1,
+        "passed": [
+          false,
+          true
+        ],
+        "dropped": [
+          "field_missing"
+        ],
+        "reactions": []
+      }
+    },
+    {
+      "name": "no rate for pesos",
+      "data_sources": {
+        "rates": {
+          "date": "2026-12-21",
+          "base": "USD",
+          "EUR": 0.93396843
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true
+        ],
+        "dropped": [
+          "field_missing"
+        ],
+        "reactions": []
+      }
+    }
+  ]
+}

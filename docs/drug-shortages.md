@@ -1,0 +1,73 @@
+<!-- audience: adopter, author · depth: guide -->
+<!-- summary: US drug shortages by medicine: what a rule reads, worked rules, wiring it in, its limits -->
+# Drug shortages
+
+_Last updated: 2026-12-21 18:32:40 CST_
+
+One of the [Tapcraft Sources](../README.md), which says how to install them.
+
+The US Food and Drug Administration's list of drug shortages, for the medicines you name. A rule names one of them:
+
+```text
+shortages.<medicine>.<what>     shortages.Lorazepam_Injection.current     its packages in a shortage now
+```
+
+| `<what>` | Counts the packages (one maker's, one size) the FDA lists |
+|---|---|
+| `current` | in a shortage now |
+| `in_supply` | of those, the ones their maker still has, in full or limited supply. `0` while `current` is not: no maker has it |
+| `resolved` | of a shortage that has ended |
+| `discontinued` | that their maker is giving up |
+
+`0` is none. Every medicine you name is there, listed or not, so its rules always decide. `shortages.is_stale` says a copy is
+old, and `shortages.updated_at` from when the oldest is (UTC).
+
+| To say | Target | Operator | Criteria | On fail |
+|---|---|---|---|---|
+| Warn while it is in shortage | `shortages.Lorazepam_Injection.current` | `num_=` | `[0]` | `WARN` |
+| Warn when a maker gives it up | `shortages.Lorazepam_Injection.discontinued` | `num_=` | `[0]` | `WARN` |
+| Stop when no maker has it | a gate, `current` `num_>` `[0]` (`LOG`), and its sub-rule on `in_supply` | `num_>` | `[0]` | `RESTRICT` |
+
+**Its worked rules,** `LTC_FDA_SHORTAGES · ORDER`, five of them with their cases in
+[`examples/drug-shortages/rules/`](../examples/drug-shortages/rules/), check an order of ketorolac injection by its own paths
+(`shortages.Ketorolac_Tromethamine_Injection.current`), and nothing beside the answer. The first checks a key every answer holds,
+`shortages.updated_at` (`exists`, `RESTRICT`). An order of it while no maker has it stops; in shortage, it warns. When the list
+cannot be had at all, every rule drops out instead, named in `engine_error`. A medicine of yours is a rule of its own. To see two medicines now, from a project with this package installed:
+
+```bash
+php vendor/hogansdesign/logictapcraft-sources/examples/drug-shortages/live.php
+```
+
+<!-- audience: adopter -->
+## Wire it in
+
+1. Copy [`templates/OurShortages.php.dist`](../templates/OurShortages.php.dist) into your app, and name your medicines, each with its form:
+
+   ```php
+   final class OurShortages extends DrugShortagesSource
+   {
+       public const array MEDICINES = ['Lorazepam | Injection', 'Amoxicillin | Capsule'];
+   }
+   ```
+
+2. Add it to your copy of [`templates/sources.config.php.dist`](../templates/sources.config.php.dist), as for [the weather](weather-alerts.md#wire-it-in), and run the
+   refresh from a timer, every six hours: the FDA's list changes once a day.
+3. Register the source with your `DataSourceService`. A tap loads it as `shortages`, with the medicine as its key:
+   `Lorazepam_Injection`, or several with commas between.
+
+| | |
+|---|---|
+| Needs | What [the weather](weather-alerts.md#wire-it-in) needs, and a host allowed to reach `https://api.fda.gov`. No key |
+| How many medicines | The FDA answers 1,000 questions a day to one address, and a medicine takes up to three: refreshed every six hours, about 80 |
+| Kept in your cache, and nowhere else | Each medicine: fresh for a day, then `is_stale`, then gone at 3 days. Change it with a constant of your class: `FRESH_FOR`, `KEEP_FOR` |
+| The FDA is down | The last good copy stands until it is 3 days old. Then the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing: say "shortages not checked" on your screen |
+
+<!-- /audience -->
+## What to know before you rely on it
+
+- **A medicine is named as the FDA's list names it,** its salt and all: `Ketorolac Tromethamine | Injection`. One the FDA doesn't
+  know is never read as well supplied: its refresh fails, and your log says which.
+- **A form takes in the longer ones that start with it:** `Tablet` counts `Tablet, Extended Release` too.
+- **A shortage is rarely every package.** Read `in_supply` beside `current` before you stop an order.
+- **US only, and not medical advice.** The list is the FDA's, in the public domain, and the FDA asks that it not be relied on to
+  make decisions about medical care. What your rules do with it is yours to judge.

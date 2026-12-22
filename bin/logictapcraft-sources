@@ -35,15 +35,20 @@ if ($command !== 'refresh' || $file === null || !is_file($file)) {
 $config = require $file;
 $asked = 0;
 $bad = 0;
-foreach ($config['sources'] as ['source' => $source, 'feed' => $feed]) {
+foreach ($config['sources'] as $entry) {
+    $source = $entry['source'];
     if ($only !== null && $only !== $source->getName()) {
         continue;
     }
     $asked++;
+    if (!isset($entry['feed'])) {
+        echo "{$source->getName()}: nothing to refresh, it is asked when a tap needs it\n";
+        continue;
+    }
     // Into the very Shelf the source reads: a source on ShelvedSourceBase names it, so the two can never be wired apart.
     $shelf = $source instanceof ShelvedSourceBase ? $source->shelf() : new Shelf($config['cache']);
     $refresher = new Refresher($shelf, new Breaker($config['cache']), $config['logger']);
-    foreach ($refresher->refresh($source, $feed) as $key => $outcome) {
+    foreach ($refresher->refresh($source, $entry['feed']) as $key => $outcome) {
         echo "{$source->getName()} $key: $outcome\n";
         $bad += $outcome === Refresher::REFRESHED ? 0 : 1;
     }

@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_CDC_ILLNESS",
+    "area": "CHECK_IN",
+    "sequence": 5,
+    "target": [
+        "illness.week_ending"
+    ],
+    "operator_name": "days_from_today_>=",
+    "criteria": [
+        -14
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The illness figures are recent.",
+    "fail": "The illness figures are more than two weeks old.",
+    "warn": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them.",
+    "description": "The CDC publishes on Fridays for the week that ended the Saturday before, so the newest figures are 6 to 13 days old."
+}

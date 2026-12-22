@@ -1,0 +1,310 @@
+{
+  "today": "2026-12-21",
+  "cases": [
+    {
+      "name": "less flu than the nation, and falling",
+      "data_sources": {
+        "illness": {
+          "week_ending": "2026-12-12",
+          "state": "Texas",
+          "is_reported": true,
+          "flu": {
+            "percent": 3.0,
+            "last_week": 3.2,
+            "us": 3.4
+          },
+          "covid": {
+            "percent": 0.7,
+            "last_week": 0.7,
+            "us": 1.0
+          },
+          "rsv": {
+            "percent": 0.5,
+            "last_week": 0.5,
+            "us": 0.3
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "Texas, the week ending December 12: more flu than the nation, and falling",
+      "data_sources": {
+        "illness": {
+          "week_ending": "2026-12-12",
+          "state": "Texas",
+          "is_reported": true,
+          "flu": {
+            "percent": 5.0,
+            "last_week": 5.2,
+            "us": 3.4
+          },
+          "covid": {
+            "percent": 0.7,
+            "last_week": 0.7,
+            "us": 1.0
+          },
+          "rsv": {
+            "percent": 0.5,
+            "last_week": 0.5,
+            "us": 0.3
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "less flu than the nation, and rising",
+      "data_sources": {
+        "illness": {
+          "week_ending": "2026-12-12",
+          "state": "Texas",
+          "is_reported": true,
+          "flu": {
+            "percent": 3.0,
+            "last_week": 2.1,
+            "us": 3.4
+          },
+          "covid": {
+            "percent": 0.7,
+            "last_week": 0.7,
+            "us": 1.0
+          },
+          "rsv": {
+            "percent": 0.5,
+            "last_week": 0.5,
+            "us": 0.3
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "the same as the nation and as last week",
+      "data_sources": {
+        "illness": {
+          "week_ending": "2026-12-12",
+          "state": "Texas",
+          "is_reported": true,
+          "flu": {
+            "percent": 3.4,
+            "last_week": 3.4,
+            "us": 3.4
+          },
+          "covid": {
+            "percent": 0.7,
+            "last_week": 0.7,
+            "us": 1.0
+          },
+          "rsv": {
+            "percent": 0.5,
+            "last_week": 0.5,
+            "us": 0.3
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "a state that reported nothing is never read as no flu",
+      "data_sources": {
+        "illness": {
+          "week_ending": "2026-12-12",
+          "state": "Florida",
+          "is_reported": false,
+          "flu": {
+            "percent": null,
+            "last_week": null,
+            "us": 3.4
+          },
+          "covid": {
+            "percent": null,
+            "last_week": null,
+            "us": 1.0
+          },
+          "rsv": {
+            "percent": null,
+            "last_week": null,
+            "us": 0.3
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "dropped": [
+          "field_blank",
+          "field_blank"
+        ],
+        "reactions": []
+      }
+    },
+    {
+      "name": "figures two weeks old",
+      "data_sources": {
+        "illness": {
+          "week_ending": "2026-12-07",
+          "state": "Texas",
+          "is_reported": true,
+          "flu": {
+            "percent": 3.0,
+            "last_week": 3.2,
+            "us": 3.4
+          },
+          "covid": {
+            "percent": 0.7,
+            "last_week": 0.7,
+            "us": 1.0
+          },
+          "rsv": {
+            "percent": 0.5,
+            "last_week": 0.5,
+            "us": 0.3
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "figures more than two weeks old",
+      "data_sources": {
+        "illness": {
+          "week_ending": "2026-12-06",
+          "state": "Texas",
+          "is_reported": true,
+          "flu": {
+            "percent": 3.0,
+            "last_week": 3.2,
+            "us": 3.4
+          },
+          "covid": {
+            "percent": 0.7,
+            "last_week": 0.7,
+            "us": 1.0
+          },
+          "rsv": {
+            "percent": 0.5,
+            "last_week": 0.5,
+            "us": 0.3
+          }
+        }
+      },
+      "expect": {
+        "success": true,
+        "conclusion_by": null,
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "dropped": [],
+        "reactions": []
+      }
+    },
+    {
+      "name": "the figures came without their known key",
+      "data_sources": {
+        "illness": {
+          "state": "Texas",
+          "is_reported": true,
+          "flu": {
+            "percent": 3.0,
+            "last_week": 3.2,
+            "us": 3.4
+          },
+          "covid": {
+            "percent": 0.7,
+            "last_week": 0.7,
+            "us": 1.0
+          },
+          "rsv": {
+            "percent": 0.5,
+            "last_week": 0.5,
+            "us": 0.3
+          }
+        }
+      },
+      "expect": {
+        "success": false,
+        "conclusion_by": 1,
+        "passed": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "dropped": [
+          "field_missing"
+        ],
+        "reactions": []
+      }
+    }
+  ]
+}

@@ -7,6 +7,30 @@ rely on, and says so here.
 
 ## [Unreleased]
 
+## [0.2.0-beta.3] - 2026-12-21
+
+### Changed
+
+- **No change to the package since 0.2.0-beta.2,** which was never published: this is the first release with what it lists.
+
+## [0.2.0-beta.2] - 2026-12-21
+
+### Added
+
+- **The day's exchange rates** (`ExchangeRates\ExchangeRatesSource`): price in your currency, and show or invoice in your customer's.
+  Ask for `USD`, and your rules and your screens read what a dollar is worth in 29 other currencies, as `rates.MXN`, from the European
+  Central Bank. One class is the whole integration, with no feed and no timer: the first to ask each day waits for the bank, and
+  everyone after reads your cache. Three worked rules come with it (`LTC_ECB_RATES · INVOICE`). It needs no key.
+- **Flu, COVID-19 and RSV by US state** (`RespiratoryIllness\RespiratoryIllnessSource`): ask for `Texas`, and your rules read the
+  share of its emergency room visits that are each, as `illness.flu.percent`, beside last week's and the nation's, from the CDC. One
+  rule works in every state. One class with no feed, as the exchange rates. A state that did not report reads as blank, never zero.
+  Five worked rules come with it (`LTC_CDC_ILLNESS · CHECK_IN`). It needs no key.
+
+### Changed
+
+- **Each source has a page of its own,** in `docs/`, and the README lists them, one line each.
+- **A source in your config may have no feed:** the refresh command says there is nothing to refresh for it, and goes on.
+
 ## [0.2.0-beta.1] - 2026-12-21
 
 ### Added
@@ -81,7 +105,9 @@ rely on, and says so here.
   record, how many say not to drive it, and how many to park it outside, for your rules to read as `recalls.Ford_F_150_2021.do_not_drive`.
   Extend it, name your cars in one constant, and run the refresh from a timer. It needs no key.
 
-[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.1...HEAD
+[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.3...HEAD
+[0.2.0-beta.3]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.3
+[0.2.0-beta.2]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.2
 [0.2.0-beta.1]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.1
 [0.1.0-beta.2]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.1.0-beta.2
 [0.1.0-beta.1]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.1.0-beta.1

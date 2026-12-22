@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_CDC_ILLNESS",
+    "area": "CHECK_IN",
+    "sequence": 4,
+    "target": [
+        "illness.flu.percent"
+    ],
+    "operator_name": "num_<=",
+    "criteria": [
+        "{{ illness.flu.last_week }}"
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "Flu here is not rising.",
+    "fail": "Flu here is higher than it was the week before.",
+    "warn": "Flu here is higher than it was the week before. Check your staffing for the days ahead.",
+    "description": "This week beside the last. The same rule reads illness.covid or illness.rsv."
+}
