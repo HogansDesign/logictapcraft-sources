@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_ECB_RATES",
+    "area": "INVOICE",
+    "sequence": 2,
+    "target": [
+        "rates.MXN"
+    ],
+    "operator_name": "num_>",
+    "criteria": [
+        0
+    ],
+    "sub_rule": null,
+    "on_fail": "RESTRICT",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "There is a rate for Mexican pesos.",
+    "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+    "warn": "",
+    "description": "The invoice is for a customer in Mexico. Another currency is a rule of its own: change MXN to its three letters."
+}

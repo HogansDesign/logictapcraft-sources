@@ -1,0 +1,19 @@
+{
+    "active": 0,
+    "type": "LTC_CDC_ILLNESS",
+    "area": "CHECK_IN",
+    "sequence": 1,
+    "target": [
+        "illness.week_ending"
+    ],
+    "operator_name": "exists",
+    "criteria": null,
+    "sub_rule": null,
+    "on_fail": "RESTRICT",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The illness figures are here, as the rules read them.",
+    "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+    "warn": "",
+    "description": "One key every answer holds, checked first: missing, the set stops. When the figures cannot be had at all, every rule drops out instead, named in engine_error."
+}

@@ -1,6 +1,6 @@
 {
   "name": "hogansdesign/logictapcraft-sources",
-  "description": "Tapcraft Sources, for Logic Tapcraft: what other organizations publish, as values your rules read. US weather alerts by county, US drug shortages by medicine, US car recalls by model, and the software flaws attackers are known to be using.",
+  "description": "Tapcraft Sources, for Logic Tapcraft: what other organizations publish, as values your rules read. US weather alerts by county, US drug shortages by medicine, US car recalls by model, the software flaws attackers are known to be using, the day's exchange rates, and respiratory illness by US state.",
   "type": "library",
   "license": "Apache-2.0",
   "homepage": "https://hogansdesign.net",

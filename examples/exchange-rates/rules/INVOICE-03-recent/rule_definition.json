@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_ECB_RATES",
+    "area": "INVOICE",
+    "sequence": 3,
+    "target": [
+        "rates.date"
+    ],
+    "operator_name": "days_from_today_>=",
+    "criteria": [
+        -5
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "The exchange rates are recent.",
+    "fail": "The exchange rates are more than five days old.",
+    "warn": "The exchange rates are more than five days old. Check the rate before you send this invoice.",
+    "description": "The ECB sets no rates on weekends and some holidays, so a few days old is normal. Five covers its longest closings."
+}

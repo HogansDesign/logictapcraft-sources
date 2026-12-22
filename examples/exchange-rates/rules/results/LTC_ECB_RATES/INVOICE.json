@@ -1,0 +1,471 @@
+{
+  "set": "LTC_ECB_RATES · INVOICE",
+  "cases": [
+    {
+      "name": "today's rates",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The exchange rates are here, as the rules read them.",
+            "fail": "The exchange rates came without rates.date, so the rules cannot trust them. Check the ECB source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.MXN"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "There is a rate for Mexican pesos.",
+            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -5
+            ],
+            "pass": "The exchange rates are recent.",
+            "fail": "The exchange rates are more than five days old.",
+            "warn": "The exchange rates are more than five days old. Check the rate before you send this invoice.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "a Monday morning, on Friday's rates",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The exchange rates are here, as the rules read them.",
+            "fail": "The exchange rates came without rates.date, so the rules cannot trust them. Check the ECB source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.MXN"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "There is a rate for Mexican pesos.",
+            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -5
+            ],
+            "pass": "The exchange rates are recent.",
+            "fail": "The exchange rates are more than five days old.",
+            "warn": "The exchange rates are more than five days old. Check the rate before you send this invoice.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "five days old, the ECB's longest closing",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The exchange rates are here, as the rules read them.",
+            "fail": "The exchange rates came without rates.date, so the rules cannot trust them. Check the ECB source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.MXN"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "There is a rate for Mexican pesos.",
+            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -5
+            ],
+            "pass": "The exchange rates are recent.",
+            "fail": "The exchange rates are more than five days old.",
+            "warn": "The exchange rates are more than five days old. Check the rate before you send this invoice.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "six days old",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The exchange rates are here, as the rules read them.",
+            "fail": "The exchange rates came without rates.date, so the rules cannot trust them. Check the ECB source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.MXN"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "There is a rate for Mexican pesos.",
+            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 3,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -5
+            ],
+            "pass": "The exchange rates are recent.",
+            "fail": "The exchange rates are more than five days old.",
+            "warn": "The exchange rates are more than five days old. Check the rate before you send this invoice.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 3,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "message": "The exchange rates are more than five days old. Check the rate before you send this invoice."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "the rates came without their known key",
+      "result": {
+        "success": false,
+        "conclusion_by": 1,
+        "conclusion_notice": "The exchange rates came without rates.date, so the rules cannot trust them. Check the ECB source.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 1,
+            "passed": false,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The exchange rates are here, as the rules read them.",
+            "fail": "The exchange rates came without rates.date, so the rules cannot trust them. Check the ECB source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.MXN"
+            ],
+            "operator": "num_>",
+            "criteria": [
+              0
+            ],
+            "pass": "There is a rate for Mexican pesos.",
+            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": [],
+        "engine_error": {
+          "message": "1 rule dropped out of the evaluation",
+          "dropped": [
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 3
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"rates.date\" is not in the data.",
+              "context": {
+                "fields": [
+                  "rates.date"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "no rate for pesos",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The exchange rates are here, as the rules read them.",
+            "fail": "The exchange rates came without rates.date, so the rules cannot trust them. Check the ECB source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.date"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -5
+            ],
+            "pass": "The exchange rates are recent.",
+            "fail": "The exchange rates are more than five days old.",
+            "warn": "The exchange rates are more than five days old. Check the rate before you send this invoice.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": [],
+        "engine_error": {
+          "message": "1 rule dropped out of the evaluation",
+          "dropped": [
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 2
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"rates.MXN\" is not in the data.",
+              "context": {
+                "fields": [
+                  "rates.MXN"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+    "active": 0,
+    "type": "LTC_CDC_ILLNESS",
+    "area": "CHECK_IN",
+    "sequence": 3,
+    "target": [
+        "illness.flu.percent"
+    ],
+    "operator_name": "num_<=",
+    "criteria": [
+        "{{ illness.flu.us }}"
+    ],
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "Flu here is no higher than in the country as a whole.",
+    "fail": "Flu here is higher than in the country as a whole.",
+    "warn": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in.",
+    "description": "The state beside the nation, both the CDC's own figures. A limit of your own is a rule of your own: compare illness.flu.percent with your number."
+}

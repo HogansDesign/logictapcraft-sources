@@ -24,6 +24,8 @@ body:
         - Drug shortages
         - Car recalls
         - Known exploited
+        - Exchange rates
+        - Respiratory illness
         - Not sure
   - type: input
     id: version

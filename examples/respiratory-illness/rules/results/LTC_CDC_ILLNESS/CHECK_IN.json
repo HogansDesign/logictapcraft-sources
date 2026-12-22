@@ -1,0 +1,967 @@
+{
+  "set": "LTC_CDC_ILLNESS · CHECK_IN",
+  "cases": [
+    {
+      "name": "less flu than the nation, and falling",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The illness figures are here, as the rules read them.",
+            "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.is_reported"
+            ],
+            "operator": "is_true",
+            "criteria": null,
+            "pass": "This state reported its figures this week.",
+            "fail": "This state did not report all its figures this week.",
+            "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.us }}"
+            ],
+            "pass": "Flu here is no higher than in the country as a whole.",
+            "fail": "Flu here is higher than in the country as a whole.",
+            "warn": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.last_week }}"
+            ],
+            "pass": "Flu here is not rising.",
+            "fail": "Flu here is higher than it was the week before.",
+            "warn": "Flu here is higher than it was the week before. Check your staffing for the days ahead.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -14
+            ],
+            "pass": "The illness figures are recent.",
+            "fail": "The illness figures are more than two weeks old.",
+            "warn": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "Texas, the week ending December 12: more flu than the nation, and falling",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The illness figures are here, as the rules read them.",
+            "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.is_reported"
+            ],
+            "operator": "is_true",
+            "criteria": null,
+            "pass": "This state reported its figures this week.",
+            "fail": "This state did not report all its figures this week.",
+            "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 3,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.us }}"
+            ],
+            "pass": "Flu here is no higher than in the country as a whole.",
+            "fail": "Flu here is higher than in the country as a whole.",
+            "warn": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.last_week }}"
+            ],
+            "pass": "Flu here is not rising.",
+            "fail": "Flu here is higher than it was the week before.",
+            "warn": "Flu here is higher than it was the week before. Check your staffing for the days ahead.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -14
+            ],
+            "pass": "The illness figures are recent.",
+            "fail": "The illness figures are more than two weeks old.",
+            "warn": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 3,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "message": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "less flu than the nation, and rising",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The illness figures are here, as the rules read them.",
+            "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.is_reported"
+            ],
+            "operator": "is_true",
+            "criteria": null,
+            "pass": "This state reported its figures this week.",
+            "fail": "This state did not report all its figures this week.",
+            "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.us }}"
+            ],
+            "pass": "Flu here is no higher than in the country as a whole.",
+            "fail": "Flu here is higher than in the country as a whole.",
+            "warn": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 4,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.last_week }}"
+            ],
+            "pass": "Flu here is not rising.",
+            "fail": "Flu here is higher than it was the week before.",
+            "warn": "Flu here is higher than it was the week before. Check your staffing for the days ahead.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -14
+            ],
+            "pass": "The illness figures are recent.",
+            "fail": "The illness figures are more than two weeks old.",
+            "warn": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 4,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "message": "Flu here is higher than it was the week before. Check your staffing for the days ahead."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "the same as the nation and as last week",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The illness figures are here, as the rules read them.",
+            "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.is_reported"
+            ],
+            "operator": "is_true",
+            "criteria": null,
+            "pass": "This state reported its figures this week.",
+            "fail": "This state did not report all its figures this week.",
+            "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.us }}"
+            ],
+            "pass": "Flu here is no higher than in the country as a whole.",
+            "fail": "Flu here is higher than in the country as a whole.",
+            "warn": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.last_week }}"
+            ],
+            "pass": "Flu here is not rising.",
+            "fail": "Flu here is higher than it was the week before.",
+            "warn": "Flu here is higher than it was the week before. Check your staffing for the days ahead.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -14
+            ],
+            "pass": "The illness figures are recent.",
+            "fail": "The illness figures are more than two weeks old.",
+            "warn": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "a state that reported nothing is never read as no flu",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The illness figures are here, as the rules read them.",
+            "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 2,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.is_reported"
+            ],
+            "operator": "is_true",
+            "criteria": null,
+            "pass": "This state reported its figures this week.",
+            "fail": "This state did not report all its figures this week.",
+            "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -14
+            ],
+            "pass": "The illness figures are recent.",
+            "fail": "The illness figures are more than two weeks old.",
+            "warn": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 2,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "message": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": [],
+        "engine_error": {
+          "message": "2 rules dropped out of the evaluation",
+          "dropped": [
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 3
+              },
+              "reason": "field_blank",
+              "message": "This check cannot run because \"illness.flu.percent\" is blank. Have it set, then try again.",
+              "context": {
+                "fields": [
+                  "illness.flu.percent"
+                ]
+              }
+            },
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 4
+              },
+              "reason": "field_blank",
+              "message": "This check cannot run because \"illness.flu.percent\" is blank. Have it set, then try again.",
+              "context": {
+                "fields": [
+                  "illness.flu.percent"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "figures two weeks old",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The illness figures are here, as the rules read them.",
+            "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.is_reported"
+            ],
+            "operator": "is_true",
+            "criteria": null,
+            "pass": "This state reported its figures this week.",
+            "fail": "This state did not report all its figures this week.",
+            "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.us }}"
+            ],
+            "pass": "Flu here is no higher than in the country as a whole.",
+            "fail": "Flu here is higher than in the country as a whole.",
+            "warn": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.last_week }}"
+            ],
+            "pass": "Flu here is not rising.",
+            "fail": "Flu here is higher than it was the week before.",
+            "warn": "Flu here is higher than it was the week before. Check your staffing for the days ahead.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 5,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -14
+            ],
+            "pass": "The illness figures are recent.",
+            "fail": "The illness figures are more than two weeks old.",
+            "warn": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "figures more than two weeks old",
+      "result": {
+        "success": true,
+        "conclusion_by": null,
+        "conclusion_notice": "These Tap Rules Passed.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 1,
+            "passed": true,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The illness figures are here, as the rules read them.",
+            "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.is_reported"
+            ],
+            "operator": "is_true",
+            "criteria": null,
+            "pass": "This state reported its figures this week.",
+            "fail": "This state did not report all its figures this week.",
+            "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.us }}"
+            ],
+            "pass": "Flu here is no higher than in the country as a whole.",
+            "fail": "Flu here is higher than in the country as a whole.",
+            "warn": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.last_week }}"
+            ],
+            "pass": "Flu here is not rising.",
+            "fail": "Flu here is higher than it was the week before.",
+            "warn": "Flu here is higher than it was the week before. Check your staffing for the days ahead.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 5,
+            "passed": false,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "days_from_today_>=",
+            "criteria": [
+              -14
+            ],
+            "pass": "The illness figures are recent.",
+            "fail": "The illness figures are more than two weeks old.",
+            "warn": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [
+          {
+            "level": "parent",
+            "when": "on_fail",
+            "rule_id": 0,
+            "sequence": 5,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "message": "The illness figures are more than two weeks old. Look at the CDC's site before you rely on them."
+          }
+        ],
+        "failed_without_blocking": {
+          "warned": 1,
+          "logged": 0
+        },
+        "reactions": []
+      }
+    },
+    {
+      "name": "the figures came without their known key",
+      "result": {
+        "success": false,
+        "conclusion_by": 1,
+        "conclusion_notice": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+        "evaluations": [
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 1,
+            "passed": false,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.week_ending"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "The illness figures are here, as the rules read them.",
+            "fail": "The illness figures came without illness.week_ending, so the rules cannot trust them. Check the CDC source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 2,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.is_reported"
+            ],
+            "operator": "is_true",
+            "criteria": null,
+            "pass": "This state reported its figures this week.",
+            "fail": "This state did not report all its figures this week.",
+            "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 3,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.us }}"
+            ],
+            "pass": "Flu here is no higher than in the country as a whole.",
+            "fail": "Flu here is higher than in the country as a whole.",
+            "warn": "Flu here is higher than in the country as a whole. Offer visitors a mask at check-in.",
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_CDC_ILLNESS",
+            "area": "CHECK_IN",
+            "sequence": 4,
+            "passed": true,
+            "on_fail": "WARN",
+            "on_pass": "CONTINUE",
+            "target": [
+              "illness.flu.percent"
+            ],
+            "operator": "num_<=",
+            "criteria": [
+              "{{ illness.flu.last_week }}"
+            ],
+            "pass": "Flu here is not rising.",
+            "fail": "Flu here is higher than it was the week before.",
+            "warn": "Flu here is higher than it was the week before. Check your staffing for the days ahead.",
+            "sub_rule": [],
+            "reaction": null
+          }
+        ],
+        "warnings": [],
+        "failed_without_blocking": {
+          "warned": 0,
+          "logged": 0
+        },
+        "reactions": [],
+        "engine_error": {
+          "message": "1 rule dropped out of the evaluation",
+          "dropped": [
+            {
+              "rule": {
+                "id": 0,
+                "sequence": 5
+              },
+              "reason": "field_missing",
+              "message": "This check cannot run because \"illness.week_ending\" is not in the data.",
+              "context": {
+                "fields": [
+                  "illness.week_ending"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
