@@ -1,0 +1,19 @@
+{
+    "active": 0,
+    "type": "LTC_CDC_ILLNESS",
+    "area": "CHECK_IN",
+    "sequence": 2,
+    "target": [
+        "illness.is_reported"
+    ],
+    "operator_name": "is_true",
+    "criteria": null,
+    "sub_rule": null,
+    "on_fail": "WARN",
+    "on_pass": "CONTINUE",
+    "reaction": null,
+    "pass": "This state reported its figures this week.",
+    "fail": "This state did not report all its figures this week.",
+    "warn": "This state did not report all its figures this week, so some of these checks could not run. That does not mean there is no illness.",
+    "description": "Some states go unreported. Their numbers are blank, never zero, so the rules that read them drop out; this one says so."
+}

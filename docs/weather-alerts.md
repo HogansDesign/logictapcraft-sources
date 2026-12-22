@@ -1,0 +1,85 @@
+<!-- audience: adopter, author · depth: guide -->
+<!-- summary: Severe weather and other alerts by US county: what a rule reads, worked rules, wiring it in, its limits -->
+# Weather alerts
+
+_Last updated: 2026-12-21 18:32:40 CST_
+
+One of the [Tapcraft Sources](../README.md), which says how to install them.
+
+The active alerts from the US National Weather Service in the counties you name, at least one county in at least one state. A rule
+names the state, or one of your counties in it:
+
+```text
+weather.<state>.<what>              weather.TX.alerts           every alert in Texas
+weather.<state>.<county>.<what>     weather.TX.Travis.severe    the severe ones in Travis County
+```
+
+| `<what>` | Counts the alerts in effect now that are (`upcoming` apart) |
+|---|---|
+| `alerts` | any at all |
+| `severe`, `mild` | severe or extreme; anything less |
+| `upcoming` | issued, and not begun yet: a storm on its way. It is in none of the other counts until it starts |
+| `winter`, `wind`, `thunderstorm`, `tornado`, `flood`, `tropical`, `fog`, `heat`, `fire` | of that type, whatever their severity |
+
+`0` is none. Every county you name is there, quiet or not, so its rules always decide; a county you don't name is not, and a
+rule on it drops out. A state's own counts are the whole state's. The source knows nothing of which counties border which, or lie
+between two places: a rule reads the counties it names, and a route is yours to name, county by county. `weather.is_stale` says the copy is
+old, and `weather.updated_at` from when it is (UTC).
+
+| To say | Target | Operator | Criteria | On fail |
+|---|---|---|---|---|
+| Stop on severe weather in Travis | `weather.TX.Travis.severe` | `num_=` | `[0]` | `RESTRICT` |
+| Or in Hays: one more rule | `weather.TX.Hays.severe` | `num_=` | `[0]` | `RESTRICT` |
+| Warn on any alert in Texas | `weather.TX.alerts` | `num_=` | `[0]` | `WARN` |
+| Warn that a storm is on its way to Travis | `weather.TX.Travis.upcoming` | `num_=` | `[0]` | `WARN` |
+| Compare with a value of yours | `trip.alerts_allowed` | `num_>=` | `["{{ weather.TX.Travis.alerts }}"]` | `WARN` |
+
+A sub-rule reads it the same way, in its `depends` or its criteria.
+
+**Its worked rules,** `LTC_NWS_ALERTS · APPROVAL`, eleven of them with their cases in
+[`examples/weather-alerts/rules/`](../examples/weather-alerts/rules/), send a crew out in Travis, Hays and Williamson counties only
+when none has severe weather, and warn on any alert in effect or on its way there. They read the answer itself, by its paths
+(`weather.TX.Travis.severe`), and nothing beside it. The first checks a key every answer holds, `weather.updated_at` (`exists`,
+`RESTRICT`): an answer without it stops the set. When the weather cannot be had at all, every rule drops out instead, named in
+`engine_error`: say "weather not checked" on your screen. A rule's path is fixed text: a county of yours is a rule of its own. To see Texas now, from a project with this package installed:
+
+```bash
+php vendor/hogansdesign/logictapcraft-sources/examples/weather-alerts/live.php "YourApp (you@example.com)"
+```
+
+<!-- audience: adopter -->
+## Wire it in
+
+1. Copy [`templates/OurWeather.php.dist`](../templates/OurWeather.php.dist) into your app, and name your states:
+
+   ```php
+   final class OurWeather extends WeatherAlertsSource
+   {
+       public const array STATES = ['TX'];
+   }
+   ```
+
+2. Copy [`templates/sources.config.php.dist`](../templates/sources.config.php.dist): name a folder for its cache, your logger and your
+   application (the service asks callers to say who they are). Run the refresh from a timer, every five minutes:
+   `vendor/bin/logictapcraft-sources refresh sources.config.php`.
+3. Register the source with your `DataSourceService`. A tap loads it as `weather`, with the state as its key: `TX`, or `TX,OK`.
+
+| | |
+|---|---|
+| Needs | PHP 8.4, its curl extension, a folder your app and the timer can both write to, and a host allowed to reach `https://api.weather.gov` |
+| The folder | Yours to make, wherever you like, but never where your web server serves it: whoever can write there can change what your rules read. With several servers, use a disk they share, or any PSR-16 cache of yours (Redis, say) in place of `FileCache` |
+| Kept in that cache, and nowhere else | Each state whole: fresh for 10 minutes, then `is_stale`, then gone at 2 hours. Change it with a constant of your class: `FRESH_FOR`, `KEEP_FOR` |
+| Delete it | `$shelf->forget('weather', 'TX')`; the next refresh puts it back |
+| The service is down | The last good copy stands until it is 2 hours old. Then the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing: say "weather not checked" on your screen |
+
+<!-- /audience -->
+## What to know before you rely on it
+
+- **A county is named as the service names it,** an accented letter as its plain one and `_` for a space or a mark: `Travis`,
+  `La_Salle`, `Dona_Ana`. A rule that misspells one
+  drops out, named in `engine_error`.
+- **An alert counts while it is in effect,** from the moment it starts until it ends, as your tap reads it. One issued
+  today for tomorrow's storm is in `upcoming` until the storm starts, then in the others: read both when you decide about later.
+- **An alert may cover only part of a county,** and counts for the whole of it.
+- **US only.** The alerts are the National Weather Service's, open data, and their use is yours to judge: this is not a
+  safety system.
