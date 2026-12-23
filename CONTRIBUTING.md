@@ -1,13 +1,18 @@
 # Contributing
 
-_Last updated: 2026-12-20 12:49:12 CST_
+_Last updated: 2026-12-23 14:19:00 CST_
 
 Thank you for taking the time. Tapcraft Sources, like Logic Tapcraft itself, are kept by one person, so here is how things
 work, briefly.
 
+## Questions, and hello
+
+Ask in [Tapcraft's Discussions](https://github.com/HogansDesign/logictapcraft/discussions), the one place for both packages, or
+just introduce yourself there.
+
 ## Issues
 
-Open an issue for a bug, a wrong number, a source you'd like, or a question: pick whichever form fits. Rather
+Open an issue for a bug, a wrong number, or a source you'd like: pick whichever form fits. Rather
 email? support@hogansdesign.net. For a security issue, please follow [`SECURITY.md`](SECURITY.md) instead, privately.
 
 **A number that looks wrong?** Look at the provider's own page first. If they say the same, it is theirs to put right; if they

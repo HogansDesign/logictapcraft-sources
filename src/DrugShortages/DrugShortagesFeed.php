@@ -72,6 +72,7 @@ final class DrugShortagesFeed implements Feed
             }
         }
         if ($found === 0) {
+            self::refuseNearlyNamed(array_column($listed, 'generic_name'), $name, $form);
             $this->confirm($listed === [], $name, $form, $timeout);
         }
         return $counts;
@@ -82,6 +83,24 @@ final class DrugShortagesFeed implements Feed
     {
         $plain = static fn(string $text): string => strtolower(trim((string) preg_replace('/\s+/', ' ', $text)));
         return preg_match('/^' . preg_quote($plain($medicine), '/') . '(?![a-z0-9])/D', $plain($words)) === 1;
+    }
+
+    /**
+     * None of its own is no good news when the list holds it under a nearby name: its salt left out ("Ketorolac" for "Ketorolac
+     * Tromethamine"), or its form written another way ("Injection, Solution" for "Injection"). The name, then words that make no
+     * combination of it (a comma, "and"), then the kind of form asked for.
+     *
+     * @param list<string> $listed
+     */
+    private static function refuseNearlyNamed(array $listed, string $name, string $form): void
+    {
+        $plain = static fn(string $text): string => trim((string) preg_replace('/\s+/', ' ', $text));
+        $kind = (string) preg_replace('/^.* /', '', explode(',', $form)[0]);   // "Solution" of "Oral Solution"
+        foreach ($listed as $words) {
+            if (preg_match('/^' . preg_quote($plain($name), '/') . '(?: (?!and )[^ ,;\/]+)*? ' . preg_quote($kind, '/') . '(?![a-z0-9])/i', $plain($words)) === 1) {
+                throw new RuntimeException("The FDA lists \"$words\", which \"$name | $form\" may be: name it as the list does.");
+            }
+        }
     }
 
     /** None listed is good news only when the list still answers by name and the medicine is one the FDA knows. */

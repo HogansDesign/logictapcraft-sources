@@ -7,6 +7,25 @@ rely on, and says so here.
 
 ## [Unreleased]
 
+## [0.2.0-beta.4] - 2026-12-23
+
+### Changed
+
+- **Questions have a place of their own:** Tapcraft's Discussions on GitHub, for both packages, or support@hogansdesign.net as before. The
+  README opens with a welcome that leads there, and an issue is for a bug, a wrong number or a source you'd like.
+
+### Fixed
+
+- **A drug shortage is never read as none because of how you named the medicine.** `Ketorolac | Injection`, its salt left out, or
+  `Ketorolac Tromethamine | Injection, Solution`, a longer form than the FDA's list uses, answered `current: 0` while the list held 25
+  packages in shortage. Its refresh now fails, and your log gives the listed name to use. After you update, read your log once: a
+  medicine it names has been answered as well supplied.
+- **The weather page's first step works as printed:** it names `COUNTIES`, which the class reads; `STATES` stopped it with an error.
+- **Each source's page gives its own refresh command, naming the source.** The weather's, every five minutes, named none, so it asked every
+  provider in your file each time: with a few medicines, past the FDA's 1,000 questions a day. If your timer names no source, give each its own.
+- **Each page says how to load its source in the browser:** with `{ cache: false }`. Without it a page left open keeps its first answer, and
+  `is_stale` never turns true. If yours stay open, add it.
+
 ## [0.2.0-beta.3] - 2026-12-21
 
 ### Changed
@@ -105,7 +124,8 @@ rely on, and says so here.
   record, how many say not to drive it, and how many to park it outside, for your rules to read as `recalls.Ford_F_150_2021.do_not_drive`.
   Extend it, name your cars in one constant, and run the refresh from a timer. It needs no key.
 
-[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.3...HEAD
+[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.4...HEAD
+[0.2.0-beta.4]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.4
 [0.2.0-beta.3]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.3
 [0.2.0-beta.2]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.2
 [0.2.0-beta.1]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.1
