@@ -2,7 +2,7 @@
 <!-- summary: Severe weather and other alerts by US county: what a rule reads, worked rules, wiring it in, its limits -->
 # Weather alerts
 
-_Last updated: 2026-12-21 18:32:40 CST_
+_Last updated: 2026-12-23 14:54:19 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -50,19 +50,22 @@ php vendor/hogansdesign/logictapcraft-sources/examples/weather-alerts/live.php "
 <!-- audience: adopter -->
 ## Wire it in
 
-1. Copy [`templates/OurWeather.php.dist`](../templates/OurWeather.php.dist) into your app, and name your states:
+1. Copy [`templates/OurWeather.php.dist`](../templates/OurWeather.php.dist) into your app, and name your counties, by state:
 
    ```php
    final class OurWeather extends WeatherAlertsSource
    {
-       public const array STATES = ['TX'];
+       public const array COUNTIES = ['TX' => ['Travis', 'Hays', 'Williamson']];
    }
    ```
 
 2. Copy [`templates/sources.config.php.dist`](../templates/sources.config.php.dist): name a folder for its cache, your logger and your
    application (the service asks callers to say who they are). Run the refresh from a timer, every five minutes:
-   `vendor/bin/logictapcraft-sources refresh sources.config.php`.
+   `vendor/bin/logictapcraft-sources refresh sources.config.php weather`. Name the source, as here: without a name the command asks every
+   provider in the file, each time.
 3. Register the source with your `DataSourceService`. A tap loads it as `weather`, with the state as its key: `TX`, or `TX,OK`.
+   In the browser, load it with `logicTapcraft.load('weather', 'TX', { cache: false })`: without that, the page keeps the first answer for as
+   long as it is open, its `is_stale` as it was then.
 
 | | |
 |---|---|

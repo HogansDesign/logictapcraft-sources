@@ -2,7 +2,7 @@
 <!-- summary: US drug shortages by medicine: what a rule reads, worked rules, wiring it in, its limits -->
 # Drug shortages
 
-_Last updated: 2026-12-21 18:32:40 CST_
+_Last updated: 2026-12-23 14:54:19 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -51,9 +51,12 @@ php vendor/hogansdesign/logictapcraft-sources/examples/drug-shortages/live.php
    ```
 
 2. Add it to your copy of [`templates/sources.config.php.dist`](../templates/sources.config.php.dist), as for [the weather](weather-alerts.md#wire-it-in), and run the
-   refresh from a timer, every six hours: the FDA's list changes once a day.
+   refresh from a timer of its own, every six hours: `vendor/bin/logictapcraft-sources refresh sources.config.php shortages`. The FDA's
+   list changes once a day, and on the weather's five minutes four medicines alone would pass its daily limit.
 3. Register the source with your `DataSourceService`. A tap loads it as `shortages`, with the medicine as its key:
    `Lorazepam_Injection`, or several with commas between.
+   In the browser, load it with `logicTapcraft.load('shortages', 'Lorazepam_Injection', { cache: false })`: without that, the page keeps the first answer for as
+   long as it is open, its `is_stale` as it was then.
 
 | | |
 |---|---|
@@ -66,7 +69,8 @@ php vendor/hogansdesign/logictapcraft-sources/examples/drug-shortages/live.php
 ## What to know before you rely on it
 
 - **A medicine is named as the FDA's list names it,** its salt and all: `Ketorolac Tromethamine | Injection`. One the FDA doesn't
-  know is never read as well supplied: its refresh fails, and your log says which.
+  know is never read as well supplied: its refresh fails, and your log says which. So does one the list holds under a nearby name
+  (`Ketorolac | Injection`, its salt left out, or `Ketorolac Tromethamine | Injection, Solution`): the log gives the name to use.
 - **A form takes in the longer ones that start with it:** `Tablet` counts `Tablet, Extended Release` too.
 - **A shortage is rarely every package.** Read `in_supply` beside `current` before you stop an order.
 - **US only, and not medical advice.** The list is the FDA's, in the public domain, and the FDA asks that it not be relied on to
