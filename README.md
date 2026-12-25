@@ -1,6 +1,6 @@
 # Tapcraft Sources
 
-_Last updated: 2026-12-23 14:54:19 CST_
+_Last updated: 2026-12-23 21:45:12 CST_
 
 **A source brings in facts from outside, so your rules can use them.** It only reads; your rules decide what the facts
 mean.
@@ -56,11 +56,11 @@ critical of yours to change: register it, and tap it.
 |---|---|
 | What it asks for: the counties, medicines, cars or software | One constant of your class: `COUNTIES`, `MEDICINES`, `CARS`, `PRODUCTS` |
 | How fresh it stays, and how long a copy is kept | `FRESH_FOR`, `KEEP_FOR` in your class (the exchange rates and the respiratory illness are kept until the day is over) |
-| How long it waits, and when it leaves a failing provider alone | `TIMEOUT`, `BREAK_AFTER`, `BREAK_FOR` in your class |
+| How long it waits, and when it leaves a failing provider alone | `TIMEOUT`, `BREAK_AFTER`, `BREAK_FOR` in your class (the exchange rates and the respiratory illness: `TIMEOUT`, and [`RestingHttp`](docs/exchange-rates.md#let-a-bank-that-is-down-rest) where you register them) |
 | Where its copies are kept | The cache in your copy of `templates/sources.config.php.dist`: `FileCache` in a folder of yours, or any PSR-16 cache (Redis, say) |
 | How often it is refreshed | Your timers, one for each source, running `vendor/bin/logictapcraft-sources refresh sources.config.php weather` (or `shortages`, `recalls`, `exploited`) |
 | What its rules decide | Your copies of the worked rules, in your rule store: thresholds, messages, what stops and what warns |
-| The example the Practice Lane opens on | Its answer to `sampleKey()`, and `sample()` in your class, which adds nothing but data a set's own form would hand it (the known exploited flaws' is `StackReviewSource`'s, fixed: the first flaw waiting on you, with an example reason) |
+| The example the Practice Lane opens on | Its answer to `sampleKey()`, and `sample()` in your class, which adds nothing but data a set's own form would hand it |
 
 Each worked set keeps its type under `LTC_` (`LTC_NWS_ALERTS`, `LTC_FDA_SHORTAGES`, `LTC_NHTSA_RECALLS`, `LTC_CISA_EXPLOITED`,
 `LTC_ECB_RATES`, `LTC_CDC_ILLNESS`): what you import is a copy, named `_COPY`, and yours to change.

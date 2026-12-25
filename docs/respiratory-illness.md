@@ -2,7 +2,7 @@
 <!-- summary: Flu, COVID-19 and RSV by US state: what a rule reads, worked rules, wiring it in, its limits -->
 # Respiratory illness
 
-_Last updated: 2026-12-21 18:32:40 CST_
+_Last updated: 2026-12-23 21:44:18 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -55,7 +55,7 @@ $illness = $dataSources->load('illness', ['foreign_key' => 'Texas']);
 |---|---|
 | Needs | PHP 8.4, its curl extension, a cache that outlives a request, and a host allowed to reach `https://data.cdc.gov`. No key |
 | Kept in your cache, and nowhere else | One answer for each state asked about, until the day (UTC) is over |
-| The CDC is down | Whoever asks waits up to 5 seconds (`TIMEOUT`, in a class of yours that extends it), and the next to ask tries again. Until it answers, the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing |
+| The CDC is down | Whoever asks waits up to 5 seconds (`TIMEOUT`, in a class of yours that extends it), and the next to ask tries again, unless you let it rest for a minute, as [the exchange rates](exchange-rates.md#let-a-bank-that-is-down-rest) can: `new RespiratoryIllnessSource(new RestingHttp(new Breaker($cache)))`. Until it answers, the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing |
 
 <!-- /audience -->
 ## What to know before you rely on it

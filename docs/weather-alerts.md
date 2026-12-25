@@ -2,7 +2,7 @@
 <!-- summary: Severe weather and other alerts by US county: what a rule reads, worked rules, wiring it in, its limits -->
 # Weather alerts
 
-_Last updated: 2026-12-23 14:54:19 CST_
+_Last updated: 2026-12-24 13:03:49 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -22,7 +22,7 @@ weather.<state>.<county>.<what>     weather.TX.Travis.severe    the severe ones 
 | `winter`, `wind`, `thunderstorm`, `tornado`, `flood`, `tropical`, `fog`, `heat`, `fire` | of that type, whatever their severity |
 
 `0` is none. Every county you name is there, quiet or not, so its rules always decide; a county you don't name is not, and a
-rule on it drops out. A state's own counts are the whole state's. The source knows nothing of which counties border which, or lie
+rule on it drops out. A state's own counts are the whole state's, the counties you don't name included. The source knows nothing of which counties border which, or lie
 between two places: a rule reads the counties it names, and a route is yours to name, county by county. `weather.is_stale` says the copy is
 old, and `weather.updated_at` from when it is (UTC).
 
@@ -63,7 +63,16 @@ php vendor/hogansdesign/logictapcraft-sources/examples/weather-alerts/live.php "
    application (the service asks callers to say who they are). Run the refresh from a timer, every five minutes:
    `vendor/bin/logictapcraft-sources refresh sources.config.php weather`. Name the source, as here: without a name the command asks every
    provider in the file, each time.
-3. Register the source with your `DataSourceService`. A tap loads it as `weather`, with the state as its key: `TX`, or `TX,OK`.
+3. Register every source in that file with your `DataSourceService`, once, where your app builds it:
+
+   ```php
+   $config = require 'sources.config.php';
+   foreach ($config['sources'] as ['source' => $source]) {
+       $dataSources->register($source);
+   }
+   ```
+
+   A tap loads this one as `weather`, with the state as its key: `TX`, or `TX,OK`.
    In the browser, load it with `logicTapcraft.load('weather', 'TX', { cache: false })`: without that, the page keeps the first answer for as
    long as it is open, its `is_stale` as it was then.
 
@@ -83,6 +92,12 @@ php vendor/hogansdesign/logictapcraft-sources/examples/weather-alerts/live.php "
   drops out, named in `engine_error`.
 - **An alert counts while it is in effect,** from the moment it starts until it ends, as your tap reads it. One issued
   today for tomorrow's storm is in `upcoming` until the storm starts, then in the others: read both when you decide about later.
+- **When the weather can't be refreshed, an alert with no stated end stops counting once its message expires.** The service gives some alerts
+  no end, only the time their message runs out, and usually sends a new message before then. An old copy can't know whether it did, so it never
+  reports an alert it can't confirm, and the county may read `0` while `weather.is_stale` is `true`. Where that matters, make a
+  rule on `weather.is_stale` a `RESTRICT`.
 - **An alert may cover only part of a county,** and counts for the whole of it.
+- **An alert for a whole state, or the whole country, counts in every county.** One for a county of your state that the service's own
+  list lacks fails the refresh, the code named in your log: the last good copy stands, never a county read as quiet by mistake.
 - **US only.** The alerts are the National Weather Service's, open data, and their use is yours to judge: this is not a
   safety system.

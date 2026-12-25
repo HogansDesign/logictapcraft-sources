@@ -2,7 +2,7 @@
 <!-- summary: US drug shortages by medicine: what a rule reads, worked rules, wiring it in, its limits -->
 # Drug shortages
 
-_Last updated: 2026-12-23 14:54:19 CST_
+_Last updated: 2026-12-24 13:03:49 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -53,7 +53,7 @@ php vendor/hogansdesign/logictapcraft-sources/examples/drug-shortages/live.php
 2. Add it to your copy of [`templates/sources.config.php.dist`](../templates/sources.config.php.dist), as for [the weather](weather-alerts.md#wire-it-in), and run the
    refresh from a timer of its own, every six hours: `vendor/bin/logictapcraft-sources refresh sources.config.php shortages`. The FDA's
    list changes once a day, and on the weather's five minutes four medicines alone would pass its daily limit.
-3. Register the source with your `DataSourceService`. A tap loads it as `shortages`, with the medicine as its key:
+3. Register it with your `DataSourceService`: [the weather's loop](weather-alerts.md#wire-it-in) registers every source in that file. A tap loads it as `shortages`, with the medicine as its key:
    `Lorazepam_Injection`, or several with commas between.
    In the browser, load it with `logicTapcraft.load('shortages', 'Lorazepam_Injection', { cache: false })`: without that, the page keeps the first answer for as
    long as it is open, its `is_stale` as it was then.
