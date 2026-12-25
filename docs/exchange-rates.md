@@ -2,7 +2,7 @@
 <!-- summary: The day's exchange rates: what a rule reads, showing a price, worked rules, wiring it in, its limits -->
 # Exchange rates
 
-_Last updated: 2026-12-21 18:32:40 CST_
+_Last updated: 2026-12-23 21:44:18 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -61,7 +61,20 @@ came back made into JSON, and how long it is kept.
 |---|---|
 | Needs | PHP 8.4, its curl extension, a cache that outlives a request, and a host allowed to reach `https://www.ecb.europa.eu`. No key |
 | Kept in your cache, and nowhere else | One answer for each currency you price in, until the day (UTC) is over |
-| The bank is down | Whoever asks waits up to 5 seconds (`TIMEOUT`, in a class of yours that extends it), and the next to ask tries again. Until it answers, the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing |
+| The bank is down | Whoever asks waits up to 5 seconds (`TIMEOUT`, in a class of yours that extends it), and the next to ask tries again, unless you [let it rest](#let-a-bank-that-is-down-rest). Until it answers, the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing |
+
+### Let a bank that is down rest
+
+While the bank is down, everyone who asks waits those 5 seconds. Give the source a `RestingHttp`, and after one failure the bank is
+left alone for a minute: whoever asks meanwhile is told at once that the rates can't be had, and the first to ask after it tries again.
+
+```php
+$dataSources->register(new ExchangeRatesSource(new RestingHttp(new Breaker($cache))));
+```
+
+It is `LogicTapcraft\Sources\RestingHttp`, over Tapcraft's own `LogicTapcraft\DataSources\Common\Breaker`, in the same cache. For another
+length, `new RestingHttp(new Breaker($cache), seconds: 30)`. The cost: when the bank comes back, your
+rates may follow up to a minute later. A currency the bank doesn't list is no failure, and rests nothing.
 
 <!-- /audience -->
 ## What to know before you rely on it

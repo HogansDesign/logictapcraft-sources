@@ -7,6 +7,39 @@ rely on, and says so here.
 
 ## [Unreleased]
 
+## [0.2.0-beta.6] - 2026-12-24
+
+### Added
+
+- **`RestingHttp`: leave the ECB or the CDC alone for a minute once it fails.** While one is down, everyone who asks for the exchange rates
+  or the respiratory illness waits for it, up to 5 seconds each. Give the source a `RestingHttp` where you register it, and once one
+  request has failed, the rest of that minute's are told at once. Opt-in: nothing changes until you do.
+
+### Fixed
+
+- **The links at the foot of this file lead only to versions published here.** One that never was led to a missing page.
+- **A CVE record whose versions are not a list is `unclear`.** It could read as not affected, or stop the review with an error.
+- **A weather alert that names no county fails the refresh,** and the last good copy stands. It was left out without a word.
+- **The weather page says what an old copy does with an alert that has no stated end:** it stops counting once its message expires, and
+  `weather.is_stale` is `true`. Make a rule on `is_stale` a `RESTRICT` where that matters.
+- **Each source's page shows the lines that register it,** and the known exploited flaws' page says what `$exploited` is.
+- **A weather alert is never dropped without a word because of its county codes.** One issued for a whole state counted in no county
+  and not for the state; it now counts in every county. One for a county the weather service's own list lacks was left out, so the
+  county read `0`; the refresh now fails, the code in your log, and the last good copy stands.
+- **When the list of your own software can't be read, the Practice Lane no longer blames CISA.** `StackReviewSource` says its file is what
+  failed, and with the next Tapcraft the cause is in your log.
+- **Exchange rates cut off on their way are refused.** A file that ended between two rates was taken as whole, and the currencies after it
+  were missing for the day.
+- **One lost answer no longer costs a product its known-exploited refresh.** Each CVE record that fails is asked for once more, and one that
+  fails twice is named in your log.
+
+## [0.2.0-beta.5] - 2026-12-23
+
+### Changed
+
+- The repository's own pull request check now also serves our private copy, where a release is tried first. Nothing you
+  install or run changes.
+
 ## [0.2.0-beta.4] - 2026-12-23
 
 ### Changed
@@ -124,10 +157,9 @@ rely on, and says so here.
   record, how many say not to drive it, and how many to park it outside, for your rules to read as `recalls.Ford_F_150_2021.do_not_drive`.
   Extend it, name your cars in one constant, and run the refresh from a timer. It needs no key.
 
-[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.4...HEAD
+[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.6...HEAD
+[0.2.0-beta.6]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.6
 [0.2.0-beta.4]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.4
 [0.2.0-beta.3]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.3
-[0.2.0-beta.2]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.2
 [0.2.0-beta.1]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.1
 [0.1.0-beta.2]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.1.0-beta.2
-[0.1.0-beta.1]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.1.0-beta.1
