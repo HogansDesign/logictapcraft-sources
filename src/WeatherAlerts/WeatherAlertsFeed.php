@@ -61,7 +61,7 @@ final class WeatherAlertsFeed implements Feed
     {
         self::checkState($key);
         $counties = $this->counties($key, $this->ask(self::COUNTIES . $key, $timeout));
-        return ['counties' => $counties, 'alerts' => self::alerts($counties, $this->ask(self::ALERTS . $key, $timeout))];
+        return ['counties' => $counties, 'alerts' => self::alerts(self::STATES[$key], $counties, $this->ask(self::ALERTS . $key, $timeout))];
     }
 
     /**
@@ -104,11 +104,12 @@ final class WeatherAlertsFeed implements Feed
     }
 
     /**
+     * @param string $digits the two digits the state's county codes start with
      * @param array<array-key, string> $counties
      * @param list<mixed> $messages
      * @return list<array<string, mixed>>
      */
-    private static function alerts(array $counties, array $messages): array
+    private static function alerts(string $digits, array $counties, array $messages): array
     {
         $replaced = [];
         foreach ($messages as $message) {
@@ -132,15 +133,27 @@ final class WeatherAlertsFeed implements Feed
             if ($alert['status'] !== 'Actual' || ($alert['messageType'] ?? null) === 'Cancel' || isset($replaced[$alert['id']])) {
                 continue;
             }
+            if ($codes === []) {
+                // Which counties it is for can't be told: left out, each would read as a quiet day.
+                throw new RuntimeException('The National Weather Service answered an alert that names no county.');
+            }
             $here = [];
             foreach ($codes as $code) {
                 // Six digits: a part of the county, 0 for all of it, then the county's own five.
                 if (!is_string($code) || preg_match('/^\d{6}$/D', $code) !== 1) {
                     throw new RuntimeException('The National Weather Service answered a county code that is not six digits.');
                 }
-                $here[substr($code, 1)] = true;
+                $county = substr($code, 1);
+                if ($county === '00000' || $county === "{$digits}000") {
+                    $here += $counties; // the whole country, or the whole state: every county of it
+                } elseif (isset($counties[$county])) {
+                    $here[$county] = true;
+                } elseif (str_starts_with($county, $digits)) {
+                    // A county of this state its own list lacks: left out, the alert would read as a quiet day there.
+                    throw new RuntimeException("The National Weather Service answered an alert for county code $code, which its list of the state's counties does not hold.");
+                }
             }
-            $here = array_keys(array_intersect_key($here, $counties));
+            $here = array_keys($here);
             if ($here !== []) {
                 $alerts[] = ['event' => $alert['event'], 'severity' => $alert['severity'], 'starts' => $alert['onset'] ?? $alert['effective'] ?? null,
                     'ends' => $alert['ends'] ?? $alert['expires'] ?? null, 'counties' => $here];

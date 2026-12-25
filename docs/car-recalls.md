@@ -2,7 +2,7 @@
 <!-- summary: US car recalls by make, model and year: what a rule reads, worked rules, wiring it in, its limits -->
 # Car recalls
 
-_Last updated: 2026-12-23 14:54:19 CST_
+_Last updated: 2026-12-24 13:03:49 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -52,7 +52,7 @@ php vendor/hogansdesign/logictapcraft-sources/examples/car-recalls/live.php
 
 2. Add it to your copy of [`templates/sources.config.php.dist`](../templates/sources.config.php.dist), as for [the weather](weather-alerts.md#wire-it-in), and run the
    refresh from a timer of its own, a few times a day: `vendor/bin/logictapcraft-sources refresh sources.config.php recalls`.
-3. Register the source with your `DataSourceService`. A tap loads it as `recalls`, with the car as its key:
+3. Register it with your `DataSourceService`: [the weather's loop](weather-alerts.md#wire-it-in) registers every source in that file. A tap loads it as `recalls`, with the car as its key:
    `Ford_F_150_2021`, or several with commas between.
    In the browser, load it with `logicTapcraft.load('recalls', 'Ford_F_150_2021', { cache: false })`: without that, the page keeps the first answer for as
    long as it is open, its `is_stale` as it was then.

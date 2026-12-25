@@ -26,7 +26,8 @@ use RuntimeException;
  *
  * This one class is the whole integration: the request, what the ECB answered made into JSON, and how long that is kept.
  * No timer and no feed. The first to ask each day waits for the ECB; your DataSourceService keeps the answer in the cache
- * you gave it, and everyone after reads that until the day (UTC) is over. A failure is never kept: the next to ask tries again.
+ * you gave it, and everyone after reads that until the day (UTC) is over. A failure is never kept: the next to ask tries again,
+ * unless you give it a RestingHttp.
  */
 class ExchangeRatesSource implements TapcraftSourceInterface
 {
@@ -89,16 +90,17 @@ class ExchangeRatesSource implements TapcraftSourceInterface
 
     /**
      * The rates' own day, and what one euro is worth in each currency, the euro among them. All of the file or none: a rate
-     * that can't be read refuses it, so a currency is never quietly left out.
+     * that can't be read, or a file cut off before its end, refuses it, so a currency is never quietly left out.
      *
      * @return array{0: string, 1: array<string, float>}
      */
     private static function read(string $xml): array
     {
+        $whole = preg_match('~</(?:\w+:)?Envelope>\s*$~D', $xml);
         $dated = preg_match('/<Cube\s+time=[\'"](\d{4}-\d{2}-\d{2})[\'"]/', $xml, $day);
         $read = preg_match_all('/<Cube\s+currency=[\'"]([A-Z]{3})[\'"]\s+rate=[\'"](\d+(?:\.\d+)?)[\'"]/', $xml, $found);
         $perEuro = ['EUR' => 1.0] + array_map(floatval(...), array_combine($found[1], $found[2]));
-        if ($dated !== 1 || $read === 0 || $read !== substr_count($xml, 'currency=') || count($perEuro) !== $read + 1 || min($perEuro) <= 0.0) {
+        if ($whole !== 1 || $dated !== 1 || $read === 0 || $read !== substr_count($xml, 'currency=') || count($perEuro) !== $read + 1 || min($perEuro) <= 0.0) {
             throw DataSourceException::invalidDataFormat(self::NAME, 'the European Central Bank\'s file is not the list of rates it was.');
         }
         return [$day[1], $perEuro];

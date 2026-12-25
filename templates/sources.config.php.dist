@@ -8,7 +8,8 @@ declare(strict_types=1);
 /*
  * Your shared data sources, read by your app (which registers each source) and by the refresh command (which
  * downloads for them). Copy it, fill in what is yours, and leave out a source you don't use. One with no feed needs
- * no refresh: the first tap to need it asks for it, and your DataSourceService keeps the answer in the cache you gave it.
+ * no refresh: the first tap to need it asks for it, and your DataSourceService keeps the answer in the cache you gave it. To
+ * leave its provider alone for a minute after a failure, give it a RestingHttp (docs/exchange-rates.md).
  */
 
 use App\DataSources\OurExploited;

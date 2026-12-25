@@ -1,9 +1,9 @@
 # Test summary
 
-**Release 0.2.0-beta.4**, built from commit `3bbb9908e7ce18a9fc39fde7a947cf0fc66aec63`, tested 2026-12-23 23:15 UTC.
+**Release 0.2.0-beta.6**, built from commit `ad917b0159c37d8972d2ebf61e06b78672b64a51`, tested 2026-12-24 22:32 UTC.
 
 | Suite | Tests | Result |
 |---|---|---|
-| Tapcraft Sources (PHPUnit) | 353 (642 assertions) | Every test passed, on the newest Tapcraft and on the oldest these sources take |
+| Tapcraft Sources (PHPUnit) | 386 (704 assertions) | Every test passed, on the newest Tapcraft and on the oldest these sources take |
 
 These are the package's own tests, run before every build; they do not ship with it, and they call no provider.

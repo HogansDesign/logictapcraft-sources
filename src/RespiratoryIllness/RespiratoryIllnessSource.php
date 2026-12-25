@@ -30,7 +30,8 @@ use RuntimeException;
  *
  * This one class is the whole integration: the request, what the CDC answered made into JSON, and how long that is kept.
  * No timer and no feed. The first to ask for a state each day waits for the CDC; your DataSourceService keeps the answer in
- * the cache you gave it, and everyone after reads that until the day (UTC) is over. A failure is never kept.
+ * the cache you gave it, and everyone after reads that until the day (UTC) is over. A failure is never kept: the
+ * next to ask tries again, unless you give it a RestingHttp.
  */
 class RespiratoryIllnessSource implements TapcraftSourceInterface
 {
