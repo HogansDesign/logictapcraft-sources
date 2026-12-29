@@ -2,7 +2,7 @@
 <!-- summary: US drug shortages by medicine: what a rule reads, worked rules, wiring it in, its limits -->
 # Drug shortages
 
-_Last updated: 2026-12-24 13:03:49 CST_
+_Last updated: 2026-12-27 15:43:47 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -29,7 +29,7 @@ old, and `shortages.updated_at` from when the oldest is (UTC).
 | Stop when no maker has it | a gate, `current` `num_>` `[0]` (`LOG`), and its sub-rule on `in_supply` | `num_>` | `[0]` | `RESTRICT` |
 
 **Its worked rules,** `LTC_FDA_SHORTAGES · ORDER`, five of them with their cases in
-[`examples/drug-shortages/rules/`](../examples/drug-shortages/rules/), check an order of ketorolac injection by its own paths
+[`fixtures/drug-shortages/`](../fixtures/drug-shortages/), check an order of ketorolac injection by its own paths
 (`shortages.Ketorolac_Tromethamine_Injection.current`), and nothing beside the answer. The first checks a key every answer holds,
 `shortages.updated_at` (`exists`, `RESTRICT`). An order of it while no maker has it stops; in shortage, it warns. When the list
 cannot be had at all, every rule drops out instead, named in `engine_error`. A medicine of yours is a rule of its own. To see two medicines now, from a project with this package installed:
@@ -41,19 +41,17 @@ php vendor/hogansdesign/logictapcraft-sources/examples/drug-shortages/live.php
 <!-- audience: adopter -->
 ## Wire it in
 
-1. Copy [`templates/OurShortages.php.dist`](../templates/OurShortages.php.dist) into your app, and name your medicines, each with its form:
+1. In your `logictapcraft.config.php`, name it in `sources`, with your medicines, each with its form:
 
    ```php
-   final class OurShortages extends DrugShortagesSource
-   {
-       public const array MEDICINES = ['Lorazepam | Injection', 'Amoxicillin | Capsule'];
-   }
+   'sources' => [
+       'shortages' => ['medicines' => ['Lorazepam | Injection', 'Amoxicillin | Capsule']],
+   ],
    ```
 
-2. Add it to your copy of [`templates/sources.config.php.dist`](../templates/sources.config.php.dist), as for [the weather](weather-alerts.md#wire-it-in), and run the
-   refresh from a timer of its own, every six hours: `vendor/bin/logictapcraft-sources refresh sources.config.php shortages`. The FDA's
+2. Run the refresh from a timer of its own, every six hours: `vendor/bin/logictapcraft-sources refresh logictapcraft.config.php shortages`. The FDA's
    list changes once a day, and on the weather's five minutes four medicines alone would pass its daily limit.
-3. Register it with your `DataSourceService`: [the weather's loop](weather-alerts.md#wire-it-in) registers every source in that file. A tap loads it as `shortages`, with the medicine as its key:
+3. The front file has it now; an app of your own registers it as [the weather](weather-alerts.md#wire-it-in) is. A tap loads it as `shortages`, with the medicine as its key:
    `Lorazepam_Injection`, or several with commas between.
    In the browser, load it with `logicTapcraft.load('shortages', 'Lorazepam_Injection', { cache: false })`: without that, the page keeps the first answer for as
    long as it is open, its `is_stale` as it was then.
@@ -64,6 +62,19 @@ php vendor/hogansdesign/logictapcraft-sources/examples/drug-shortages/live.php
 | How many medicines | The FDA answers 1,000 questions a day to one address, and a medicine takes up to three: refreshed every six hours, about 80 |
 | Kept in your cache, and nowhere else | Each medicine: fresh for a day, then `is_stale`, then gone at 3 days. Change it with a constant of your class: `FRESH_FOR`, `KEEP_FOR` |
 | The FDA is down | The last good copy stands until it is 3 days old. Then the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing: say "shortages not checked" on your screen |
+
+### A class of your own
+
+To change how long a copy is kept, or anything else its class says, extend it, and name your class in the config:
+`'shortages' => ['class' => OurShortages::class]`. It may name your medicines itself, and then the config need not:
+
+```php
+final class OurShortages extends DrugShortagesSource
+{
+    public const array MEDICINES = ['Lorazepam | Injection', 'Amoxicillin | Capsule'];
+    public const int KEEP_FOR = 172800;
+}
+```
 
 <!-- /audience -->
 ## What to know before you rely on it

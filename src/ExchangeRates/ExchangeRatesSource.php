@@ -118,10 +118,10 @@ class ExchangeRatesSource implements TapcraftSourceInterface
         return 'ECB';
     }
 
-    /** Its worked rules and their cases: examples/exchange-rates/rules/. */
+    /** Its worked rules and their cases: fixtures/exchange-rates/. */
     public function workedRules(): string
     {
-        return __DIR__ . '/../../examples/exchange-rates/rules';
+        return __DIR__ . '/../../fixtures/exchange-rates';
     }
 
     /** A price in US dollars. */

@@ -144,10 +144,10 @@ class RespiratoryIllnessSource implements TapcraftSourceInterface
         return 'CDC';
     }
 
-    /** Its worked rules and their cases: examples/respiratory-illness/rules/. */
+    /** Its worked rules and their cases: fixtures/respiratory-illness/. */
     public function workedRules(): string
     {
-        return __DIR__ . '/../../examples/respiratory-illness/rules';
+        return __DIR__ . '/../../fixtures/respiratory-illness';
     }
 
     public function sampleKey(): string

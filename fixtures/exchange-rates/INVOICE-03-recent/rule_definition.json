@@ -17,5 +17,5 @@
     "pass": "The exchange rates are recent.",
     "fail": "The exchange rates are more than five days old.",
     "warn": "The exchange rates are more than five days old. Check the rate before you send this invoice.",
-    "description": "The ECB sets no rates on weekends and some holidays, so a few days old is normal. Five covers its longest closings."
+    "description": "The ECB doesn't set rates every day, so a few days old is normal. Five covers its longest gap."
 }

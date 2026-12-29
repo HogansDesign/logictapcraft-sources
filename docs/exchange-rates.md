@@ -2,7 +2,7 @@
 <!-- summary: The day's exchange rates: what a rule reads, showing a price, worked rules, wiring it in, its limits -->
 # Exchange rates
 
-_Last updated: 2026-12-23 21:44:18 CST_
+_Last updated: 2026-12-27 15:43:47 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -36,7 +36,7 @@ day (UTC) is over, so everyone works from the same rates. There is no timer to r
 | Warn when the rates are old | `rates.date` | `days_from_today_>=` | `[-5]` | `WARN` |
 
 **Its worked rules,** `LTC_ECB_RATES · INVOICE`, three of them with their cases in
-[`examples/exchange-rates/rules/`](../examples/exchange-rates/rules/), check an invoice in pesos. The first checks a key every answer
+[`fixtures/exchange-rates/`](../fixtures/exchange-rates/), check an invoice in pesos. The first checks a key every answer
 holds, `rates.date` (`exists`, `RESTRICT`). When the rates cannot be had at all, every rule drops out instead, named in
 `engine_error`: say "no rate today" on your screen. To see a price now, from a project with this package installed:
 
@@ -47,7 +47,14 @@ php vendor/hogansdesign/logictapcraft-sources/examples/exchange-rates/live.php 1
 <!-- audience: adopter -->
 ## Wire it in
 
-Register it with your `DataSourceService`, and give that a cache that outlives a request ([`FileCache`](../templates/sources.config.php.dist), Redis):
+In your `logictapcraft.config.php`, name it in `sources`. It takes no settings, and needs no timer:
+
+```php
+'sources' => ['rates' => []],
+```
+
+The front file has it now, and an app of your own registers it as [the weather](weather-alerts.md#wire-it-in) is. Named there, it already
+[lets a bank that is down rest](#let-a-bank-that-is-down-rest). Or make it yourself, over a cache that outlives a request:
 
 ```php
 $dataSources = new DataSourceService($logger, $cache);

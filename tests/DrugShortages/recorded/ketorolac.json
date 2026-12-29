@@ -1,0 +1,193 @@
+{
+ "meta": {
+  "last_updated": "2026-12-18",
+  "results": {
+   "skip": 0,
+   "limit": 1000,
+   "total": 26
+  }
+ },
+ "results": [
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "76045-105-20",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/15/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "0641-6042-25",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/14/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "63323-162-01",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/15/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "76045-107-10",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/15/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "62332-601-25",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/16/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "0409-3793-01",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/07/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "72266-119-25",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/10/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "62332-600-25",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/16/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "0409-3795-01",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/07/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "25021-700-01",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/10/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "25021-701-02",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/10/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "0409-3796-01",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/07/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "0338-0072-25",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/03/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "63323-161-01",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/15/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "25021-701-01",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/10/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "0641-6043-25",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/14/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "62332-599-25",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/16/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "72266-118-25",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "12/10/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Tablet",
+   "package_ndc": "0378-1134-01",
+   "status": "To Be Discontinued",
+   "update_date": "04/20/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "63323-162-02",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/15/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "25021-701-02",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "11/06/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "0338-0069-10",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/03/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "25021-700-01",
+   "status": "Current",
+   "availability": "Limited Availability",
+   "update_date": "11/06/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "76045-104-10",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/15/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "25021-701-01",
+   "status": "Current",
+   "availability": "Available",
+   "update_date": "11/06/2026"
+  },
+  {
+   "generic_name": "Ketorolac Tromethamine Injection",
+   "package_ndc": "0641-6041-25",
+   "status": "Current",
+   "availability": "Unavailable",
+   "update_date": "12/14/2026"
+  }
+ ]
+}

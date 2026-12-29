@@ -9,15 +9,30 @@ declare(strict_types=1);
 /*
  * Keeps your shared data sources fresh. Run it from a timer:
  *
- *   vendor/bin/logictapcraft-sources refresh sources.config.php [source]
+ *   vendor/bin/logictapcraft-sources refresh logictapcraft.config.php [source]
  *
- * Exits 0 when every key was refreshed, 1 when one failed or is resting, 2 when it is asked wrongly.
+ * Exits 0 when every key was refreshed, 1 when one failed or is resting, 2 when it is asked wrongly. A source the config sets up
+ * wrong is named, the rest are refreshed, and it exits 1.
+ *
+ * Adds a source's starter rules to your rule store (the config's `rules`), once, switched off and yours to change:
+ *
+ *   vendor/bin/logictapcraft-sources seed logictapcraft.config.php [source]
+ *
+ * It only adds: a set that already holds a rule is left as it is. Exits 0 when done, 1 when a source is set up
+ * wrong (the rest are done), 2 when it is asked wrongly.
+ *
+ * The config is the one your app reads, its `sources` naming each source you use.
  */
 
 use LogicTapcraft\DataSources\Common\Breaker;
 use LogicTapcraft\DataSources\Common\Refresher;
 use LogicTapcraft\DataSources\Common\Shelf;
 use LogicTapcraft\DataSources\Common\ShelvedSourceBase;
+use LogicTapcraft\DataSources\TapcraftSourceInterface;
+use LogicTapcraft\Sources\Backend\TapcraftSources;
+use LogicTapcraft\Sources\KnownExploited\KnownExploitedSource;
+use LogicTapcraft\Sources\KnownExploited\StackReviewSource;
+use LogicTapcraft\Sources\StarterRules;
 
 // Composer's own path first: this package may be linked into vendor/, where nothing beside it is the app's.
 foreach ([$GLOBALS['_composer_autoload_path'] ?? '', __DIR__ . '/../../../autoload.php', __DIR__ . '/../vendor/autoload.php'] as $autoload) {
@@ -28,29 +43,54 @@ foreach ([$GLOBALS['_composer_autoload_path'] ?? '', __DIR__ . '/../../../autolo
 }
 
 [, $command, $file, $only] = $argv + [null, null, null, null];
-if ($command !== 'refresh' || $file === null || !is_file($file)) {
-    fwrite(STDERR, "usage: logictapcraft-sources refresh <sources.config.php> [source]\n");
+if (!in_array($command, ['refresh', 'seed'], true) || $file === null || !is_file($file)) {
+    fwrite(STDERR, "usage: logictapcraft-sources refresh|seed <logictapcraft.config.php> [source]\n");
     exit(2);
 }
-$config = require $file;
+try {
+    $config = TapcraftSources::open(require $file);
+} catch (Throwable $e) {
+    fwrite(STDERR, "$file: {$e->getMessage()}\n");
+    exit(2);
+}
+$starter = $command === 'seed' ? new StarterRules($config['rules']()) : null;
 $asked = 0;
 $bad = 0;
+foreach ($config['wrong'] as $name => $e) {
+    // review is set up by exploited's list: asked for by name, what is wrong with exploited is why it isn't there.
+    if ($only === null || $only === (string) $name || ($only === StackReviewSource::NAME && $name === KnownExploitedSource::NAME)) {
+        fwrite(STDERR, "$name: not set up. {$e->getMessage()}\n");
+        $asked++;
+        $bad++;
+    }
+}
 foreach ($config['sources'] as $entry) {
     $source = $entry['source'];
     if ($only !== null && $only !== $source->getName()) {
         continue;
     }
     $asked++;
-    if (!isset($entry['feed'])) {
-        echo "{$source->getName()}: nothing to refresh, it is asked when a tap needs it\n";
-        continue;
-    }
-    // Into the very Shelf the source reads: a source on ShelvedSourceBase names it, so the two can never be wired apart.
-    $shelf = $source instanceof ShelvedSourceBase ? $source->shelf() : new Shelf($config['cache']);
-    $refresher = new Refresher($shelf, new Breaker($config['cache']), $config['logger']);
-    foreach ($refresher->refresh($source, $entry['feed']) as $key => $outcome) {
-        echo "{$source->getName()} $key: $outcome\n";
-        $bad += $outcome === Refresher::REFRESHED ? 0 : 1;
+    try {
+        if ($starter !== null) {
+            foreach ($source instanceof TapcraftSourceInterface ? $starter->seed($source, 'logictapcraft-sources') : [] as $set => $added) {
+                echo "{$source->getName()}: $set, " . ($added === 0 ? 'left as it is: it already holds rules' : "$added rules added, switched off") . "\n";
+            }
+            continue;
+        }
+        if (!isset($entry['feed'])) {
+            echo "{$source->getName()}: nothing to refresh, it is asked when a tap needs it\n";
+            continue;
+        }
+        // Into the very Shelf the source reads: a source on ShelvedSourceBase names it, so the two can never be wired apart.
+        $shelf = $source instanceof ShelvedSourceBase ? $source->shelf() : new Shelf($config['cache']);
+        $refresher = new Refresher($shelf, new Breaker($config['cache']), $config['logger']);
+        foreach ($refresher->refresh($source, $entry['feed']) as $key => $outcome) {
+            echo "{$source->getName()} $key: $outcome\n";
+            $bad += $outcome === Refresher::REFRESHED ? 0 : 1;
+        }
+    } catch (Throwable $e) {   // a class of yours may throw anything: it costs itself alone
+        fwrite(STDERR, "{$source->getName()}: {$e->getMessage()}\n");
+        $bad++;
     }
 }
 if ($asked === 0) {
