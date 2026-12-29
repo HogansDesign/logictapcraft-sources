@@ -19,7 +19,11 @@ use LogicTapcraft\Exceptions\DataSourceException;
  *
  *     recalls.<car>.<what>         recalls.Ford_F_150_2021.do_not_drive
  *
- * Extend it, and name your cars, each by its make, model and year, as NHTSA does:
+ * Name your cars, each by its make, model and year, as NHTSA does, where you make it:
+ *
+ *     new CarRecallsSource($shelf, cars: ['Ford | F-150 | 2021', 'Honda | Civic | 2024'])
+ *
+ * or in a class of your own, which can change its other constants too:
  *
  *     final class OurRecalls extends CarRecallsSource
  *     {
@@ -42,11 +46,11 @@ use LogicTapcraft\Exceptions\DataSourceException;
  * It starts with nothing and keeps no list of its own: the Refresher asks NHTSA, through CarRecallsFeed, and the
  * answer lives in your cache. The source only reads it there, and never calls anyone.
  */
-abstract class CarRecallsSource extends ShelvedSourceBase implements TapcraftSourceInterface
+class CarRecallsSource extends ShelvedSourceBase implements TapcraftSourceInterface
 {
     public const string NAME = 'recalls';
 
-    /** Yours to set: the cars you ask about, "<make> | <model> | <year>", at least one. */
+    /** The cars you ask about when you name none where you make it, "<make> | <model> | <year>", at least one. */
     public const array CARS = [];
 
     /** Yours to change, in seconds (BREAK_AFTER is a count): see Tuning. A recall is news of the day, not the minute. */
@@ -59,21 +63,23 @@ abstract class CarRecallsSource extends ShelvedSourceBase implements TapcraftSou
     /** @var array<string, string> each car, by its key in a rule's path */
     private readonly array $cars;
 
-    final public function __construct(private readonly Shelf $shelf)
+    /** @param list<string>|null $cars the cars you ask about, written as CARS is; null for CARS itself */
+    final public function __construct(private readonly Shelf $shelf, ?array $cars = null)
     {
-        $cars = [];
-        foreach (static::CARS as $car) {
+        $where = $cars === null ? static::class . '::CARS' : 'the cars given to ' . static::class;
+        $byKey = [];
+        foreach ($cars ?? static::CARS as $car) {
             CarRecallsFeed::checkCar($car);
             $key = self::keyOf($car);
-            if (isset($cars[$key])) {
-                throw new InvalidArgumentException("Two cars in " . static::class . "::CARS are both $key to a rule.");
+            if (isset($byKey[$key])) {
+                throw new InvalidArgumentException("Two cars in $where are both $key to a rule.");
             }
-            $cars[$key] = $car;
+            $byKey[$key] = $car;
         }
-        if ($cars === []) {
-            throw new InvalidArgumentException('Name at least one car in ' . static::class . '::CARS.');
+        if ($byKey === []) {
+            throw new InvalidArgumentException("Name at least one car in $where.");
         }
-        $this->cars = $cars;
+        $this->cars = $byKey;
     }
 
     /** A car as a rule's path names it: "Ford | F-150 | 2021" is Ford_F_150_2021. */
@@ -126,10 +132,10 @@ abstract class CarRecallsSource extends ShelvedSourceBase implements TapcraftSou
         return 'NHTSA';
     }
 
-    /** Its worked rules and their cases: examples/car-recalls/rules/. */
+    /** Its worked rules and their cases: fixtures/car-recalls/. */
     public function workedRules(): string
     {
-        return __DIR__ . '/../../examples/car-recalls/rules';
+        return __DIR__ . '/../../fixtures/car-recalls';
     }
 
     /** Every car it is set up for. */

@@ -7,6 +7,65 @@ rely on, and says so here.
 
 ## [Unreleased]
 
+## [0.2.0-beta.10] - 2026-12-29
+
+### Changed
+
+- **Needs Tapcraft `0.2.0-beta.9` or later.** Upgrade the two together.
+
+## [0.2.0-beta.9] - 2026-12-29
+
+### Changed
+
+- **One source set up wrong costs itself alone.** Give `TapcraftSources::of()` your logger (`logger:`) and it names each source it can't set up there, and answers the
+  rest; with none, the first is thrown, as before. Tapcraft's front file gives it one: copy its `tapcraftSources` line again if you have a copy.
+- **`vendor/bin/logictapcraft-sources` does the rest too.** It names a source that is set up wrong, refreshes or seeds the others, and exits `1`; it refused them all
+  with `2`. Asked for one source by name, it no longer fails for a mistake in another. Asked for `review`, it names what is wrong with `exploited`, which sets it up.
+- **A class of yours that keeps a copy for less time than it is fresh is refused as it is set up,** by name; it used to stop the whole `refresh`.
+- **The README opens with why there are sources at all:** what happens outside your business can help you decide what happens inside it, whatever your industry.
+- **Your name goes by what you bring:** `CONTRIBUTING.md` promises that when your pull request is brought into Tapcraft Sources, that release's
+  changelog names you on its line, unless you'd rather not be.
+
+## [0.2.0-beta.8] - 2026-12-27
+
+### Changed
+
+- **Needs Tapcraft `0.2.0-beta.8` or later.** Upgrade the two together.
+
+## [0.2.0-beta.7] - 2026-12-27
+
+### Added
+
+- **One config for everything.** Name the sources you want in the `logictapcraft.config.php` you already have, each with its settings:
+  `'sources' => ['recalls' => ['cars' => ['Ford | F-150 | 2021']], 'rates' => []]`. They use the cache, the log and the rule store named there, and
+  `refresh` and `seed` read the same file. `backend/TapcraftSources.php` builds them, starter code to use or copy.
+- **Start from our rules, with one command.** `vendor/bin/logictapcraft-sources seed logictapcraft.config.php` adds each source's starter rules to your own
+  rule store, named as yours (`NWS_ALERTS`, without our `LTC_`) and switched off. It only adds: a set that already holds a rule is left as it is.
+  The store is the one your config's `rules` names.
+- **Name your counties, medicines, cars or software without writing a class.** Give them where you make the source:
+  `new CarRecallsSource($shelf, cars: ['Ford | F-150 | 2021'])`, or `counties:`, `medicines:`, `products:` for the others. A class of yours that names them
+  in its constant works as before.
+- **Each source's tests ship, PHP and JavaScript,** in `tests/`, to copy with the source when you make it your own. None calls a provider.
+
+### Changed
+
+- **Each source's rules are in `fixtures/<source>/`, in place of `examples/<source>/rules/`.** `examples/` keeps the scripts that read a source live. If a
+  script of yours names the old path, change it.
+- **Needs Tapcraft `0.2.0-beta.7` or later,** whose data source check these tests use.
+
+- **The exchange rates' worked rule on a recent rate explains itself more plainly:** the ECB doesn't set rates every day, so a few days old
+  is normal, and five covers its longest gap. What the rule checks is as it was.
+
+### Removed
+
+- **`sources.config.php`, and the four class templates beside it (`OurWeather`, `OurShortages`, `OurRecalls`, `OurExploited`).** Your
+  `logictapcraft.config.php` says it all, and `refresh` and `seed` read nothing else. To move:
+  1. Name each source you use in its `sources`, with the counties, medicines, cars or software you ask about, and for the weather your `contact`. To
+     keep a class of yours, name it: `'weather' => ['class' => OurWeather::class, 'contact' => 'YourApp (you@example.com)']`.
+  2. Say in its `cache` and `log` where the copies and the log go. Copies you have now are not read from there: refresh once.
+  3. In your app, register what `TapcraftSources::of($stores)` gives, in place of the sources your old file listed. The front file does it for you.
+  4. Point your timers at it: `vendor/bin/logictapcraft-sources refresh logictapcraft.config.php weather`. Then delete `sources.config.php`.
+
 ## [0.2.0-beta.6] - 2026-12-24
 
 ### Added
@@ -157,7 +216,8 @@ rely on, and says so here.
   record, how many say not to drive it, and how many to park it outside, for your rules to read as `recalls.Ford_F_150_2021.do_not_drive`.
   Extend it, name your cars in one constant, and run the refresh from a timer. It needs no key.
 
-[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.6...HEAD
+[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.10...HEAD
+[0.2.0-beta.10]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.10
 [0.2.0-beta.6]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.6
 [0.2.0-beta.4]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.4
 [0.2.0-beta.3]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.3
