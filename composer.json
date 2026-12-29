@@ -13,7 +13,7 @@
   "require": {
     "php": "^8.4",
     "ext-curl": "*",
-    "hogansdesign/logictapcraft": "^0.2.0-beta.1",
+    "hogansdesign/logictapcraft": "^0.2.0-beta.9",
     "psr/log": "^3.0"
   },
   "bin": [
@@ -21,7 +21,8 @@
   ],
   "autoload": {
     "psr-4": {
-      "LogicTapcraft\\Sources\\": "src/"
+      "LogicTapcraft\\Sources\\": "src/",
+      "LogicTapcraft\\Sources\\Backend\\": "backend/"
     }
   },
   "config": {

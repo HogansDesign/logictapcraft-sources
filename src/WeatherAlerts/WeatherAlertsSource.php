@@ -20,7 +20,11 @@ use LogicTapcraft\Exceptions\DataSourceException;
  *     weather.<state>.<what>              weather.TX.alerts           every alert in Texas
  *     weather.<state>.<county>.<what>     weather.TX.Travis.severe    the severe ones in Travis County
  *
- * Extend it, and name your counties, at least one in at least one state:
+ * Name your counties, at least one in at least one state, where you make it:
+ *
+ *     new WeatherAlertsSource($shelf, counties: ['TX' => ['Travis', 'Hays', 'Williamson']])
+ *
+ * or in a class of your own, which can change its other constants too:
  *
  *     final class OurWeather extends WeatherAlertsSource
  *     {
@@ -46,13 +50,13 @@ use LogicTapcraft\Exceptions\DataSourceException;
  * It starts with nothing and keeps no list of its own: the Refresher asks the weather service, through
  * WeatherAlertsFeed, and the answer lives in your cache. The source only reads it there, and never calls anyone.
  */
-abstract class WeatherAlertsSource extends ShelvedSourceBase implements TapcraftSourceInterface
+class WeatherAlertsSource extends ShelvedSourceBase implements TapcraftSourceInterface
 {
     public const string NAME = 'weather';
 
     /**
-     * Yours to set: the counties you ask about, by their state's postal code, at least one county in at least one state:
-     * ['TX' => ['Travis', 'Hays']].
+     * The counties you ask about when you name none where you make it, by their state's postal code, at least one county in
+     * at least one state: ['TX' => ['Travis', 'Hays']].
      *
      * @var array<string, list<string>>
      */
@@ -78,25 +82,34 @@ abstract class WeatherAlertsSource extends ShelvedSourceBase implements Tapcraft
         'fire' => '/\b(fire|red flag)\b/i',
     ];
 
-    /** @param (Closure(): int)|null $now seconds since the epoch (for tests) */
-    final public function __construct(private readonly Shelf $shelf, private readonly ?Closure $now = null)
+    /** @var array<string, list<string>> the counties it asks about, by their state's postal code */
+    private readonly array $counties;
+
+    /**
+     * @param (Closure(): int)|null $now seconds since the epoch (for tests)
+     * @param array<string, list<string>>|null $counties the counties you ask about, written as COUNTIES is; null for COUNTIES itself
+     */
+    final public function __construct(private readonly Shelf $shelf, private readonly ?Closure $now = null, ?array $counties = null)
     {
-        $named = 'Name at least one county in at least one state in ' . static::class . "::COUNTIES, such as ['TX' => ['Travis']].";
-        if (static::COUNTIES === []) {
+        $where = $counties === null ? static::class . '::COUNTIES' : 'the counties given to ' . static::class;
+        $named = "Name at least one county in at least one state in $where, such as ['TX' => ['Travis']].";
+        $counties ??= static::COUNTIES;
+        if ($counties === []) {
             throw new InvalidArgumentException($named);
         }
-        foreach (static::COUNTIES as $state => $counties) {
+        foreach ($counties as $state => $ofState) {
             WeatherAlertsFeed::checkState($state);
-            if (!is_array($counties) || $counties === [] || !array_is_list($counties)) {
+            if (!is_array($ofState) || $ofState === [] || !array_is_list($ofState)) {
                 throw new InvalidArgumentException("$named $state names none.");
             }
-            foreach ($counties as $county) {
+            foreach ($ofState as $county) {
                 if (!is_string($county) || preg_match('/^[A-Za-z0-9]+(_[A-Za-z0-9]+)*$/D', $county) !== 1) {
                     throw new InvalidArgumentException('Name a county as the weather service names it, _ for a space or a mark, such as "La_Salle": '
                         . json_encode($county, JSON_INVALID_UTF8_SUBSTITUTE) . " in $state is not one.");
                 }
             }
         }
+        $this->counties = $counties;
     }
 
     public function shelf(): Shelf
@@ -111,7 +124,7 @@ abstract class WeatherAlertsSource extends ShelvedSourceBase implements Tapcraft
 
     public function keys(): array
     {
-        return array_keys(static::COUNTIES);
+        return array_keys($this->counties);
     }
 
 
@@ -126,12 +139,12 @@ abstract class WeatherAlertsSource extends ShelvedSourceBase implements Tapcraft
     {
         $parts = [];
         foreach (explode(',', (string) ($criteria['foreign_key'] ?? '')) as $state) {
-            if (!isset(static::COUNTIES[$state])) {
+            if (!isset($this->counties[$state])) {
                 throw DataSourceException::noRecord(self::NAME, 'this state is not one it is set up for.');
             }
             $parts[$state] = [$state];
         }
-        return $this->fromShelf($this->shelf, $parts, fn(array $copies, string $state): array => $this->counted($copies[0], static::COUNTIES[$state]));
+        return $this->fromShelf($this->shelf, $parts, fn(array $copies, string $state): array => $this->counted($copies[0], $this->counties[$state]));
     }
 
 
@@ -141,7 +154,7 @@ abstract class WeatherAlertsSource extends ShelvedSourceBase implements Tapcraft
      * lists.
      *
      * @param array{counties: array<array-key, string>, alerts: list<array<string, mixed>>} $copy what the feed answered
-     * @param list<string> $named the state's counties in COUNTIES
+     * @param list<string> $named the state's counties it asks about
      * @return array<string, mixed>
      */
     private function counted(array $copy, array $named): array
@@ -176,16 +189,16 @@ abstract class WeatherAlertsSource extends ShelvedSourceBase implements Tapcraft
         return 'NWS';
     }
 
-    /** Its worked rules and their cases: examples/weather-alerts/rules/. */
+    /** Its worked rules and their cases: fixtures/weather-alerts/. */
     public function workedRules(): string
     {
-        return __DIR__ . '/../../examples/weather-alerts/rules';
+        return __DIR__ . '/../../fixtures/weather-alerts';
     }
 
     /** Every state it is set up for. */
     public function sampleKey(): string
     {
-        return implode(',', array_keys(static::COUNTIES));
+        return implode(',', array_keys($this->counties));
     }
 
     /** Nothing beside the answer: its worked rules read the counties they name, in the answer itself. */

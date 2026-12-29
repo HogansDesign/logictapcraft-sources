@@ -2,7 +2,7 @@
 <!-- summary: Flu, COVID-19 and RSV by US state: what a rule reads, worked rules, wiring it in, its limits -->
 # Respiratory illness
 
-_Last updated: 2026-12-23 21:44:18 CST_
+_Last updated: 2026-12-27 15:43:47 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -27,11 +27,11 @@ illness.<virus>.<what>     illness.flu.percent     the share of emergency room v
 |---|---|---|---|---|
 | Warn when flu is above the nation's | `illness.flu.percent` | `num_<=` | `["{{ illness.flu.us }}"]` | `WARN` |
 | Warn when it is rising | `illness.flu.percent` | `num_<=` | `["{{ illness.flu.last_week }}"]` | `WARN` |
-| Warn above a limit of yours | `illness.flu.percent` | `num_<=` | `["{{ policy.flu_limit }}"]` | `WARN` |
+| Warn above a limit of yours | `illness.flu.percent` | `num_<=` | `["{{ clinic.flu_limit }}"]` | `WARN` |
 | Warn when the state did not report | `illness.is_reported` | `is_true` | | `WARN` |
 
 **Its worked rules,** `LTC_CDC_ILLNESS · CHECK_IN`, five of them with their cases in
-[`examples/respiratory-illness/rules/`](../examples/respiratory-illness/rules/), check a visitor in. They hold no limit of ours: each
+[`fixtures/respiratory-illness/`](../fixtures/respiratory-illness/), check a visitor in. They hold no limit of ours: each
 compares the CDC's own figures. The first checks a key every answer holds, `illness.week_ending` (`exists`, `RESTRICT`). When the
 figures cannot be had at all, every rule drops out instead, named in `engine_error`: say "illness not checked" on your screen. To see
 a state now, from a project with this package installed:
@@ -43,7 +43,8 @@ php vendor/hogansdesign/logictapcraft-sources/examples/respiratory-illness/live.
 <!-- audience: adopter -->
 ## Wire it in
 
-Register it with your `DataSourceService`, and give that a cache that outlives a request, as for the [exchange rates](exchange-rates.md#wire-it-in).
+In your `logictapcraft.config.php`, name it in `sources`: `'illness' => []`. It takes no settings, and a CDC that is down is left to rest for a
+minute, as for the [exchange rates](exchange-rates.md#wire-it-in). Or register it with your `DataSourceService` yourself, over a cache that outlives a request.
 There is no timer: the first to ask for a state each day waits, and everyone after reads your cache.
 
 ```php

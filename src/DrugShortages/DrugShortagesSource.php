@@ -19,7 +19,11 @@ use LogicTapcraft\Exceptions\DataSourceException;
  *
  *     shortages.<medicine>.<what>         shortages.Lorazepam_Injection.current
  *
- * Extend it, and name your medicines, each with its form, as the FDA's list does:
+ * Name your medicines, each with its form, as the FDA's list does, where you make it:
+ *
+ *     new DrugShortagesSource($shelf, medicines: ['Lorazepam | Injection', 'Amoxicillin | Capsule'])
+ *
+ * or in a class of your own, which can change its other constants too:
  *
  *     final class OurShortages extends DrugShortagesSource
  *     {
@@ -41,11 +45,11 @@ use LogicTapcraft\Exceptions\DataSourceException;
  * It starts with nothing and keeps no list of its own: the Refresher asks the FDA, through DrugShortagesFeed, and the
  * answer lives in your cache. The source only reads it there, and never calls anyone.
  */
-abstract class DrugShortagesSource extends ShelvedSourceBase implements TapcraftSourceInterface
+class DrugShortagesSource extends ShelvedSourceBase implements TapcraftSourceInterface
 {
     public const string NAME = 'shortages';
 
-    /** Yours to set: the medicines you ask about, "<name> | <form>", at least one. */
+    /** The medicines you ask about when you name none where you make it, "<name> | <form>", at least one. */
     public const array MEDICINES = [];
 
     /** Yours to change, in seconds (BREAK_AFTER is a count): see Tuning. The FDA's list changes once a day. */
@@ -58,21 +62,23 @@ abstract class DrugShortagesSource extends ShelvedSourceBase implements Tapcraft
     /** @var array<string, string> each medicine, by its key in a rule's path */
     private readonly array $medicines;
 
-    final public function __construct(private readonly Shelf $shelf)
+    /** @param list<string>|null $medicines the medicines you ask about, written as MEDICINES is; null for MEDICINES itself */
+    final public function __construct(private readonly Shelf $shelf, ?array $medicines = null)
     {
-        $medicines = [];
-        foreach (static::MEDICINES as $medicine) {
+        $where = $medicines === null ? static::class . '::MEDICINES' : 'the medicines given to ' . static::class;
+        $byKey = [];
+        foreach ($medicines ?? static::MEDICINES as $medicine) {
             DrugShortagesFeed::checkMedicine($medicine);
             $key = self::keyOf($medicine);
-            if (isset($medicines[$key])) {
-                throw new InvalidArgumentException("Two medicines in " . static::class . "::MEDICINES are both $key to a rule.");
+            if (isset($byKey[$key])) {
+                throw new InvalidArgumentException("Two medicines in $where are both $key to a rule.");
             }
-            $medicines[$key] = $medicine;
+            $byKey[$key] = $medicine;
         }
-        if ($medicines === []) {
-            throw new InvalidArgumentException('Name at least one medicine in ' . static::class . '::MEDICINES.');
+        if ($byKey === []) {
+            throw new InvalidArgumentException("Name at least one medicine in $where.");
         }
-        $this->medicines = $medicines;
+        $this->medicines = $byKey;
     }
 
     /** A medicine as a rule's path names it: "Lorazepam | Injection" is Lorazepam_Injection. */
@@ -125,10 +131,10 @@ abstract class DrugShortagesSource extends ShelvedSourceBase implements Tapcraft
         return 'FDA';
     }
 
-    /** Its worked rules and their cases: examples/drug-shortages/rules/. */
+    /** Its worked rules and their cases: fixtures/drug-shortages/. */
     public function workedRules(): string
     {
-        return __DIR__ . '/../../examples/drug-shortages/rules';
+        return __DIR__ . '/../../fixtures/drug-shortages';
     }
 
     /** Every medicine it is set up for. */

@@ -2,7 +2,7 @@
 <!-- summary: US car recalls by make, model and year: what a rule reads, worked rules, wiring it in, its limits -->
 # Car recalls
 
-_Last updated: 2026-12-24 13:03:49 CST_
+_Last updated: 2026-12-27 15:43:47 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -26,10 +26,10 @@ old, and `recalls.updated_at` from when the oldest is (UTC).
 |---|---|---|---|---|
 | Stop on a do-not-drive recall | `recalls.Ford_F_150_2021.do_not_drive` | `num_=` | `[0]` | `RESTRICT` |
 | Warn of one that may catch fire | `recalls.Ford_F_150_2021.park_outside` | `num_=` | `[0]` | `WARN` |
-| Warn of more than you accept | `recalls.Ford_F_150_2021.all` | `num_<=` | `["{{ policy.recalls_limit }}"]` | `WARN` |
+| Warn of more than you accept | `recalls.Ford_F_150_2021.all` | `num_<=` | `["{{ shop.recalls_limit }}"]` | `WARN` |
 
 **Its worked rules,** `LTC_NHTSA_RECALLS · CHECK_OUT`, five of them with their cases in
-[`examples/car-recalls/rules/`](../examples/car-recalls/rules/), check a 2024 Subaru Outback on its way out by its own paths
+[`fixtures/car-recalls/`](../fixtures/car-recalls/), check a 2024 Subaru Outback on its way out by its own paths
 (`recalls.Subaru_Outback_2024.do_not_drive`), and nothing beside the answer. The first checks a key every answer holds,
 `recalls.updated_at` (`exists`, `RESTRICT`). A do-not-drive recall keeps it in the lot; a park-outside one warns. When the recalls
 cannot be had at all, every rule drops out instead, named in `engine_error`. A car of yours is a rule of its own. To see two cars now, from a project with this package installed:
@@ -41,18 +41,16 @@ php vendor/hogansdesign/logictapcraft-sources/examples/car-recalls/live.php
 <!-- audience: adopter -->
 ## Wire it in
 
-1. Copy [`templates/OurRecalls.php.dist`](../templates/OurRecalls.php.dist) into your app, and name your cars:
+1. In your `logictapcraft.config.php`, name it in `sources`, with your cars:
 
    ```php
-   final class OurRecalls extends CarRecallsSource
-   {
-       public const array CARS = ['Ford | F-150 | 2021', 'Honda | Civic | 2024'];
-   }
+   'sources' => [
+       'recalls' => ['cars' => ['Ford | F-150 | 2021', 'Honda | Civic | 2024']],
+   ],
    ```
 
-2. Add it to your copy of [`templates/sources.config.php.dist`](../templates/sources.config.php.dist), as for [the weather](weather-alerts.md#wire-it-in), and run the
-   refresh from a timer of its own, a few times a day: `vendor/bin/logictapcraft-sources refresh sources.config.php recalls`.
-3. Register it with your `DataSourceService`: [the weather's loop](weather-alerts.md#wire-it-in) registers every source in that file. A tap loads it as `recalls`, with the car as its key:
+2. Run the refresh from a timer of its own, a few times a day: `vendor/bin/logictapcraft-sources refresh logictapcraft.config.php recalls`.
+3. The front file has it now; an app of your own registers it as [the weather](weather-alerts.md#wire-it-in) is. A tap loads it as `recalls`, with the car as its key:
    `Ford_F_150_2021`, or several with commas between.
    In the browser, load it with `logicTapcraft.load('recalls', 'Ford_F_150_2021', { cache: false })`: without that, the page keeps the first answer for as
    long as it is open, its `is_stale` as it was then.
@@ -62,6 +60,19 @@ php vendor/hogansdesign/logictapcraft-sources/examples/car-recalls/live.php
 | Needs | What [the weather](weather-alerts.md#wire-it-in) needs, and a host allowed to reach `https://api.nhtsa.gov` and `https://vpic.nhtsa.dot.gov`. No key |
 | Kept in your cache, and nowhere else | Each car: fresh for a day, then `is_stale`, then gone at 3 days. Change it with a constant of your class: `FRESH_FOR`, `KEEP_FOR` |
 | NHTSA is down | The last good copy stands until it is 3 days old. Then the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing: say "recalls not checked" on your screen |
+
+### A class of your own
+
+To change how long a copy is kept, or anything else its class says, extend it, and name your class in the config:
+`'recalls' => ['class' => OurRecalls::class]`. It may name your cars itself, and then the config need not:
+
+```php
+final class OurRecalls extends CarRecallsSource
+{
+    public const array CARS = ['Ford | F-150 | 2021', 'Honda | Civic | 2024'];
+    public const int KEEP_FOR = 172800;
+}
+```
 
 <!-- /audience -->
 ## What to know before you rely on it

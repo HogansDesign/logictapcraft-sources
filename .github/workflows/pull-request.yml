@@ -75,5 +75,5 @@ jobs:
             set -e
             composer validate --no-check-publish /package/composer.json
             composer install --no-interaction --no-progress
-            for rules in vendor/hogansdesign/logictapcraft-sources/examples/*/rules; do vendor/bin/logictapcraft-cases "$rules"; done
+            for rules in vendor/hogansdesign/logictapcraft-sources/fixtures/*; do vendor/bin/logictapcraft-cases "$rules"; done
             vendor/bin/logictapcraft-sources 2>&1 | grep "^usage: logictapcraft-sources refresh"'
