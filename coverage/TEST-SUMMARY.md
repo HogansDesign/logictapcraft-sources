@@ -1,6 +1,6 @@
 # Test summary
 
-**Release 0.2.0-beta.10**, built from commit `72b8f854efdcf6a91cd101f27dd2774c80ff1551`, tested 2026-12-29 06:36 UTC.
+**Release 0.2.0-beta.11**, built from commit `cc7de89ec1978126e53fa9a86bf5c15c5427dc05`, tested 2026-12-30 04:59 UTC.
 
 | Suite | Tests | Result |
 |---|---|---|

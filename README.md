@@ -1,6 +1,6 @@
 # Tapcraft Sources
 
-_Last updated: 2026-12-28 21:31:12 CST_
+_Last updated: 2026-12-29 22:24:29 CST_
 
 **What happens outside your business can help you decide what happens inside it.** A storm warning matters to an airline, a trucking
 company and a roofing crew, each for its own reason. Tap it, and your rules decide what it means for you. These sources show what's
@@ -13,8 +13,8 @@ mean.
 > relay and not a race: if you get ahead, reach back and bring the rest of us along.
 > [Come say hello](https://github.com/HogansDesign/logictapcraft/discussions).
 
-These are the ready-made integrations for [Logic Tapcraft](https://github.com/HogansDesign/logictapcraft), the core: a rules engine for PHP and JavaScript that lets you
-change the rules at any point in your app without a release. Each source here is optional, and they are a package of their own because they call
+These are the ready-made integrations for [Logic Tapcraft](https://github.com/HogansDesign/logictapcraft), the core: a rules engine for PHP and JavaScript: tap your code once,
+where something gets decided, and what gets checked there is a list you can read, test, count and change. Each source here is optional, and they are a package of their own because they call
 other organizations and need PHP's curl, and the core does neither. Use one as it is, extend it, or copy it to build your own.
 
 ## The sources
