@@ -7,6 +7,13 @@ rely on, and says so here.
 
 ## [Unreleased]
 
+## [0.2.0-beta.11] - 2026-12-29
+
+### Changed
+
+- **The README says what Logic Tapcraft is in its new words:** tap your code once, where something gets decided, and what gets checked there is a list you can read, test, count and
+  change. No source changed.
+
 ## [0.2.0-beta.10] - 2026-12-29
 
 ### Changed
@@ -216,7 +223,8 @@ rely on, and says so here.
   record, how many say not to drive it, and how many to park it outside, for your rules to read as `recalls.Ford_F_150_2021.do_not_drive`.
   Extend it, name your cars in one constant, and run the refresh from a timer. It needs no key.
 
-[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.10...HEAD
+[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.11...HEAD
+[0.2.0-beta.11]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.11
 [0.2.0-beta.10]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.10
 [0.2.0-beta.6]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.6
 [0.2.0-beta.4]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.4
