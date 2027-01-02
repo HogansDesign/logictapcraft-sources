@@ -121,15 +121,14 @@
         }
       },
       "expect": {
-        "success": true,
-        "conclusion_by": null,
+        "success": false,
+        "conclusion_by": 2,
         "passed": [
           true,
+          false,
           true
         ],
-        "dropped": [
-          "field_missing"
-        ],
+        "dropped": [],
         "reactions": []
       }
     }

@@ -2,7 +2,7 @@
 <!-- summary: The day's exchange rates: what a rule reads, showing a price, worked rules, wiring it in, its limits -->
 # Exchange rates
 
-_Last updated: 2026-12-27 15:43:47 CST_
+_Last updated: 2026-12-30 15:14:59 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -32,7 +32,7 @@ day (UTC) is over, so everyone works from the same rates. There is no timer to r
 
 | To say | Target | Operator | Criteria | On fail |
 |---|---|---|---|---|
-| Stop without a rate for pesos | `rates.MXN` | `num_>` | `[0]` | `RESTRICT` |
+| Stop without a rate for pesos | `rates.MXN` | `exists` | | `RESTRICT` |
 | Warn when the rates are old | `rates.date` | `days_from_today_>=` | `[-5]` | `WARN` |
 
 **Its worked rules,** `LTC_ECB_RATES · INVOICE`, three of them with their cases in
@@ -68,7 +68,24 @@ came back made into JSON, and how long it is kept.
 |---|---|
 | Needs | PHP 8.4, its curl extension, a cache that outlives a request, and a host allowed to reach `https://www.ecb.europa.eu`. No key |
 | Kept in your cache, and nowhere else | One answer for each currency you price in, until the day (UTC) is over |
-| The bank is down | Whoever asks waits up to 5 seconds (`TIMEOUT`, in a class of yours that extends it), and the next to ask tries again, unless you [let it rest](#let-a-bank-that-is-down-rest). Until it answers, the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing |
+| The bank is down | Whoever asks waits up to 5 seconds (`TIMEOUT`, in [a class of yours](#wait-longer-or-less) that extends it), and the next to ask tries again, unless you [let it rest](#let-a-bank-that-is-down-rest). Until it answers, the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing |
+
+### Wait longer, or less
+
+To change `TIMEOUT`, extend the class. The config's `rates` takes no settings, a `class` included, so leave `rates` out of `sources` and register your class yourself,
+in the `sources:` of Tapcraft's [front file](https://github.com/HogansDesign/logictapcraft/blob/main/docs/reference/php-config.md#switch-it-on) or with your own
+`DataSourceService`. Its namespace is yours, and Composer must be able to load it:
+
+```php
+namespace App\Tapcraft;
+
+use LogicTapcraft\Sources\ExchangeRates\ExchangeRatesSource;
+
+final class OurRates extends ExchangeRatesSource
+{
+    public const int TIMEOUT = 2;
+}
+```
 
 ### Let a bank that is down rest
 
@@ -93,5 +110,5 @@ rates may follow up to a minute later. A currency the bank doesn't list is no fa
 - **Keep the rate with the invoice.** Tomorrow's will be another.
 - **The bank sets them about 16:00 its own time on working days.** Whoever asks earlier gets the last working day's, for the rest of the
   day; on a weekend, Friday's. `rates.date` says which.
-- **Not every currency is there.** Panama's balboa is not, for one: a rule on a currency the bank doesn't list drops out.
+- **Not every currency is there.** Panama's balboa is not, for one: `exists` stops on one the bank doesn't list; any other operator drops out.
 - **A rule's path is fixed text:** each currency you invoice in is a rule of its own.

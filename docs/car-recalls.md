@@ -2,7 +2,7 @@
 <!-- summary: US car recalls by make, model and year: what a rule reads, worked rules, wiring it in, its limits -->
 # Car recalls
 
-_Last updated: 2026-12-27 15:43:47 CST_
+_Last updated: 2026-12-30 15:14:59 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -45,7 +45,7 @@ php vendor/hogansdesign/logictapcraft-sources/examples/car-recalls/live.php
 
    ```php
    'sources' => [
-       'recalls' => ['cars' => ['Ford | F-150 | 2021', 'Honda | Civic | 2024']],
+       'recalls' => ['cars' => ['Ford | F-150 | 2021', 'Subaru | Outback | 2024']],
    ],
    ```
 
@@ -67,12 +67,18 @@ To change how long a copy is kept, or anything else its class says, extend it, a
 `'recalls' => ['class' => OurRecalls::class]`. It may name your cars itself, and then the config need not:
 
 ```php
+namespace App\Tapcraft;
+
+use LogicTapcraft\Sources\CarRecalls\CarRecallsSource;
+
 final class OurRecalls extends CarRecallsSource
 {
     public const array CARS = ['Ford | F-150 | 2021', 'Honda | Civic | 2024'];
     public const int KEEP_FOR = 172800;
 }
 ```
+
+Its namespace is yours. Composer must be able to load it, and the config names it whole: `\App\Tapcraft\OurRecalls::class`.
 
 <!-- /audience -->
 ## What to know before you rely on it
@@ -81,5 +87,5 @@ final class OurRecalls extends CarRecallsSource
   repaired. To look up one car, enter its VIN at [nhtsa.gov/recalls](https://www.nhtsa.gov/recalls).
 - **A car is named as NHTSA names it.** One it doesn't know is never read as having no recall: its refresh fails, and your log says which.
 - **A hybrid may be filed apart,** as `Toyota | Camry Hybrid | 2025` is. When a name finds no recall and a longer one does, its refresh
-  fails and your log gives the longer name. When both have some, each counts its own: name both.
+  fails and, with `debug` on in your config, your log gives the longer name. When both have some, each counts its own: name both.
 - **US only.** The recalls are NHTSA's, and their use is yours to judge: this is not a safety system.

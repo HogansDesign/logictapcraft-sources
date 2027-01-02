@@ -39,10 +39,10 @@ use Throwable;
  * The Tapcraft Sources your logictapcraft.config.php names in its `sources`, built, each with its settings:
  *
  *     'sources' => [
- *         'weather' => ['contact' => 'YourApp (you@example.com)', 'counties' => ['TX' => ['Travis', 'Hays']]],
- *         'shortages' => ['medicines' => ['Lorazepam | Injection']],
- *         'recalls' => ['cars' => ['Ford | F-150 | 2021']],
- *         'exploited' => ['products' => ['php' => ['PHP Group | PHP', 'PHP | PHP']]],
+ *         'weather' => ['contact' => 'YourApp (you@example.com)', 'counties' => ['TX' => ['Travis', 'Hays', 'Williamson']]],
+ *         'shortages' => ['medicines' => ['Lorazepam | Injection', 'Ketorolac Tromethamine | Injection']],
+ *         'recalls' => ['cars' => ['Ford | F-150 | 2021', 'Subaru | Outback | 2024']],
+ *         'exploited' => ['products' => ['php' => ['PHP Group | PHP', 'PHP | PHP']], 'list' => '/var/lib/your-app/tech-stack.json'],
  *         'rates' => [],
  *         'illness' => [],
  *     ],
@@ -54,8 +54,8 @@ use Throwable;
  *     list     of exploited: the path of your list of what you run; with it, `review` is there too (StackReviewSource)
  *
  * Nothing is defaulted and nothing is repaired: a source there is not, or a setting unknown, missing or of the wrong kind, is refused,
- * naming it. Given a log, that costs the one source alone: the log names it, and the rest are built. Starter code: use it as it is,
- * or copy it and make it yours.
+ * naming it (SettingRefused). Given a log, that costs the one source alone: the log names it and the setting, and with debug off never its value, and
+ * the rest are built. Starter code: use it as it is, or copy it and make it yours.
  */
 final class TapcraftSources
 {
@@ -76,7 +76,7 @@ final class TapcraftSources
      * @param CacheInterface|null $yours your own PSR-16 cache, for a config that names none
      * @param LoggerInterface|null $logger told of each source that can't be set up, and the rest are answered; none, and the first is refused
      * @return list<DataSourceInterface> none when the config's sources is false
-     * @throws InvalidArgumentException naming what is wrong, when there is no $logger to tell
+     * @throws SettingRefused naming what is wrong, when there is no $logger to tell
      */
     public static function of(Stores $stores, ?CacheInterface $yours = null, ?LoggerInterface $logger = null): array
     {
@@ -123,7 +123,7 @@ final class TapcraftSources
     private static function tell(array $wrong, ?LoggerInterface $logger): void
     {
         foreach ($wrong as $name => $e) {
-            $logger?->error('A Tapcraft Source could not be set up; the rest goes on without it.', ['source' => (string) $name, 'exception' => $e]);
+            $logger?->error('A Tapcraft Source could not be set up; the rest goes on without it.', ['source' => (string) $name, 'exception' => $e] + ($e instanceof SettingRefused ? ['setting' => $e->setting] : []));
         }
     }
 
@@ -142,7 +142,9 @@ final class TapcraftSources
             try {
                 $built = self::checked((string) $name, $settings, $cache);
                 foreach ($built as ['source' => $source]) {
-                    $source instanceof ShelvedSource && $source->tuning();   // a class of yours whose constants don't fit is refused here, not as it refreshes
+                    if ($source instanceof ShelvedSource) {
+                        self::setting("sources.$name.class", $source->tuning(...));   // a class of yours whose constants don't fit is refused here, not as it refreshes
+                    }
                 }
                 array_push($entries, ...$built);
             } catch (Throwable $e) {   // a class of yours may throw anything
@@ -157,25 +159,45 @@ final class TapcraftSources
      *
      * @param array<string, mixed> $settings
      * @return list<array{source: DataSourceInterface, feed?: Feed}>
-     * @throws InvalidArgumentException naming what is wrong
+     * @throws SettingRefused naming what is wrong
      */
     private static function checked(string $name, array $settings, CacheInterface $cache): array
     {
-        $takes = self::SETTINGS[$name] ?? throw new InvalidArgumentException("There is no Tapcraft Source $name, which the config's sources names: there are " . implode(', ', array_keys(self::SETTINGS)));
+        $takes = self::SETTINGS[$name] ?? throw new SettingRefused("sources.$name", "There is no Tapcraft Source $name, which the config's sources names: there are " . implode(', ', array_keys(self::SETTINGS)));
         $unknown = array_diff(array_keys($settings), $takes);
         if ($unknown !== []) {
-            throw new InvalidArgumentException("Unknown setting in the config's sources.$name: " . implode(', ', $unknown) . ($takes === [] ? ' (it takes none)' : ' (it takes ' . implode(', ', $takes) . ')'));
+            throw new SettingRefused("sources.$name." . implode(", sources.$name.", $unknown), "Unknown setting in the config's sources.$name: " . implode(', ', $unknown) . ($takes === [] ? ' (it takes none)' : ' (it takes ' . implode(', ', $takes) . ')'));
         }
         try {
             return self::one($name, $settings, $cache);
-        } catch (InvalidArgumentException $e) {
-            throw new InvalidArgumentException("The config's sources.$name: {$e->getMessage()}", previous: $e);
+        } catch (SettingRefused $e) {
+            throw new SettingRefused("sources.$name.{$e->setting}", "The config's sources.$name: {$e->getMessage()}", $e);
         }
     }
 
     /**
+     * What $built builds from one setting, its own refusal given the setting's name.
+     *
+     * @template T
+     * @param callable(): T $built
+     * @return T
+     * @throws SettingRefused
+     */
+    private static function setting(string $setting, callable $built): mixed
+    {
+        try {
+            return $built();
+        } catch (InvalidArgumentException $e) {
+            throw $e instanceof SettingRefused ? $e : new SettingRefused($setting, $e->getMessage(), $e);
+        }
+    }
+
+    /**
+     * One source, each setting refused by its name within the source's (counties).
+     *
      * @param array<string, mixed> $settings
      * @return list<array{source: DataSourceInterface, feed?: Feed}>
+     * @throws SettingRefused
      */
     private static function one(string $name, array $settings, CacheInterface $cache): array
     {
@@ -185,16 +207,17 @@ final class TapcraftSources
         switch ($name) {
             case WeatherAlertsSource::NAME:
                 $class = self::yours($settings, WeatherAlertsSource::class);
-                return [['source' => new $class($shelf, counties: self::named($settings, 'counties')), 'feed' => new WeatherAlertsFeed(self::text($settings, 'contact'))]];
+                return [['source' => self::over($settings, 'counties', static fn(?array $counties): DataSourceInterface => new $class($shelf, counties: $counties)),
+                    'feed' => self::setting('contact', static fn(): Feed => new WeatherAlertsFeed(self::text($settings, 'contact')))]];
             case DrugShortagesSource::NAME:
                 $class = self::yours($settings, DrugShortagesSource::class);
-                return [['source' => new $class($shelf, medicines: self::named($settings, 'medicines')), 'feed' => new DrugShortagesFeed()]];
+                return [['source' => self::over($settings, 'medicines', static fn(?array $medicines): DataSourceInterface => new $class($shelf, medicines: $medicines)), 'feed' => new DrugShortagesFeed()]];
             case CarRecallsSource::NAME:
                 $class = self::yours($settings, CarRecallsSource::class);
-                return [['source' => new $class($shelf, cars: self::named($settings, 'cars')), 'feed' => new CarRecallsFeed()]];
+                return [['source' => self::over($settings, 'cars', static fn(?array $cars): DataSourceInterface => new $class($shelf, cars: $cars)), 'feed' => new CarRecallsFeed()]];
             case KnownExploitedSource::NAME:
                 $class = self::yours($settings, KnownExploitedSource::class);
-                $exploited = new $class($shelf, products: self::named($settings, 'products'));
+                $exploited = self::over($settings, 'products', static fn(?array $products): DataSourceInterface => new $class($shelf, products: $products));
                 $review = array_key_exists('list', $settings) ? [['source' => new StackReviewSource($exploited, self::text($settings, 'list'))]] : [];
                 return [['source' => $exploited, 'feed' => new KnownExploitedFeed()], ...$review];
             case ExchangeRatesSource::NAME:
@@ -202,6 +225,18 @@ final class TapcraftSources
             default:
                 return [['source' => new RespiratoryIllnessSource($resting())]];
         }
+    }
+
+    /**
+     * A source built over what it asks about ($what, a setting), refused by that setting's name, or by `class` when a class of yours names it.
+     *
+     * @param array<string, mixed> $settings
+     * @param callable(array<array-key, mixed>|null): DataSourceInterface $built
+     */
+    private static function over(array $settings, string $what, callable $built): DataSourceInterface
+    {
+        $named = self::named($settings, $what);
+        return self::setting($named === null ? 'class' : $what, static fn(): DataSourceInterface => $built($named));
     }
 
     /**
@@ -213,16 +248,16 @@ final class TapcraftSources
     private static function named(array $settings, string $what): ?array
     {
         if (!array_key_exists($what, $settings)) {
-            return array_key_exists('class', $settings) ? null : throw new InvalidArgumentException("$what is missing");
+            return array_key_exists('class', $settings) ? null : throw new SettingRefused($what, "$what is missing");
         }
-        return is_array($settings[$what]) ? $settings[$what] : throw new InvalidArgumentException("$what is " . get_debug_type($settings[$what]) . ', not an array');
+        return is_array($settings[$what]) ? $settings[$what] : throw new SettingRefused($what, "$what is " . get_debug_type($settings[$what]) . ', not an array');
     }
 
     /** @param array<string, mixed> $settings */
     private static function text(array $settings, string $what): string
     {
-        $given = $settings[$what] ?? throw new InvalidArgumentException("$what is missing");
-        return is_string($given) && trim($given) !== '' ? $given : throw new InvalidArgumentException("$what is not text");
+        $given = $settings[$what] ?? throw new SettingRefused($what, "$what is missing");
+        return is_string($given) && trim($given) !== '' ? $given : throw new SettingRefused($what, "$what is not text");
     }
 
     /**
@@ -235,8 +270,11 @@ final class TapcraftSources
      */
     private static function yours(array $settings, string $source): string
     {
-        $class = $settings['class'] ?? $source;
+        $class = array_key_exists('class', $settings) ? $settings['class'] : $source;
+        if (is_string($class) && !class_exists($class)) {
+            throw new SettingRefused('class', "class is $class, which can't be found: Composer must be able to load it");
+        }
         return is_string($class) && is_a($class, $source, true) ? $class
-            : throw new InvalidArgumentException('class is ' . (is_string($class) ? $class : get_debug_type($class)) . ", which is not a class that extends $source");
+            : throw new SettingRefused('class', 'class is ' . (is_string($class) ? $class : get_debug_type($class)) . ", which is not a class that extends $source");
     }
 }

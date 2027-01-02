@@ -38,12 +38,10 @@
             "target": [
               "rates.MXN"
             ],
-            "operator": "num_>",
-            "criteria": [
-              0
-            ],
+            "operator": "exists",
+            "criteria": null,
             "pass": "There is a rate for Mexican pesos.",
-            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "fail": "There is no rate for Mexican pesos, so the price cannot be shown in them.",
             "warn": null,
             "sub_rule": [],
             "reaction": null
@@ -115,12 +113,10 @@
             "target": [
               "rates.MXN"
             ],
-            "operator": "num_>",
-            "criteria": [
-              0
-            ],
+            "operator": "exists",
+            "criteria": null,
             "pass": "There is a rate for Mexican pesos.",
-            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "fail": "There is no rate for Mexican pesos, so the price cannot be shown in them.",
             "warn": null,
             "sub_rule": [],
             "reaction": null
@@ -192,12 +188,10 @@
             "target": [
               "rates.MXN"
             ],
-            "operator": "num_>",
-            "criteria": [
-              0
-            ],
+            "operator": "exists",
+            "criteria": null,
             "pass": "There is a rate for Mexican pesos.",
-            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "fail": "There is no rate for Mexican pesos, so the price cannot be shown in them.",
             "warn": null,
             "sub_rule": [],
             "reaction": null
@@ -269,12 +263,10 @@
             "target": [
               "rates.MXN"
             ],
-            "operator": "num_>",
-            "criteria": [
-              0
-            ],
+            "operator": "exists",
+            "criteria": null,
             "pass": "There is a rate for Mexican pesos.",
-            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "fail": "There is no rate for Mexican pesos, so the price cannot be shown in them.",
             "warn": null,
             "sub_rule": [],
             "reaction": null
@@ -356,12 +348,10 @@
             "target": [
               "rates.MXN"
             ],
-            "operator": "num_>",
-            "criteria": [
-              0
-            ],
+            "operator": "exists",
+            "criteria": null,
             "pass": "There is a rate for Mexican pesos.",
-            "fail": "There is no usable rate for Mexican pesos, so the price cannot be shown in them.",
+            "fail": "There is no rate for Mexican pesos, so the price cannot be shown in them.",
             "warn": null,
             "sub_rule": [],
             "reaction": null
@@ -396,9 +386,9 @@
     {
       "name": "no rate for pesos",
       "result": {
-        "success": true,
-        "conclusion_by": null,
-        "conclusion_notice": "These Tap Rules Passed.",
+        "success": false,
+        "conclusion_by": 2,
+        "conclusion_notice": "There is no rate for Mexican pesos, so the price cannot be shown in them.",
         "evaluations": [
           {
             "id": 0,
@@ -415,6 +405,25 @@
             "criteria": null,
             "pass": "The exchange rates are here, as the rules read them.",
             "fail": "The exchange rates came without rates.date, so the rules cannot trust them. Check the ECB source.",
+            "warn": null,
+            "sub_rule": [],
+            "reaction": null
+          },
+          {
+            "id": 0,
+            "type": "LTC_ECB_RATES",
+            "area": "INVOICE",
+            "sequence": 2,
+            "passed": false,
+            "on_fail": "RESTRICT",
+            "on_pass": "CONTINUE",
+            "target": [
+              "rates.MXN"
+            ],
+            "operator": "exists",
+            "criteria": null,
+            "pass": "There is a rate for Mexican pesos.",
+            "fail": "There is no rate for Mexican pesos, so the price cannot be shown in them.",
             "warn": null,
             "sub_rule": [],
             "reaction": null
@@ -446,25 +455,7 @@
           "warned": 0,
           "logged": 0
         },
-        "reactions": [],
-        "engine_error": {
-          "message": "1 rule dropped out of the evaluation",
-          "dropped": [
-            {
-              "rule": {
-                "id": 0,
-                "sequence": 2
-              },
-              "reason": "field_missing",
-              "message": "This check cannot run because \"rates.MXN\" is not in the data.",
-              "context": {
-                "fields": [
-                  "rates.MXN"
-                ]
-              }
-            }
-          ]
-        }
+        "reactions": []
       }
     }
   ]

@@ -7,6 +7,31 @@ rely on, and says so here.
 
 ## [Unreleased]
 
+## [0.2.0-beta.12] - 2027-01-02
+
+### Changed
+
+- **The log names the setting that is wrong, with `debug` off too.** A source that can't be set up was named alone, with the exception's class; now its setting is named beside
+  it (`"setting":"sources.weather.counties"`), never its value. What refuses it is `Backend\SettingRefused`, an `InvalidArgumentException` as before, with the name in `$setting`.
+- **`seed` says why it added nothing for `exploited`:** its starter rules read `review`, which is there once you give it a `list`.
+
+- **A `class` Composer can't load is refused as one that can't be found.** It was said not to extend the source, which sent you looking in the wrong place.
+- **`refresh` and `seed` say when the config file isn't there,** and to give a timer its whole path. They printed only how to call them.
+
+### Fixed
+
+- **`'class' => null` is refused, by name.** It was read as no class given, though nothing in `sources` is meant to be guessed. Take the line out.
+- **The known-exploited page says which names its example knows,** eighteen of them, and where to name your own: your config's `products`, never the example, which an update writes over.
+- **The pages say how to change `TIMEOUT` for the exchange rates and the respiratory illness:** register your class yourself. The config takes no `class` for those two, and refuses one.
+- **The peso rule stops when there is no rate for pesos.** Worked rule 2 of `LTC_ECB_RATES · INVOICE` asked `num_>` `[0]`, which drops out when the bank lists no such rate, so the
+  `RESTRICT` blocked nothing. It asks `exists` now. If you took a copy, change its operator and clear its criteria.
+- **The known-exploited example judges again.** `examples/known-exploited/live.php` looked for its rules where they no longer are, so it said `ok` to everything, software with a flaw
+  attackers are using included, and exited `0`. **If you ran it on your own list, run it again.** With no rules to judge by, it now stops with `2`.
+- **The configs we print ask for what the starter rules read:** Williamson county, Ketorolac, the 2024 Outback, and a `list` for `exploited`. Without them those rules dropped out, `RESTRICT`s
+  among them. If you copied one and use our rules, add what is missing.
+- **`seed` ends in one line and `2` when your rule store can't be opened** (MySQL is down, say), not in a stack trace.
+- **The pages say when your log gives the name to use:** with `debug` on.
+
 ## [0.2.0-beta.11] - 2026-12-29
 
 ### Changed
@@ -223,7 +248,8 @@ rely on, and says so here.
   record, how many say not to drive it, and how many to park it outside, for your rules to read as `recalls.Ford_F_150_2021.do_not_drive`.
   Extend it, name your cars in one constant, and run the refresh from a timer. It needs no key.
 
-[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.11...HEAD
+[Unreleased]: https://github.com/HogansDesign/logictapcraft-sources/compare/v0.2.0-beta.12...HEAD
+[0.2.0-beta.12]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.12
 [0.2.0-beta.11]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.11
 [0.2.0-beta.10]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.10
 [0.2.0-beta.6]: https://github.com/HogansDesign/logictapcraft-sources/releases/tag/v0.2.0-beta.6
