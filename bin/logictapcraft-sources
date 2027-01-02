@@ -19,7 +19,7 @@ declare(strict_types=1);
  *   vendor/bin/logictapcraft-sources seed logictapcraft.config.php [source]
  *
  * It only adds: a set that already holds a rule is left as it is. Exits 0 when done, 1 when a source is set up
- * wrong (the rest are done), 2 when it is asked wrongly.
+ * wrong (the rest are done), 2 when it is asked wrongly or the rule store can't be opened.
  *
  * The config is the one your app reads, its `sources` naming each source you use.
  */
@@ -43,17 +43,23 @@ foreach ([$GLOBALS['_composer_autoload_path'] ?? '', __DIR__ . '/../../../autolo
 }
 
 [, $command, $file, $only] = $argv + [null, null, null, null];
-if (!in_array($command, ['refresh', 'seed'], true) || $file === null || !is_file($file)) {
+if (!in_array($command, ['refresh', 'seed'], true) || $file === null) {
     fwrite(STDERR, "usage: logictapcraft-sources refresh|seed <logictapcraft.config.php> [source]\n");
+    exit(2);
+}
+if (!is_file($file)) {
+    fwrite(STDERR, "$file: no such file. A timer starts in a folder of its own, so give it the whole path\n");
     exit(2);
 }
 try {
     $config = TapcraftSources::open(require $file);
+    // Opened here, so a store that can't be (MySQL is down, say) is one line and an exit of 2.
+    $starter = $command === 'seed' ? new StarterRules($config['rules']()) : null;
 } catch (Throwable $e) {
     fwrite(STDERR, "$file: {$e->getMessage()}\n");
     exit(2);
 }
-$starter = $command === 'seed' ? new StarterRules($config['rules']()) : null;
+$reviewed = array_filter($config['sources'], static fn(array $entry): bool => $entry['source'] instanceof StackReviewSource) !== [];
 $asked = 0;
 $bad = 0;
 foreach ($config['wrong'] as $name => $e) {
@@ -72,6 +78,10 @@ foreach ($config['sources'] as $entry) {
     $asked++;
     try {
         if ($starter !== null) {
+            if ($source instanceof KnownExploitedSource && (!$reviewed || $only !== null)) {
+                echo "{$source->getName()}: no rules added. Its starter rules read review, "
+                    . ($reviewed ? "so ask for review\n" : "which is there once you give {$source->getName()} its list\n");
+            }
             foreach ($source instanceof TapcraftSourceInterface ? $starter->seed($source, 'logictapcraft-sources') : [] as $set => $added) {
                 echo "{$source->getName()}: $set, " . ($added === 0 ? 'left as it is: it already holds rules' : "$added rules added, switched off") . "\n";
             }

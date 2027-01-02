@@ -61,6 +61,7 @@ final class WeatherAlertsSourceTest extends ShelvedSourceContractTestCase
     {
         yield 'winter' => ['Winter Storm Warning', ['winter']];
         yield 'winter, by the cold' => ['Extreme Cold Warning', ['winter']];
+        yield 'winter, by the blizzard' => ['Blizzard Warning', ['winter']];
         yield 'wind' => ['High Wind Warning', ['wind']];
         yield 'thunderstorm' => ['Severe Thunderstorm Warning', ['thunderstorm']];
         yield 'tornado' => ['Tornado Warning', ['tornado']];

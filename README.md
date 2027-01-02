@@ -1,6 +1,6 @@
 # Tapcraft Sources
 
-_Last updated: 2026-12-29 22:24:29 CST_
+_Last updated: 2026-12-30 15:14:59 CST_
 
 **What happens outside your business can help you decide what happens inside it.** A storm warning matters to an airline, a trucking
 company and a roofing crew, each for its own reason. Tap it, and your rules decide what it means for you. These sources show what's
@@ -50,10 +50,13 @@ In the `logictapcraft.config.php` you already have, name each source you want, w
 
 ```php
 'sources' => [
-    'weather' => ['contact' => 'YourApp (you@example.com)', 'counties' => ['TX' => ['Travis', 'Hays']]],
+    'weather' => ['contact' => 'YourApp (you@example.com)', 'counties' => ['TX' => ['Travis', 'Hays', 'Williamson']]],
     'rates' => [],
 ],
 ```
+
+The starter rules read the three counties named here, and each source's page shows the config its own rules need. What a rule reads and
+your config doesn't ask for drops that rule out, a `RESTRICT` too, and it blocks nothing.
 
 That is all, if you run Tapcraft's [front file](https://github.com/HogansDesign/logictapcraft/blob/main/docs/reference/php-config.md#switch-it-on): the cache, the log and the rule
 store are the ones that file names. An app of your own registers what `LogicTapcraft\Sources\Backend\TapcraftSources::of($stores)` gives it.
@@ -82,7 +85,7 @@ critical of yours to change: name it in your config, and tap it.
 |---|---|
 | What it asks for: the counties, medicines, cars or software | Its settings in your config's `sources`: `counties`, `medicines`, `cars`, `products` |
 | How fresh it stays, and how long a copy is kept | `FRESH_FOR`, `KEEP_FOR` in a class of yours that extends it, which its `class` setting names (the exchange rates and the respiratory illness are kept until the day is over) |
-| How long it waits, and when it leaves a failing provider alone | `TIMEOUT`, `BREAK_AFTER`, `BREAK_FOR` in your class (the exchange rates and the respiratory illness: `TIMEOUT`, and [`RestingHttp`](docs/exchange-rates.md#let-a-bank-that-is-down-rest) comes with them in the config) |
+| How long it waits, and when it leaves a failing provider alone | `TIMEOUT`, `BREAK_AFTER`, `BREAK_FOR` in your class (the exchange rates and the respiratory illness: `TIMEOUT` alone, in a class [you register yourself](docs/exchange-rates.md#wait-longer-or-less), and [`RestingHttp`](docs/exchange-rates.md#let-a-bank-that-is-down-rest) comes with them in the config) |
 | Where its copies are kept | Your config's `cache`: files in a folder of yours, or Redis |
 | How often it is refreshed | Your timers, one for each source, running `vendor/bin/logictapcraft-sources refresh logictapcraft.config.php weather` (or `shortages`, `recalls`, `exploited`) |
 | What its rules decide | Your copies of the worked rules, in your rule store ([start from our rules](#start-from-our-rules)): thresholds, messages, what stops and what warns |
@@ -92,7 +95,7 @@ critical of yours to change: name it in your config, and tap it.
 
 Each source comes with starter rules in [`fixtures/`](fixtures/): one JSON file a rule, with the cases that prove them. Add them to your own
 rule store, the one your config's `rules` names, with one command. It adds those of each source your config's `sources` names.
-For one source alone, add its name (`weather`):
+For one source alone, add its name (`weather`). Known exploited's rules read `review`, which is there once you give `exploited` its `list`:
 
 ```bash
 vendor/bin/logictapcraft-sources seed logictapcraft.config.php
@@ -104,7 +107,7 @@ only adds. A set that already holds a rule is left as it is, and no rule of your
 ### Make a source your own, tests and all
 
 Each source's tests ship beside it, in [`tests/`](tests/): copy them with the source when you change it. None calls a provider; each reads
-an answer recorded from it.
+an answer recorded from it. The PHP ones need PHPUnit in your project (`composer require --dev phpunit/phpunit`), the JavaScript ones need Node.
 
 | Tests | Run |
 |---|---|

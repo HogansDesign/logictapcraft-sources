@@ -15,6 +15,7 @@ use LogicTapcraft\DataSources\Common\Feed;
 use LogicTapcraft\DataSources\Common\ShelvedSource;
 use LogicTapcraft\DataSources\DataSourceInterface;
 use LogicTapcraft\DataSources\MemoryCache;
+use LogicTapcraft\Sources\Backend\SettingRefused;
 use LogicTapcraft\Sources\Backend\TapcraftSources;
 use LogicTapcraft\Sources\CarRecalls\CarRecallsFeed;
 use LogicTapcraft\Sources\CarRecalls\CarRecallsSource;
@@ -24,6 +25,7 @@ use LogicTapcraft\Sources\KnownExploited\KnownExploitedFeed;
 use LogicTapcraft\Sources\RestingHttp;
 use LogicTapcraft\Sources\Tests\CarRecalls\RecordedRecalls;
 use LogicTapcraft\Sources\WeatherAlerts\WeatherAlertsFeed;
+use LogicTapcraft\Sources\WeatherAlerts\WeatherAlertsSource;
 use LogicTapcraft\Testing\DataSource\Support\RecordingLogger;
 use LogicTapcraft\Testing\DataSource\Support\TestHelpers;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -225,35 +227,56 @@ final class TapcraftSourcesTest extends TestCase
         self::assertFalse($sources[1]->fetch(['foreign_key' => 'php'])['is_read'], 'nothing refreshed yet: it says so');
     }
 
-    /** @return iterable<string, array{mixed, string}> */
+    /** @return iterable<string, array{mixed, ?string, string}> what is wrong, the refusal (null: the source's own words, its own tests hold them), and the setting it names */
     public static function wrong(): iterable
     {
-        yield 'no such source' => [['whether' => []], "There is no Tapcraft Source whether, which the config's sources names: there are weather, shortages, recalls, exploited, rates, illness"];
-        yield 'an unknown setting' => [['recalls' => ['car' => []]], "Unknown setting in the config's sources.recalls: car (it takes cars, class)"];
-        yield 'a setting for one that takes none' => [['rates' => ['base' => 'USD']], "Unknown setting in the config's sources.rates: base (it takes none)"];
-        yield 'no cars' => [['recalls' => []], "The config's sources.recalls: cars is missing"];
-        yield 'one car, as text' => [['recalls' => ['cars' => 'Ford | F-150 | 2021']], "The config's sources.recalls: cars is string, not an array"];
-        yield 'a car with no year' => [['recalls' => ['cars' => ['Ford | F-150']]], 'The config\'s sources.recalls: Name a car by its make, model and year, such as "Ford | F-150 | 2021": "Ford | F-150" is not one.'];
-        yield 'no contact' => [['weather' => ['counties' => ['TX' => ['Travis']]]], "The config's sources.weather: contact is missing"];
-        yield 'a blank contact' => [['weather' => ['contact' => ' ', 'counties' => ['TX' => ['Travis']]]], "The config's sources.weather: contact is not text"];
+        yield 'no such source' => [['whether' => []], "There is no Tapcraft Source whether, which the config's sources names: there are weather, shortages, recalls, exploited, rates, illness", 'sources.whether'];
+        yield 'an unknown setting' => [['recalls' => ['car' => []]], "Unknown setting in the config's sources.recalls: car (it takes cars, class)", 'sources.recalls.car'];
+        yield 'a setting for one that takes none' => [['rates' => ['base' => 'USD']], "Unknown setting in the config's sources.rates: base (it takes none)", 'sources.rates.base'];
+        yield 'no cars' => [['recalls' => []], "The config's sources.recalls: cars is missing", 'sources.recalls.cars'];
+        yield 'one car, as text' => [['recalls' => ['cars' => 'Ford | F-150 | 2021']], "The config's sources.recalls: cars is string, not an array", 'sources.recalls.cars'];
+        yield 'a car with no year' => [['recalls' => ['cars' => ['Ford | F-150']]], 'The config\'s sources.recalls: Name a car by its make, model and year, such as "Ford | F-150 | 2021": "Ford | F-150" is not one.', 'sources.recalls.cars'];
+        yield 'no contact' => [['weather' => ['counties' => ['TX' => ['Travis']]]], "The config's sources.weather: contact is missing", 'sources.weather.contact'];
+        yield 'a blank contact' => [['weather' => ['contact' => ' ', 'counties' => ['TX' => ['Travis']]]], "The config's sources.weather: contact is not text", 'sources.weather.contact'];
         yield 'a class of something else' => [['shortages' => ['class' => RecordedRecalls::class]],
-            "The config's sources.shortages: class is " . RecordedRecalls::class . ', which is not a class that extends LogicTapcraft\Sources\DrugShortages\DrugShortagesSource'];
-        yield 'a class there is not' => [['recalls' => ['class' => 'App\Nope']], "The config's sources.recalls: class is App\Nope, which is not a class that extends " . CarRecallsSource::class];
-        yield 'a class kept for less than it is fresh' => [['recalls' => ['cars' => ['Ford | F-150 | 2021'], 'class' => KeptTooShort::class]], 'Invalid tuning: keepFor (1) is less than freshFor (86400).'];
-        yield 'a list that is not a path' => [['exploited' => self::EVERY['exploited'] + ['list' => 7]], "The config's sources.exploited: list is not text"];
+            "The config's sources.shortages: class is " . RecordedRecalls::class . ', which is not a class that extends LogicTapcraft\Sources\DrugShortages\DrugShortagesSource', 'sources.shortages.class'];
+        yield 'a class of null, never read as none given' => [['recalls' => ['cars' => ['Ford | F-150 | 2021'], 'class' => null]],
+            "The config's sources.recalls: class is null, which is not a class that extends LogicTapcraft\Sources\CarRecalls\CarRecallsSource", 'sources.recalls.class'];
+        yield 'a class there is not' => [['recalls' => ['class' => 'App\Nope']], "The config's sources.recalls: class is App\Nope, which can't be found: Composer must be able to load it", 'sources.recalls.class'];
+        yield 'a class kept for less than it is fresh' => [['recalls' => ['cars' => ['Ford | F-150 | 2021'], 'class' => KeptTooShort::class]], 'Invalid tuning: keepFor (1) is less than freshFor (86400).', 'sources.recalls.class'];
+        yield 'a county the weather service would not know' => [['weather' => ['contact' => 'Test (test@example.com)', 'counties' => ['TX' => []]]], null, 'sources.weather.counties'];
+        yield 'a class that names no county, and none here' => [['weather' => ['contact' => 'Test (test@example.com)', 'class' => WeatherAlertsSource::class]], null, 'sources.weather.class'];
+        yield 'a contact on two lines' => [['weather' => ['contact' => "Test\nTwo", 'counties' => ['TX' => ['Travis']]]], null, 'sources.weather.contact'];
+        yield 'no medicines named' => [['shortages' => ['medicines' => []]], null, 'sources.shortages.medicines'];
+        yield 'a product with no name' => [['exploited' => ['products' => ['php' => []]]], null, 'sources.exploited.products'];
+        yield 'a list that is not a path' => [['exploited' => self::EVERY['exploited'] + ['list' => 7]], "The config's sources.exploited: list is not text", 'sources.exploited.list'];
     }
 
     #[Test]
     #[DataProvider('wrong')]
-    public function aConfigThatIsWrongIsRefusedNamingWhat(mixed $sources, string $message): void
+    public function aConfigThatIsWrongIsRefusedNamingWhat(mixed $sources, ?string $message, string $setting): void
     {
-        self::assertSame($message, self::thrown(fn() => TapcraftSources::of($this->stores($sources)), InvalidArgumentException::class)?->getMessage());
+        $e = self::thrown(fn() => TapcraftSources::of($this->stores($sources)), InvalidArgumentException::class);
+
+        self::assertInstanceOf(SettingRefused::class, $e);
+        self::assertSame([$message ?? $e->getMessage(), $setting], [$e->getMessage(), $e->setting]);
+    }
+
+    /** With debug off the log names the source and its setting, never what the setting holds. */
+    #[Test]
+    #[DataProvider('wrong')]
+    public function withDebugOffTheLogNamesTheSettingAndNeverItsValue(mixed $sources, ?string $message, string $setting): void
+    {
+        TapcraftSources::open($this->config($sources));
+        $log = (string) file_get_contents($this->scratch() . '/log/app_error.log');
+
+        self::assertStringEndsWith((string) json_encode(['source' => array_key_first($sources), 'exception' => SettingRefused::class, 'setting' => $setting]) . "\n", $log);
     }
 
     /** Given a log, one set up wrong costs itself alone: the log names it and says why, and every other is built. */
     #[Test]
     #[DataProvider('wrong')]
-    public function oneThatIsWrongCostsOnlyItself(mixed $sources, string $message): void
+    public function oneThatIsWrongCostsOnlyItself(mixed $sources, ?string $message, string $setting): void
     {
         $name = array_key_first($sources);
         $sources += self::EVERY;
@@ -261,8 +284,9 @@ final class TapcraftSourcesTest extends TestCase
         $logger = new RecordingLogger();
 
         self::assertSame($rest, self::names(TapcraftSources::of($this->stores($sources), logger: $logger)));
-        self::assertSame([['error', 'A Tapcraft Source could not be set up; the rest goes on without it.', $name, $message]],
-            array_map(static fn(array $r): array => [$r['level'], $r['message'], $r['context']['source'], $r['context']['exception']->getMessage()], $logger->records));
+        $message ??= $logger->records[0]['context']['exception']->getMessage();
+        self::assertSame([['error', 'A Tapcraft Source could not be set up; the rest goes on without it.', $name, $message, $setting]],
+            array_map(static fn(array $r): array => [$r['level'], $r['message'], $r['context']['source'], $r['context']['exception']->getMessage(), $r['context']['setting']], $logger->records));
 
         $opened = TapcraftSources::open($this->config($sources, ['debug' => true]));
         self::assertSame($rest, self::names(array_column($opened['sources'], 'source')));

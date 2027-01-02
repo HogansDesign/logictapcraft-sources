@@ -2,7 +2,7 @@
 <!-- summary: Severe weather and other alerts by US county: what a rule reads, worked rules, wiring it in, its limits -->
 # Weather alerts
 
-_Last updated: 2026-12-27 15:43:47 CST_
+_Last updated: 2026-12-30 20:52:45 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -59,7 +59,12 @@ php vendor/hogansdesign/logictapcraft-sources/examples/weather-alerts/live.php "
    ```
 
 2. Run the refresh from a timer, every five minutes: `vendor/bin/logictapcraft-sources refresh logictapcraft.config.php weather`. Name the
-   source, as here: without a name the command asks every provider in the file, each time.
+   source, as here: without a name the command asks every provider in the file, each time. A timer starts in a folder of its own, so give it whole paths. In a crontab:
+
+   ```text
+   */5 * * * * /usr/bin/php /srv/your-app/vendor/bin/logictapcraft-sources refresh /srv/your-app/logictapcraft.config.php weather
+   ```
+
 3. If you run Tapcraft's [front file](https://github.com/HogansDesign/logictapcraft/blob/main/docs/reference/php-config.md#switch-it-on), it is there now. In an app of your own, register every
    source the config names, once, where you build your `DataSourceService`:
 
@@ -79,7 +84,7 @@ php vendor/hogansdesign/logictapcraft-sources/examples/weather-alerts/live.php "
 | Needs | PHP 8.4, its curl extension, a folder your app and the timer can both write to, and a host allowed to reach `https://api.weather.gov` |
 | The folder | `sources/`, in the folder your config's `cache` names. Keep it where your web server never serves it: whoever can write there can change what your rules read. With several servers, use a disk they share, or name Redis in `cache` |
 | Kept in that cache, and nowhere else | Each state whole: fresh for 10 minutes, then `is_stale`, then gone at 2 hours. Change it with a constant of your class: `FRESH_FOR`, `KEEP_FOR` |
-| Delete it | `$shelf->forget('weather', 'TX')`; the next refresh puts it back |
+| Delete it | `$source->shelf()->forget('weather', 'TX')`, `$source` being the one registered above; the next refresh puts it back |
 | The service is down | The last good copy stands until it is 2 hours old. Then the rules that read it drop out, and a `RESTRICT` so dropped blocks nothing: say "weather not checked" on your screen |
 
 ### A class of your own
@@ -88,12 +93,18 @@ To change how long a copy is kept, or anything else its class says, extend it, a
 `'weather' => ['class' => OurWeather::class, 'contact' => 'YourApp (you@example.com)']`. It may name your counties itself, and then the config need not:
 
 ```php
+namespace App\Tapcraft;
+
+use LogicTapcraft\Sources\WeatherAlerts\WeatherAlertsSource;
+
 final class OurWeather extends WeatherAlertsSource
 {
     public const array COUNTIES = ['TX' => ['Travis', 'Hays', 'Williamson']];
     public const int KEEP_FOR = 3600;
 }
 ```
+
+Its namespace is yours. Composer must be able to load it, and the config names it whole: `\App\Tapcraft\OurWeather::class`.
 
 <!-- /audience -->
 ## What to know before you rely on it
@@ -109,6 +120,6 @@ final class OurWeather extends WeatherAlertsSource
   rule on `weather.is_stale` a `RESTRICT`.
 - **An alert may cover only part of a county,** and counts for the whole of it.
 - **An alert for a whole state, or the whole country, counts in every county.** One for a county of your state that the service's own
-  list lacks fails the refresh, the code named in your log: the last good copy stands, never a county read as quiet by mistake.
+  list lacks fails the refresh, the code named in your log when `debug` is on: the last good copy stands, never a county read as quiet by mistake.
 - **US only.** The alerts are the National Weather Service's, open data, and their use is yours to judge: this is not a
   safety system.
