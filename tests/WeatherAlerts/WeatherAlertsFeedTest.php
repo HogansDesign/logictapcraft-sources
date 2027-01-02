@@ -40,6 +40,45 @@ final class WeatherAlertsFeedTest extends TestCase
         self::assertSame([['https://api.weather.gov/zones?type=county&area=TX', 5], ['https://api.weather.gov/alerts/active?area=TX', 5]], $asked);
     }
 
+    /** The service asks every caller to say who it is, and turns away one that doesn't. */
+    #[Test]
+    public function eachRequestSaysWhoIsAsking(): void
+    {
+        $http = new class (self::TWO_COUNTIES) implements HttpGet {
+            /** @var list<list<string>> */
+            public array $headers = [];
+
+            public function __construct(private readonly string $answer)
+            {
+            }
+
+            public function get(string $url, array $headers, int $timeout): string
+            {
+                $this->headers[] = $headers;
+                return str_contains($url, '/zones?') ? $this->answer : '{"features": []}';
+            }
+        };
+        (new WeatherAlertsFeed('AcmeDispatch (ops@example.com)', $http))->download('TX', 5);
+
+        self::assertSame(array_fill(0, 2, ['User-Agent: AcmeDispatch (ops@example.com)', 'Accept: application/geo+json']), $http->headers);
+    }
+
+    /**
+     * Each state's county codes start with the digits the federal list (FIPS 5-2) gives it: the states and the District in the order of
+     * their names, counted from 01, with 03, 07, 14, 43 and 52 given to none of them. One digit wrong, and a state's every alert is for nowhere.
+     */
+    #[Test]
+    public function everyStatesCodeIsTheOnePublished(): void
+    {
+        $states = ['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO',
+            'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'];
+        $published = array_combine($states, array_values(array_diff(range(1, 56), [3, 7, 14, 43, 52])));
+        foreach ($published as $state => $number) {
+            $counties = self::answering('{"features": [{"properties": {"id": "' . $state . 'C001", "name": "First"}}]}', '{"features": []}')->download($state, 5)['counties'];
+            self::assertSame([sprintf('%02d001', $number)], array_map(static fn(int|string $code): string => sprintf('%05d', $code), array_keys($counties)), $state);
+        }
+    }
+
     /** A county named with an accent is keyed by its plain letters: Doña Ana is Dona_Ana, never Do_a_Ana. */
     #[Test]
     public function anAccentedCountyIsKeyedByItsPlainLetters(): void
@@ -107,6 +146,7 @@ final class WeatherAlertsFeedTest extends TestCase
         yield 'an onset that is not a time' => [self::TWO_COUNTIES, $alert($travis . ', "onset": "soon"')];
         yield 'a time in effect that is not a time' => [self::TWO_COUNTIES, $alert($travis . ', "effective": "soon"')];
         yield 'an expiry that is not text' => [self::TWO_COUNTIES, $alert($travis . ', "expires": 1734000000')];
+        yield 'no severity: it would count as mild' => [self::TWO_COUNTIES, str_replace(', "severity": "Severe"', '', $alert($travis))];
         $quiet = '{"features": []}';
         yield 'no counties' => [$quiet, $quiet];
         yield 'a county of another state' => ['{"features": [{"properties": {"id": "OKC025", "name": "Cimarron"}}]}', $quiet];

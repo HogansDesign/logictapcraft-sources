@@ -2,7 +2,7 @@
 <!-- summary: US drug shortages by medicine: what a rule reads, worked rules, wiring it in, its limits -->
 # Drug shortages
 
-_Last updated: 2026-12-27 15:43:47 CST_
+_Last updated: 2026-12-30 15:14:59 CST_
 
 One of the [Tapcraft Sources](../README.md), which says how to install them.
 
@@ -45,7 +45,7 @@ php vendor/hogansdesign/logictapcraft-sources/examples/drug-shortages/live.php
 
    ```php
    'sources' => [
-       'shortages' => ['medicines' => ['Lorazepam | Injection', 'Amoxicillin | Capsule']],
+       'shortages' => ['medicines' => ['Lorazepam | Injection', 'Ketorolac Tromethamine | Injection']],
    ],
    ```
 
@@ -69,6 +69,10 @@ To change how long a copy is kept, or anything else its class says, extend it, a
 `'shortages' => ['class' => OurShortages::class]`. It may name your medicines itself, and then the config need not:
 
 ```php
+namespace App\Tapcraft;
+
+use LogicTapcraft\Sources\DrugShortages\DrugShortagesSource;
+
 final class OurShortages extends DrugShortagesSource
 {
     public const array MEDICINES = ['Lorazepam | Injection', 'Amoxicillin | Capsule'];
@@ -76,12 +80,15 @@ final class OurShortages extends DrugShortagesSource
 }
 ```
 
+Its namespace is yours. Composer must be able to load it, and the config names it whole: `\App\Tapcraft\OurShortages::class`.
+
 <!-- /audience -->
 ## What to know before you rely on it
 
 - **A medicine is named as the FDA's list names it,** its salt and all: `Ketorolac Tromethamine | Injection`. One the FDA doesn't
   know is never read as well supplied: its refresh fails, and your log says which. So does one the list holds under a nearby name
-  (`Ketorolac | Injection`, its salt left out, or `Ketorolac Tromethamine | Injection, Solution`): the log gives the name to use.
+  (`Ketorolac | Injection`, its salt left out, or `Ketorolac Tromethamine | Injection, Solution`): with
+  [`debug`](https://github.com/HogansDesign/logictapcraft/blob/main/docs/reference/php-config.md) on, the log gives the name to use.
 - **A form takes in the longer ones that start with it:** `Tablet` counts `Tablet, Extended Release` too.
 - **A shortage is rarely every package.** Read `in_supply` beside `current` before you stop an order.
 - **US only, and not medical advice.** The list is the FDA's, in the public domain, and the FDA asks that it not be relied on to
